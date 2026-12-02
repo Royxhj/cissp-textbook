@@ -186,6 +186,39 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 .dg .awh2{fill:var(--add)}
 .dg .axis{stroke:var(--sub);stroke-width:1.2}
 .dg .dim{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
+
+/* 문제 풀기 화면 */
+.pr-cta{margin:.8rem 0 1.2rem}
+.pr-cta .ib{display:inline-block;text-decoration:none;font-weight:700;padding:.5rem .9rem;border-color:var(--accent);color:var(--accent)}
+.pr-setup .calc{margin:.8rem 0}
+.pr-scope{background:var(--accent-soft);border-radius:.5rem;padding:.5rem .8rem;font-size:.9rem}
+.pr-avail{color:var(--sub);font-size:.85rem;margin:.4rem 0 .8rem}
+.pr-go{border-color:var(--accent);color:var(--accent);font-weight:700}
+.pr-head{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.8rem}
+.pr-prog{font-weight:700;color:var(--accent)}
+.pr-unit{font-size:.8rem;color:var(--sub)}
+.pr-lang{margin-left:auto;font-size:.78rem}
+.pr-stem{font-size:1.02rem;line-height:1.75;margin:.6rem 0 1rem}
+.pr-choices{display:grid;gap:.5rem}
+.pr-ch{display:block;width:100%;text-align:left;padding:.7rem .9rem;border:1px solid var(--line);
+  border-radius:.6rem;background:var(--panel);cursor:pointer;line-height:1.6}
+.pr-ch b{display:inline-block;min-width:1.4rem;color:var(--accent)}
+.pr-ch:hover:not(:disabled){border-color:var(--accent)}
+.pr-ch:disabled{cursor:default;opacity:.85}
+.pr-ch.ok{background:var(--ex-bg);border-color:var(--ex)}
+.pr-ch.no{background:var(--warn-bg);border-color:var(--warn)}
+.pr-ans{margin-top:1rem;padding:.8rem 1rem;border-radius:.6rem;border:1px solid var(--line);background:var(--bg)}
+.pr-ans.ok{border-color:var(--ex)}
+.pr-ans.no{border-color:var(--warn)}
+.pr-verdict{font-weight:700;margin:0 0 .5rem}
+.pr-ans.ok .pr-verdict{color:var(--ex)}
+.pr-ans.no .pr-verdict{color:var(--warn)}
+.pr-why{margin:.6rem 0 .8rem;padding-left:1.1rem;font-size:.88rem;color:var(--sub)}
+.pr-why b{color:var(--ink)}
+.pr-score{font-size:1.6rem;margin:.4rem 0 1rem}
+.pr-wrong{padding-left:1.1rem;font-size:.9rem}
+.pr-foot{display:flex;gap:.6rem;margin:1.2rem 0 .4rem;flex-wrap:wrap}
+.pr-note{color:var(--sub);font-size:.8rem}
 </style>
 </head>
 <body data-base="" data-unit="D2.6">
@@ -203,7 +236,7 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <div id="shade"></div>
 <div id="wrap">
 <nav id="side" aria-label="목차">
-  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 7개</a></li></ul>
+  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 7개</a></li><li><a href="../practice.html?topic=D2.6">문제 풀기 18문항</a></li></ul>
   <h4 id="tocTitle">이 단원</h4>
   <ul id="toc"></ul>
   <h4>도메인별 목차</h4>
@@ -666,6 +699,7 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
   fromHash(); window.addEventListener('hashchange',fromHash);
 })();
 </script>
+
 <script>try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('../sw.js').catch(function(){})}}catch(e){}</script>
 </body>
 </html>
