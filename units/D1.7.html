@@ -181,6 +181,11 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 .dg .life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
 .dg .aw{stroke:var(--accent);stroke-width:1.4;fill:none}
 .dg .awh{fill:var(--accent)}
+.dg .ok{fill:var(--ex-bg);stroke:var(--ex);stroke-width:1.2}
+.dg .aw2{stroke:var(--add);stroke-width:1.5;fill:none}
+.dg .awh2{fill:var(--add)}
+.dg .axis{stroke:var(--sub);stroke-width:1.2}
+.dg .dim{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
 </style>
 </head>
 <body data-base="" data-unit="D1.7">
@@ -303,6 +308,35 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D1.7.md §3 업무영향분석, §4 BIA·Critical Business Function, §7 사례 1 · 암기노트 K05 · 기존 문제 Q03 주제</div>
 <h2 id="s4"><span class="n">4</span>핵심 지표: MTD · RTO · WRT · RPO</h2>
+<figure class="dg">
+<svg aria-label="중단 시점을 기준으로 왼쪽은 RPO, 오른쪽은 RTO 와 WRT 이며 둘의 합이 MTD 안에 들어가야 한다." role="img" viewbox="0 0 400 190">
+<text class="s" text-anchor="middle" x="200" y="18">중단을 가운데 두고 왼쪽은 데이터, 오른쪽은 시간</text>
+<text class="s" text-anchor="middle" x="115" y="58">잃어도 되는 데이터</text>
+<text class="s" text-anchor="middle" x="230" y="58">시스템 살리는 시간</text>
+<text class="s" text-anchor="middle" x="320" y="58">업무 검증</text>
+<rect class="pay" height="30" rx="4" width="110" x="60" y="68"></rect>
+<text class="b" text-anchor="middle" x="115" y="88">RPO</text>
+<rect class="hd" height="30" rx="4" width="120" x="170" y="68"></rect>
+<text class="b" text-anchor="middle" x="230" y="88">RTO</text>
+<rect class="ok" height="30" rx="4" width="60" x="290" y="68"></rect>
+<text class="b" text-anchor="middle" x="320" y="88">WRT</text>
+<line class="axis" x1="24" x2="380" y1="108" y2="108"></line>
+<line class="dim" x1="60" x2="60" y1="64" y2="114"></line>
+<line class="dim" x1="170" x2="170" y1="60" y2="114"></line>
+<line class="dim" x1="290" x2="290" y1="64" y2="114"></line>
+<line class="dim" x1="350" x2="350" y1="64" y2="114"></line>
+<text class="s" text-anchor="middle" x="60" y="126">마지막 백업</text>
+<text class="s" text-anchor="middle" x="170" y="126">중단 발생</text>
+<text class="s" text-anchor="middle" x="290" y="126">시스템 복구</text>
+<text class="s" text-anchor="middle" x="350" y="126">업무 재개</text>
+<line class="aw" x1="170" x2="350" y1="160" y2="160"></line>
+<line class="aw" x1="170" x2="170" y1="152" y2="166"></line>
+<line class="aw" x1="350" x2="350" y1="152" y2="166"></line>
+<text class="ac" text-anchor="middle" x="260" y="148">MTD — 이 선을 넘으면 조직이 버티지 못한다</text>
+<text class="s" text-anchor="middle" x="260" y="182">RTO + WRT 는 MTD 안에 들어가야 한다</text>
+</svg>
+<figcaption><b>RPO 는 뒤를, RTO 는 앞을 본다</b> — RPO 는 마지막 백업부터 중단까지, 즉 <b>잃어도 되는 데이터의 양</b>이다(백업 주기가 정한다). RTO 는 중단부터 시스템이 다시 서기까지의 <b>시간</b>이고, WRT 는 그 뒤 데이터 정합성과 업무를 확인하는 시간이다. MTD 는 조직이 견딜 수 있는 한계이며 <b>RTO + WRT ≤ MTD</b> 가 성립해야 한다. 시험은 보통 둘을 바꿔 묻거나, RTO 를 줄이면 비용이 오른다는 교환을 묻는다.</figcaption>
+</figure>
 <h3 id="s4-easy">쉬운 설명</h3>
 <div class="tw"><table>
 <tr><th>지표</th><th>의미</th><th>방향</th><th>누가 정하는가 (보충)</th></tr>

@@ -181,6 +181,11 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 .dg .life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
 .dg .aw{stroke:var(--accent);stroke-width:1.4;fill:none}
 .dg .awh{fill:var(--accent)}
+.dg .ok{fill:var(--ex-bg);stroke:var(--ex);stroke-width:1.2}
+.dg .aw2{stroke:var(--add);stroke-width:1.5;fill:none}
+.dg .awh2{fill:var(--add)}
+.dg .axis{stroke:var(--sub);stroke-width:1.2}
+.dg .dim{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
 </style>
 </head>
 <body data-base="" data-unit="D3.2">
@@ -304,6 +309,36 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 B.</b> Biba 는 무결성 모델이므로 오염을 막는 방향이다. 신뢰도가 낮은 출처의 데이터를 읽어 들이면 판단이 오염되고, 낮은 등급 주체가 높은 등급 객체에 쓰면 신뢰도가 떨어진다. 그래서 올려 읽기 금지가 아니라 내려 읽기 금지, 내려 쓰기 금지가 아니라 올려 쓰기 금지다. Bell-LaPadula 와 방향이 반대라는 점이 핵심이다.</p><ul><li>A · Bell-LaPadula 의 방향이다.</li><li>C · 모든 접근을 금지하지 않는다.</li><li>D · 감사 요구는 모델의 규칙이 아니다.</li></ul><div class="src">원문 위치 · D3.2-Q12</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D3.2.md §3 Biba, §4 Simple Integrity Property·*-Integrity Property, §7 사례 2 · 공식 개요 3.2 “Biba” · 기존 문제 Q12 주제</div>
 <h2 id="s5"><span class="n">5</span>BLP와 Biba, 방향 정리</h2>
+<figure class="dg">
+<svg aria-label="Bell-LaPadula 와 Biba 의 읽기 쓰기 방향 비교. 기밀성은 아래를 읽고 위에 쓰며, 무결성은 위를 읽고 아래에 쓴다." role="img" viewbox="0 0 400 272">
+<text class="b" text-anchor="middle" x="62" y="16">BLP · 기밀성</text>
+<text class="b" text-anchor="middle" x="338" y="16">Biba · 무결성</text>
+<rect class="bx" height="38" rx="5" width="100" x="150" y="36"></rect>
+<text text-anchor="middle" x="200" y="60">상위 등급</text>
+<rect class="hd" height="38" rx="5" width="100" x="150" y="112"></rect>
+<text text-anchor="middle" x="200" y="136">주체 (나)</text>
+<rect class="bx" height="38" rx="5" width="100" x="150" y="188"></rect>
+<text text-anchor="middle" x="200" y="212">하위 등급</text>
+<line class="aw" x1="118" x2="118" y1="134" y2="190"></line>
+<polygon class="awh" points="118,198 113,189 123,189"></polygon>
+<text class="s" text-anchor="middle" x="118" y="216">읽기</text>
+<line class="aw2" x1="86" x2="86" y1="128" y2="72"></line>
+<polygon class="awh2" points="86,64 81,73 91,73"></polygon>
+<text class="s" text-anchor="middle" x="86" y="52">쓰기</text>
+<line class="aw" x1="282" x2="282" y1="128" y2="72"></line>
+<polygon class="awh" points="282,64 277,73 287,73"></polygon>
+<text class="s" text-anchor="middle" x="282" y="52">읽기</text>
+<line class="aw2" x1="314" x2="314" y1="134" y2="190"></line>
+<polygon class="awh2" points="314,198 309,189 319,189"></polygon>
+<text class="s" text-anchor="middle" x="314" y="216">쓰기</text>
+<text class="s" text-anchor="middle" x="200" y="243">Biba 는 BLP 를 위아래로 뒤집은 것이다</text>
+<line class="aw" x1="110" x2="134" y1="262" y2="262"></line>
+<text class="s" x="140" y="266">읽기 허용</text>
+<line class="aw2" x1="218" x2="242" y1="262" y2="262"></line>
+<text class="s" x="248" y="266">쓰기 허용</text>
+</svg>
+<figcaption><b>방향만 외우면 된다</b> — BLP(기밀성)는 <b>아래를 읽고 위에 쓴다</b>. 비밀을 위로만 흘려 보내므로 read up 과 write down 이 금지다. Biba(무결성)는 정확히 뒤집혀 <b>위를 읽고 아래에 쓴다</b>. 신뢰도가 낮은 주체가 높은 데이터를 더럽히지 못하게 read down 과 write up 을 막는다. 두 모델 모두 등급이 격자(lattice)를 이룬다는 전제 위에 선다.</figcaption>
+</figure>
 <p>원본은 이 부분을 가장 혼동하기 쉽다고 하며 다음 구조로 정리합니다.</p>
 <div class="tw"><table>
 <tr><th>모델</th><th>Simple = 읽기</th><th>Star(*) = 쓰기</th></tr>
