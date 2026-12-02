@@ -165,6 +165,22 @@ span.xr{font-weight:600;color:var(--sub);border-bottom:1px dotted var(--sub);cur
 #side .done{color:var(--ink)}
 #side .side-unit-shortcuts{display:flex;gap:.2rem;padding:0 0 .25rem .5rem}
 #side .side-unit-shortcut{color:var(--accent);text-decoration:underline;font-size:.8rem}
+
+/* 도식(인라인 SVG). 본문 색 변수를 그대로 쓰므로 밝기 테마를 따라간다. */
+figure.dg{margin:1.1rem 0;padding:.8rem .6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--panel)}
+figure.dg svg{display:block;width:100%;max-width:32rem;height:auto;margin:0 auto}
+figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-height:1.65}
+.dg text{fill:var(--ink);font-size:12px;font-family:inherit}
+.dg .s{fill:var(--sub);font-size:10px}
+.dg .b{font-weight:700}
+.dg .ac{fill:var(--accent);font-weight:700;font-size:10.5px}
+.dg .bx{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.dg .hd{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.dg .pay{fill:var(--add-bg);stroke:var(--add);stroke-width:1.2}
+.dg .lane{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.dg .life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.dg .aw{stroke:var(--accent);stroke-width:1.4;fill:none}
+.dg .awh{fill:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D4.1">
@@ -245,6 +261,40 @@ span.xr{font-weight:600;color:var(--sub);border-bottom:1px dotted var(--sub);cur
 <p>예를 들어 CDN 은 <strong>가용성을 얻고 신뢰 경계를 외부로 넓히는</strong> 선택이며, 마이크로세그멘테이션은 <strong>신뢰 경계를 워크로드 단위로 좁히는</strong> 선택이다. 기술을 하나씩 외우기보다 이 틀에 넣어 보는 편이 판단에 더 잘 작동한다.</p>
 <div class="src">원문 위치 · D4.1.md §2 핵심 개념 및 정의</div>
 <h2 id="s1"><span class="n">2</span>OSI 7계층과 각 계층의 역할</h2>
+<figure class="dg">
+<svg aria-label="계층을 내려갈수록 헤더가 앞에 붙는 캡슐화 구조. 응용 데이터에 TCP, IP, 프레임 헤더가 차례로 더해진다." role="img" viewbox="0 0 400 198">
+<text class="b" text-anchor="end" x="92" y="28">응용 L7–L5</text>
+<text class="s" text-anchor="end" x="92" y="41">데이터</text>
+<rect class="pay" height="32" rx="4" width="92" x="304" y="14"></rect>
+<text text-anchor="middle" x="350" y="34">데이터</text>
+<text class="b" text-anchor="end" x="92" y="72">전송 L4</text>
+<text class="s" text-anchor="end" x="92" y="85">세그먼트</text>
+<rect class="hd" height="32" rx="4" width="68" x="236" y="58"></rect>
+<text text-anchor="middle" x="270" y="78">TCP</text>
+<rect class="pay" height="32" rx="4" width="92" x="304" y="58"></rect>
+<text text-anchor="middle" x="350" y="78">데이터</text>
+<text class="b" text-anchor="end" x="92" y="116">네트워크 L3</text>
+<text class="s" text-anchor="end" x="92" y="129">패킷</text>
+<rect class="hd" height="32" rx="4" width="68" x="168" y="102"></rect>
+<text text-anchor="middle" x="202" y="122">IP</text>
+<rect class="hd" height="32" rx="4" width="68" x="236" y="102"></rect>
+<text text-anchor="middle" x="270" y="122">TCP</text>
+<rect class="pay" height="32" rx="4" width="92" x="304" y="102"></rect>
+<text text-anchor="middle" x="350" y="122">데이터</text>
+<text class="b" text-anchor="end" x="92" y="160">데이터링크 L2</text>
+<text class="s" text-anchor="end" x="92" y="173">프레임</text>
+<rect class="hd" height="32" rx="4" width="68" x="100" y="146"></rect>
+<text text-anchor="middle" x="134" y="166">프레임</text>
+<rect class="hd" height="32" rx="4" width="68" x="168" y="146"></rect>
+<text text-anchor="middle" x="202" y="166">IP</text>
+<rect class="hd" height="32" rx="4" width="68" x="236" y="146"></rect>
+<text text-anchor="middle" x="270" y="166">TCP</text>
+<rect class="pay" height="32" rx="4" width="92" x="304" y="146"></rect>
+<text text-anchor="middle" x="350" y="166">데이터</text>
+<text class="s" text-anchor="middle" x="200" y="192">같은 바이트열을 계층마다 다르게 부른다</text>
+</svg>
+<figcaption><b>캡슐화</b> — 보낼 때는 아래로 내려가며 헤더가 하나씩 앞에 붙고, 받을 때는 위로 올라가며 하나씩 벗는다. 통제가 어느 계층에 있느냐가 무엇을 볼 수 있느냐를 정한다: L3 패킷 필터는 IP까지, L4 방화벽은 TCP 포트까지, L7 프록시·WAF는 노란 데이터까지 본다. 그래서 암호화는 아래 계층의 가시성을 지운다.</figcaption>
+</figure>
 <div class="tw"><table>
 <thead>
 <tr>

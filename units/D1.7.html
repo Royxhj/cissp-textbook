@@ -165,6 +165,22 @@ span.xr{font-weight:600;color:var(--sub);border-bottom:1px dotted var(--sub);cur
 #side .done{color:var(--ink)}
 #side .side-unit-shortcuts{display:flex;gap:.2rem;padding:0 0 .25rem .5rem}
 #side .side-unit-shortcut{color:var(--accent);text-decoration:underline;font-size:.8rem}
+
+/* 도식(인라인 SVG). 본문 색 변수를 그대로 쓰므로 밝기 테마를 따라간다. */
+figure.dg{margin:1.1rem 0;padding:.8rem .6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--panel)}
+figure.dg svg{display:block;width:100%;max-width:32rem;height:auto;margin:0 auto}
+figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-height:1.65}
+.dg text{fill:var(--ink);font-size:12px;font-family:inherit}
+.dg .s{fill:var(--sub);font-size:10px}
+.dg .b{font-weight:700}
+.dg .ac{fill:var(--accent);font-weight:700;font-size:10.5px}
+.dg .bx{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.dg .hd{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.dg .pay{fill:var(--add-bg);stroke:var(--add);stroke-width:1.2}
+.dg .lane{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.dg .life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.dg .aw{stroke:var(--accent);stroke-width:1.4;fill:none}
+.dg .awh{fill:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.7">
