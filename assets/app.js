@@ -14,11 +14,11 @@
     var K='cissp.prog', d;
     try{ d=JSON.parse(store.get(K)||'{}')||{} }catch(e){ d={} }
     if(typeof d!=='object'||!d) d={};
-    d.read=d.read||{}; d.q=d.q||{}; d.m=d.m||[]; d.runs=d.runs||[];
+    d.read=d.read||{}; d.q=d.q||{}; d.m=d.m||[]; d.runs=d.runs||[]; d.c=d.c||{}; d.cm=d.cm||[];
     var t=null;
     function save(){ store.set(K,JSON.stringify(d)) }
     function lazy(){ if(t) return; t=setTimeout(function(){t=null;save()},1500) }
-    function clear(){ d.read={}; d.q={}; d.m=[]; d.runs=[]; delete d.last; save() }
+    function clear(){ d.read={}; d.q={}; d.m=[]; d.runs=[]; d.c={}; d.cm=[]; delete d.last; save() }
     return {d:d,save:save,lazy:lazy,clear:clear,
       wrongIds:function(){ return Object.keys(d.q).filter(function(i){return d.q[i].o===1}) }};
   })();
@@ -197,6 +197,14 @@
       if(weak.length) rows.push('<p class="dash-row w">약한 도메인 — '+weak.map(function(k){
         return k+' '+esc(DOMS[k]||'')+' '+Math.round(dom[k][0]/dom[k][1]*100)+'%';
       }).join(' · ')+'</p>');
+    }
+    var cids=Object.keys(d.c||{});
+    if(cids.length){
+      var now=Date.now(), dueN=cids.filter(function(i){return d.c[i].due<=now}).length;
+      var deep=cids.filter(function(i){return d.c[i].b>=4}).length;
+      rows.push('<p class="dash-row">본 카드 <b>'+cids.length+'</b>장 · 4칸 이상 <b>'+deep+'</b>장'+
+        (dueN?' · <a class="ib pr-go" href="cards.html?mode=due">오늘 복습할 카드 '+dueN+'장</a>':'')+
+        (d.cm.length?' · <a class="ib" href="cards.html?mode=marks">북마크 카드 '+d.cm.length+'장</a>':'')+'</p>');
     }
     if(d.runs.length){
       var r=d.runs[d.runs.length-1];

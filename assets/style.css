@@ -278,3 +278,55 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
   body.shrink #results{top:3.2rem}
   .pr-padbox{gap:.25rem}
 }
+
+/* ── 플래시카드 ───────────────────────────────────────────────── */
+.pr-cta{display:flex;flex-wrap:wrap;gap:.5rem}
+.cd{margin:1rem 0;padding:1.4rem 1.2rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel);
+  min-height:11rem;display:flex;flex-direction:column;justify-content:center}
+.cd.open{justify-content:flex-start}
+.cd-front{font-size:1.3rem;font-weight:700;line-height:1.5;margin:0;text-align:center}
+.cd.open .cd-front{font-size:1.1rem;text-align:left;color:var(--accent);
+  border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.8rem}
+.cd-hint{margin:1.2rem 0 0;text-align:center;color:var(--sub);font-size:.82rem}
+.cd-back p{margin:.5rem 0;line-height:1.8}
+.cd-x{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:.4rem;padding:.5rem .7rem;font-size:.92rem}
+.cd-x b{color:var(--warn)}
+.cd-e{background:var(--add-bg);border-left:3px solid var(--add);border-radius:.4rem;padding:.5rem .7rem;font-size:.92rem}
+.cd-e b{color:var(--add)}
+.cd-rate{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 .3rem}
+.cd-rate .ib{flex:1 1 7rem;min-height:3rem;font-weight:700}
+.cd-rate .pr-go{flex:1 1 100%}
+.cd-1{border-color:var(--warn);color:var(--warn)}
+.cd-2{border-color:var(--sub);color:var(--sub)}
+.cd-3{border-color:var(--ex);color:var(--ex)}
+.cd-boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.6rem 0}
+.cd-box{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:.5rem .3rem;text-align:center}
+.cd-box b{display:block;font-size:1.1rem;color:var(--accent)}
+.cd-box span{font-size:.68rem;color:var(--sub);line-height:1.3;display:block}
+
+/* ── 전체 용어집 ─────────────────────────────────────────────── */
+.gl-filters label{display:block}
+.gl-filters input,.gl-filters select{width:100%;padding:.4rem .6rem;border:1px solid var(--line);
+  border-radius:.4rem;background:var(--bg)}
+.gl-jump{display:flex;flex-wrap:wrap;gap:.2rem;margin:.6rem 0}
+.gl-jump a{display:inline-block;min-width:1.9rem;min-height:1.9rem;line-height:1.9rem;text-align:center;
+  border:1px solid var(--line);border-radius:.35rem;text-decoration:none;font-size:.8rem;background:var(--panel)}
+.gl-jump a:hover{border-color:var(--accent)}
+.gl-letter{font-size:1.1rem;margin:2rem 0 .5rem;padding-top:.5rem;scroll-margin-top:5rem}
+.gl-item{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.5rem;
+  background:var(--panel);padding:.7rem .9rem;margin:.6rem 0}
+.gl-item.flash{animation:fl 2.4s ease-out}
+.gl-en{font-size:1.02rem;margin:0 0 .3rem;line-height:1.5}
+.gl-ko{font-weight:400;color:var(--sub);font-size:.92rem}
+.gl-meta{margin:.2rem 0 .4rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.gl-meta .tag{display:inline-block;font-size:.7rem;font-weight:700;border:1px solid var(--accent);
+  color:var(--accent);border-radius:.3rem;padding:0 .4rem}
+.gl-dom{font-size:.7rem;color:var(--sub);border:1px solid var(--line);border-radius:.3rem;padding:0 .35rem}
+.gl-def{margin:.3rem 0;line-height:1.75}
+.gl-x,.gl-e{margin:.4rem 0;font-size:.9rem;line-height:1.7}
+.gl-x b{color:var(--warn)}
+.gl-e b{color:var(--add)}
+.gl-units{margin:.45rem 0 0;font-size:.82rem}
+.gl-units a{margin-right:.4rem}
+.gl-item mark{background:var(--hit);color:inherit}
+@media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }

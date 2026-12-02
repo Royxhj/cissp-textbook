@@ -290,6 +290,58 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
   body.shrink #results{top:3.2rem}
   .pr-padbox{gap:.25rem}
 }
+
+/* ── 플래시카드 ───────────────────────────────────────────────── */
+.pr-cta{display:flex;flex-wrap:wrap;gap:.5rem}
+.cd{margin:1rem 0;padding:1.4rem 1.2rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel);
+  min-height:11rem;display:flex;flex-direction:column;justify-content:center}
+.cd.open{justify-content:flex-start}
+.cd-front{font-size:1.3rem;font-weight:700;line-height:1.5;margin:0;text-align:center}
+.cd.open .cd-front{font-size:1.1rem;text-align:left;color:var(--accent);
+  border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.8rem}
+.cd-hint{margin:1.2rem 0 0;text-align:center;color:var(--sub);font-size:.82rem}
+.cd-back p{margin:.5rem 0;line-height:1.8}
+.cd-x{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:.4rem;padding:.5rem .7rem;font-size:.92rem}
+.cd-x b{color:var(--warn)}
+.cd-e{background:var(--add-bg);border-left:3px solid var(--add);border-radius:.4rem;padding:.5rem .7rem;font-size:.92rem}
+.cd-e b{color:var(--add)}
+.cd-rate{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 .3rem}
+.cd-rate .ib{flex:1 1 7rem;min-height:3rem;font-weight:700}
+.cd-rate .pr-go{flex:1 1 100%}
+.cd-1{border-color:var(--warn);color:var(--warn)}
+.cd-2{border-color:var(--sub);color:var(--sub)}
+.cd-3{border-color:var(--ex);color:var(--ex)}
+.cd-boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.6rem 0}
+.cd-box{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:.5rem .3rem;text-align:center}
+.cd-box b{display:block;font-size:1.1rem;color:var(--accent)}
+.cd-box span{font-size:.68rem;color:var(--sub);line-height:1.3;display:block}
+
+/* ── 전체 용어집 ─────────────────────────────────────────────── */
+.gl-filters label{display:block}
+.gl-filters input,.gl-filters select{width:100%;padding:.4rem .6rem;border:1px solid var(--line);
+  border-radius:.4rem;background:var(--bg)}
+.gl-jump{display:flex;flex-wrap:wrap;gap:.2rem;margin:.6rem 0}
+.gl-jump a{display:inline-block;min-width:1.9rem;min-height:1.9rem;line-height:1.9rem;text-align:center;
+  border:1px solid var(--line);border-radius:.35rem;text-decoration:none;font-size:.8rem;background:var(--panel)}
+.gl-jump a:hover{border-color:var(--accent)}
+.gl-letter{font-size:1.1rem;margin:2rem 0 .5rem;padding-top:.5rem;scroll-margin-top:5rem}
+.gl-item{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.5rem;
+  background:var(--panel);padding:.7rem .9rem;margin:.6rem 0}
+.gl-item.flash{animation:fl 2.4s ease-out}
+.gl-en{font-size:1.02rem;margin:0 0 .3rem;line-height:1.5}
+.gl-ko{font-weight:400;color:var(--sub);font-size:.92rem}
+.gl-meta{margin:.2rem 0 .4rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.gl-meta .tag{display:inline-block;font-size:.7rem;font-weight:700;border:1px solid var(--accent);
+  color:var(--accent);border-radius:.3rem;padding:0 .4rem}
+.gl-dom{font-size:.7rem;color:var(--sub);border:1px solid var(--line);border-radius:.3rem;padding:0 .35rem}
+.gl-def{margin:.3rem 0;line-height:1.75}
+.gl-x,.gl-e{margin:.4rem 0;font-size:.9rem;line-height:1.7}
+.gl-x b{color:var(--warn)}
+.gl-e b{color:var(--add)}
+.gl-units{margin:.45rem 0 0;font-size:.82rem}
+.gl-units a{margin-right:.4rem}
+.gl-item mark{background:var(--hit);color:inherit}
+@media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
 </style>
 </head>
 <body data-base="" data-unit="D7.3">
@@ -309,7 +361,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div id="shade"></div>
 <div id="wrap">
 <nav id="side" aria-label="목차">
-  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 5개</a></li><li><a href="../practice.html?topic=D7.3">문제 풀기 12문항</a></li></ul>
+  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 5개</a></li><li><a href="../practice.html?topic=D7.3">문제 풀기 12문항</a></li><li><a href="../cards.html?topic=D7.3">플래시카드 22장</a></li><li><a href="../glossary.html">전체 용어집 453개</a></li></ul>
   <h4 id="tocTitle">이 단원</h4>
   <ul id="toc"></ul>
   <h4>도메인별 목차</h4>
@@ -319,7 +371,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="crumb">도메인 7 보안 운영 › 7.3</div>
 <h1>구성 관리(CM) 수행 (프로비저닝, 베이스라이닝, 자동화)</h1>
 <div class="en">Perform Configuration Management (CM) (e.g., provisioning, baselining, automation) · ISC2 CISSP Exam Outline(2024-04-15 발효) 7.3</div>
-<p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D7.3">문제 풀기 12문항 채점</a></p>
+<p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D7.3">문제 풀기 12문항 채점</a><a class="ib" href="../cards.html?topic=D7.3">플래시카드 22장</a></p>
 <p class="src" style="border:0;margin:.2rem 0 1rem">표시 없는 본문은 원본 정리 파일의 내용 ·
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
 <b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">구성 관리(Configuration Management)는 <b>시스템이 어떤 상태여야 하는지를 정의하고, 실제 상태를 그 상태로 유지하며, 모든 변화를 알고 있는 것</b>입니다. 원본은 이것을 보안의 기초로 봅니다. 침해의 상당 부분이 제로데이가 아니라 기본 자격증명, 불필요한 서비스, 과도한 권한, 암호화·로깅 미적용 같은 <b>잘못된 설정</b>에서 시작되기 때문입니다. 공식 개요 7.3은 프로비저닝, 베이스라이닝, 자동화를 예로 듭니다.</p>
@@ -571,11 +623,11 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
     var K='cissp.prog', d;
     try{ d=JSON.parse(store.get(K)||'{}')||{} }catch(e){ d={} }
     if(typeof d!=='object'||!d) d={};
-    d.read=d.read||{}; d.q=d.q||{}; d.m=d.m||[]; d.runs=d.runs||[];
+    d.read=d.read||{}; d.q=d.q||{}; d.m=d.m||[]; d.runs=d.runs||[]; d.c=d.c||{}; d.cm=d.cm||[];
     var t=null;
     function save(){ store.set(K,JSON.stringify(d)) }
     function lazy(){ if(t) return; t=setTimeout(function(){t=null;save()},1500) }
-    function clear(){ d.read={}; d.q={}; d.m=[]; d.runs=[]; delete d.last; save() }
+    function clear(){ d.read={}; d.q={}; d.m=[]; d.runs=[]; d.c={}; d.cm=[]; delete d.last; save() }
     return {d:d,save:save,lazy:lazy,clear:clear,
       wrongIds:function(){ return Object.keys(d.q).filter(function(i){return d.q[i].o===1}) }};
   })();
@@ -754,6 +806,14 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
       if(weak.length) rows.push('<p class="dash-row w">약한 도메인 — '+weak.map(function(k){
         return k+' '+esc(DOMS[k]||'')+' '+Math.round(dom[k][0]/dom[k][1]*100)+'%';
       }).join(' · ')+'</p>');
+    }
+    var cids=Object.keys(d.c||{});
+    if(cids.length){
+      var now=Date.now(), dueN=cids.filter(function(i){return d.c[i].due<=now}).length;
+      var deep=cids.filter(function(i){return d.c[i].b>=4}).length;
+      rows.push('<p class="dash-row">본 카드 <b>'+cids.length+'</b>장 · 4칸 이상 <b>'+deep+'</b>장'+
+        (dueN?' · <a class="ib pr-go" href="cards.html?mode=due">오늘 복습할 카드 '+dueN+'장</a>':'')+
+        (d.cm.length?' · <a class="ib" href="cards.html?mode=marks">북마크 카드 '+d.cm.length+'장</a>':'')+'</p>');
     }
     if(d.runs.length){
       var r=d.runs[d.runs.length-1];

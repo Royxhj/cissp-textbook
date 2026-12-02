@@ -93,6 +93,7 @@
     var mode = params.get('mode') || '';
     var doms = Object.keys(DOMAINS).map(function (d) { return option(d, d + ' ' + DOMAINS[d]); }).join('');
     var wrongN = filtered({ only: 'wrong' }).length;
+    var markN = filtered({ only: 'marks' }).length;
     root.innerHTML =
       '<div class="pr-setup">' +
       (topic ? '<p class="pr-scope">' + esc(topic) + ' ' + esc(SHORT[topic] || '') + ' 문항만 고릅니다. ' +
@@ -106,7 +107,7 @@
       '<label>범위<select id="prOnly">' +
       option('', '전체 문항') +
       option('wrong', '틀린 문항만 (' + wrongN + ')', mode === 'wrong') +
-      option('marks', '북마크만 (' + PROG.d.m.length + ')', mode === 'marks') +
+      option('marks', '북마크만 (' + markN + ')', mode === 'marks') +
       '</select></label>' +
       '<label>문항 수<select id="prN">' +
       [10, 20, 50, 100].map(function (n) { return option(n, n + '문항', n === 10); }).join('') +
