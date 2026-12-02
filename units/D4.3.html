@@ -309,6 +309,36 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <div class="box link"><p><span class="tag">연결</span>물리 경로 분리와 관로 사례는 <a class="xr" href="D3.8.html">D3.8 사이트·설비 설계 원칙</a>, 집중 위험은 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 다뤘습니다.</p></div>
 <div class="src">원문 위치: D4.3.md §3 데이터 통신 경로, §7 사례 3 · 공식 개요 4.3 “Data communications (e.g., backhaul networks, satellite)”</div>
 <h2 id="s6"><span class="n">6</span>이메일 인증: SPF, DKIM, DMARC</h2>
+<figure class="dg">
+<svg aria-label="수신 서버가 SPF, DKIM 을 확인하고 DMARC 가 정렬과 정책으로 최종 판정하는 순서" role="img" viewbox="0 0 400 252">
+<rect class="bx" height="28" rx="5" width="160" x="120" y="8"></rect>
+<text text-anchor="middle" x="200" y="27">메일 도착</text>
+<line class="aw" x1="200" x2="200" y1="36" y2="48"></line>
+<polygon class="awh" points="200,54 195,45 205,45"></polygon>
+<rect class="hd" height="46" rx="5" width="170" x="20" y="58"></rect>
+<text class="b" text-anchor="middle" x="105" y="77">SPF</text>
+<text class="s" text-anchor="middle" x="105" y="94">보낸 IP 가 허용 목록인가</text>
+<rect class="hd" height="46" rx="5" width="170" x="210" y="58"></rect>
+<text class="b" text-anchor="middle" x="295" y="77">DKIM</text>
+<text class="s" text-anchor="middle" x="295" y="94">서명이 유효한가</text>
+<line class="aw" x1="105" x2="160" y1="104" y2="128"></line>
+<line class="aw" x1="295" x2="240" y1="104" y2="128"></line>
+<polygon class="awh" points="200,136 189,128 203,124"></polygon>
+<rect class="pay" height="48" rx="5" width="280" x="60" y="136"></rect>
+<text class="b" text-anchor="middle" x="200" y="155">DMARC</text>
+<text class="s" text-anchor="middle" x="200" y="172">둘 중 하나가 From 도메인과 정렬된 채로 통과했는가</text>
+<line class="aw" x1="200" x2="200" y1="184" y2="196"></line>
+<polygon class="awh" points="200,202 195,193 205,193"></polygon>
+<rect class="ok" height="28" rx="5" width="100" x="30" y="206"></rect>
+<text text-anchor="middle" x="80" y="225">none</text>
+<rect class="pay" height="28" rx="5" width="100" x="150" y="206"></rect>
+<text text-anchor="middle" x="200" y="225">quarantine</text>
+<rect class="bx" height="28" rx="5" width="100" x="270" y="206"></rect>
+<text text-anchor="middle" x="320" y="225">reject</text>
+<text class="s" text-anchor="middle" x="200" y="248">실패했을 때 어떻게 할지는 발신 도메인이 정책으로 정한다</text>
+</svg>
+<figcaption><b>DMARC 가 둘을 묶는다</b> — SPF 는 봉투 발신자의 IP 를, DKIM 은 서명을 본다. 둘 다 사용자가 화면에서 보는 <b>From 헤더</b>와는 다른 값을 검사할 수 있다는 것이 빈틈이고, DMARC 가 요구하는 <b>정렬(alignment)</b>이 그 빈틈을 막는다. 그래서 SPF 와 DKIM 이 통과해도 정렬되지 않으면 DMARC 는 실패로 본다. 도입은 보통 none 으로 리포트만 받아 보다가 quarantine, reject 로 조인다.</figcaption>
+</figure>
 <h3 id="s6-why">왜 필요한가</h3>
 <p>이메일에는 <b>발신자를 검증하는 수단이 원래 없었습니다.</b> 누구나 임의의 주소로 보낸 것처럼 꾸밀 수 있어 도메인 사칭이 피싱의 기반이 됩니다. 세 표준이 이를 보완합니다.</p>
 <div class="tw"><table>

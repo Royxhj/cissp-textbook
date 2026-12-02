@@ -253,6 +253,35 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <div class="box link"><p><span class="tag">연결</span>검증 가능한 규칙의 조건은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>, 법·계약상 의무의 차이는 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>, 요구사항을 개발 단계에서 정의하고 추적하는 일은 <a class="xr" href="D3.10.html">D3.10 정보시스템 생애주기</a>과 <a class="xr" href="D8.1.html">D8.1 SDLC 보안</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.3.md §2, §3 보안 요구사항의 출처 · 공식 개요 3.3 “Select controls based upon systems security requirements”</div>
 <h2 id="s2"><span class="n">2</span>NIST RMF 7단계</h2>
+<figure class="dg">
+<svg aria-label="NIST RMF 7단계가 준비에서 시작해 감시를 거쳐 다시 돌아오는 순환 구조" role="img" viewbox="0 0 400 240">
+<ellipse class="dim" cx="200" cy="120" fill="none" rx="148" ry="92"></ellipse>
+<rect class="hd" height="26" rx="5" width="66" x="167" y="15"></rect>
+<text text-anchor="middle" x="200" y="32">준비</text>
+<rect class="hd" height="26" rx="5" width="66" x="283" y="50"></rect>
+<text text-anchor="middle" x="316" y="67">분류</text>
+<rect class="hd" height="26" rx="5" width="66" x="311" y="127"></rect>
+<text text-anchor="middle" x="344" y="144">선정</text>
+<rect class="hd" height="26" rx="5" width="66" x="231" y="190"></rect>
+<text text-anchor="middle" x="264" y="207">구현</text>
+<rect class="hd" height="26" rx="5" width="66" x="103" y="190"></rect>
+<text text-anchor="middle" x="136" y="207">평가</text>
+<rect class="hd" height="26" rx="5" width="66" x="23" y="127"></rect>
+<text text-anchor="middle" x="56" y="144">인가</text>
+<rect class="hd" height="26" rx="5" width="66" x="51" y="50"></rect>
+<text text-anchor="middle" x="84" y="67">감시</text>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(264,37) rotate(17)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(344,100) rotate(70)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(316,177) rotate(142)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(200,212) rotate(180)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(84,177) rotate(-142)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(56,100) rotate(-70)"></polygon>
+<polygon class="awh" points="6,0 -4,4 -4,-4" transform="translate(136,37) rotate(-17)"></polygon>
+<text class="b" text-anchor="middle" x="200" y="120">NIST RMF</text>
+<text class="s" text-anchor="middle" x="200" y="136">7단계 순환</text>
+</svg>
+<figcaption><b>끝나지 않는다</b> — 감시(Monitor)에서 얻은 변화가 다시 분류와 선정을 흔들기 때문에 RMF 는 직선이 아니라 고리다. 시험에서 자주 걸리는 자리는 둘이다. <b>준비(Prepare)</b> 는 2018년 개정으로 들어온 1단계이고, <b>인가(Authorize)</b> 는 기술 담당이 아니라 책임자가 잔여 위험을 받아들이는 경영 판단이다. 분류를 잘못하면 그 뒤 모든 단계가 어긋나므로 분류가 사실상의 출발점이다.</figcaption>
+</figure>
 <h3 id="s2-easy">쉬운 설명</h3>
 <p>NIST SP 800-37의 위험 관리 프레임워크(RMF, Risk Management Framework)는 시스템 하나에 통제를 고르고 운영을 승인하기까지의 단계를 정리한 것입니다.</p>
 <div class="tw"><table>

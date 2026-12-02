@@ -303,6 +303,35 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <div class="box link"><p><span class="tag">연결</span>은닉 채널과 비간섭은 <a class="xr" href="D3.2.html">D3.2 보안 모델</a>·<a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>, 하드웨어 보안 요소와 메모리 키 소거는 <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>, 임베디드 기기의 물리 접근 위험은 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.7.md §3 부채널 공격, 오류 주입, §7 사례 1 · 공식 개요 3.7 “Side-channel”, “Fault injection”, “Timing”</div>
 <h2 id="s7"><span class="n">7</span>중간자, 다운그레이드, 리플레이</h2>
+<figure class="dg">
+<svg aria-label="중간자 공격에서 공격자는 양쪽과 각각 별도의 암호화 세션을 맺는다" role="img" viewbox="0 0 400 206">
+<rect class="bx" height="40" rx="5" width="96" x="8" y="60"></rect>
+<text text-anchor="middle" x="56" y="78">클라이언트</text>
+<text class="s" text-anchor="middle" x="56" y="93">자물쇠가 보인다</text>
+<rect class="pay" height="40" rx="5" width="96" x="152" y="60"></rect>
+<text class="b" text-anchor="middle" x="200" y="78">공격자</text>
+<text class="s" text-anchor="middle" x="200" y="93">두 세션을 중계</text>
+<rect class="bx" height="40" rx="5" width="96" x="296" y="60"></rect>
+<text text-anchor="middle" x="344" y="78">서버</text>
+<text class="s" text-anchor="middle" x="344" y="93">정상으로 보인다</text>
+<line class="aw" x1="104" x2="144" y1="74" y2="74"></line>
+<polygon class="awh" points="150,74 141,69 141,79"></polygon>
+<line class="aw" x1="144" x2="110" y1="88" y2="88"></line>
+<polygon class="awh" points="104,88 113,83 113,93"></polygon>
+<line class="aw" x1="248" x2="288" y1="74" y2="74"></line>
+<polygon class="awh" points="294,74 285,69 285,79"></polygon>
+<line class="aw" x1="288" x2="254" y1="88" y2="88"></line>
+<polygon class="awh" points="248,88 257,83 257,93"></polygon>
+<text class="ac" text-anchor="middle" x="127" y="48">세션 1 (암호화)</text>
+<text class="ac" text-anchor="middle" x="272" y="48">세션 2 (암호화)</text>
+<text class="s" text-anchor="middle" x="200" y="28">양쪽 모두 "암호화됐다"고 느낀다 — 그래서 눈치채지 못한다</text>
+<text class="s" text-anchor="middle" x="200" y="128">가로채기가 성립하는 조건: 상대가 누구인지 확인하지 않는다</text>
+<rect class="ok" height="46" rx="5" width="320" x="40" y="146"></rect>
+<text class="b" text-anchor="middle" x="200" y="165">막는 법</text>
+<text class="s" text-anchor="middle" x="200" y="182">인증서 검증과 핀닝 · 상호 인증 · 구버전 협상 거부 · 공개 와이파이 회피</text>
+</svg>
+<figcaption><b>암호화는 가로채기를 막지 못한다</b> — 공격자가 양쪽과 각각 정상적인 암호 세션을 맺으면 두 당사자 모두 자물쇠를 본다. 빠진 것은 암호가 아니라 <b>상대가 누구인지에 대한 확인</b>이다. 다운그레이드 공격은 여기에 한 수를 더해 약한 버전·약한 알고리즘으로 협상을 끌어내리고, 리플레이는 가로챈 메시지를 그대로 다시 보낸다. 그래서 대응은 인증서 검증, 상호 인증, 구버전 거부, 임시값(nonce)·타임스탬프다.</figcaption>
+</figure>
 <h3 id="s7-mitm">중간자 공격</h3>
 <p><b>중간자 공격(Man-in-the-Middle, MITM)</b>은 공격자가 통신 양측 사이에 끼어들어 각각과 별도의 연결을 맺는 것입니다. 양측은 서로 직접 통신한다고 믿습니다. 원본은 가능 조건을 한 줄로 정리합니다. <b>상대방의 신원 검증이 없거나 실패할 때.</b></p>
 <ul>

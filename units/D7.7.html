@@ -263,6 +263,40 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <div class="box link"><p><span class="tag">연결</span>방화벽 유형은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 1절, 규칙 기반 접근 통제와 암묵적 거부는 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>의 5절, 유출 모니터링은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>의 6절에서 다룹니다.</p></div>
 <div class="src">원문 위치: D7.7.md §3 방화벽, §7 사례 1, 사례 2 · 공식 개요 7.7 “Firewalls (e.g., next generation, web application, network)”</div>
 <h2 id="s3"><span class="n">3</span>IDS / IPS 운영</h2>
+<figure class="dg">
+<svg aria-label="IPS 는 통신 경로 위에 인라인으로 놓이고 IDS 는 미러 포트로 복사본만 받는다" role="img" viewbox="0 0 400 226">
+<text class="b" x="20" y="18">IPS · 인라인</text>
+<rect class="bx" height="30" rx="5" width="78" x="12" y="30"></rect>
+<text class="s" text-anchor="middle" x="51" y="50">인터넷</text>
+<rect class="hd" height="30" rx="5" width="78" x="156" y="30"></rect>
+<text class="b" text-anchor="middle" x="195" y="50">IPS</text>
+<rect class="bx" height="30" rx="5" width="78" x="300" y="30"></rect>
+<text class="s" text-anchor="middle" x="339" y="50">내부망</text>
+<line class="aw" x1="90" x2="148" y1="45" y2="45"></line>
+<polygon class="awh" points="154,45 145,40 145,50"></polygon>
+<line class="aw" x1="234" x2="292" y1="45" y2="45"></line>
+<polygon class="awh" points="298,45 289,40 289,50"></polygon>
+<text class="s" text-anchor="middle" x="195" y="78">경로 위에 있으니 막을 수 있다. 대신 고장나면 통신이 멈춘다</text>
+<line class="dim" x1="12" x2="388" y1="98" y2="98"></line>
+<text class="b" x="20" y="124">IDS · 탭 / 미러</text>
+<rect class="bx" height="30" rx="5" width="78" x="12" y="136"></rect>
+<text class="s" text-anchor="middle" x="51" y="156">인터넷</text>
+<rect class="hd" height="30" rx="5" width="78" x="156" y="136"></rect>
+<text class="s" text-anchor="middle" x="195" y="156">스위치 · 탭</text>
+<rect class="bx" height="30" rx="5" width="78" x="300" y="136"></rect>
+<text class="s" text-anchor="middle" x="339" y="156">내부망</text>
+<line class="aw" x1="90" x2="148" y1="151" y2="151"></line>
+<polygon class="awh" points="154,151 145,146 145,156"></polygon>
+<line class="aw" x1="234" x2="292" y1="151" y2="151"></line>
+<polygon class="awh" points="298,151 289,146 289,156"></polygon>
+<line class="aw2" x1="195" x2="195" y1="166" y2="182"></line>
+<polygon class="awh2" points="195,188 190,179 200,179"></polygon>
+<rect class="pay" height="26" rx="5" width="98" x="146" y="190"></rect>
+<text class="s" text-anchor="middle" x="195" y="207">IDS (복사본)</text>
+<text class="s" text-anchor="middle" x="330" y="196">경보만 낸다</text>
+</svg>
+<figcaption><b>자리가 능력과 위험을 함께 정한다</b> — IPS 는 트래픽이 지나가는 길 위에 있어 차단할 수 있지만, 장애나 오탐이 곧 업무 중단이 된다(그래서 fail-open 과 fail-closed 중 무엇으로 둘지가 설계 결정이다). IDS 는 미러된 복사본만 보므로 통신에 영향을 주지 않는 대신 막지 못하고 경보만 낸다. 어느 쪽이든 서명 갱신과 튜닝을 멈추면 오탐에 묻혀 아무도 경보를 보지 않게 된다.</figcaption>
+</figure>
 <p>탐지 방식과 배치는 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>의 2절에서 다뤘고, 여기서는 유지 관점입니다.</p>
 <ul>
 <li><b>시그니처 갱신</b>: 갱신이 멈춘 IDS는 과거 공격만 봅니다.</li>

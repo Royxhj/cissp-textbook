@@ -238,6 +238,24 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 </table></div>
 <p>허브는 모든 포트로 트래픽을 복제하므로 도청에 취약하며 현대 네트워크에서는 쓰지 않습니다. 원본은 <b>SPAN/미러 포트</b>가 같은 성질(복제)을 모니터링 목적으로 쓴다고 덧붙입니다.</p>
 <h2 id="s1"><span class="n">1</span>방화벽 유형</h2>
+<figure class="dg">
+<svg aria-label="방화벽 유형을 동작 계층에 맞춰 놓은 그림. 위로 갈수록 더 많이 보지만 비용이 커진다." role="img" viewbox="0 0 400 214">
+<text class="b" text-anchor="end" x="86" y="46">L7 응용</text>
+<rect class="hd" height="44" rx="5" width="280" x="100" y="20"></rect>
+<text text-anchor="middle" x="240" y="39">프록시 · WAF · NGFW</text>
+<text class="s" text-anchor="middle" x="240" y="55">내용과 앱을 식별한다</text>
+<text class="b" text-anchor="end" x="86" y="108">L4 전송</text>
+<rect class="hd" height="44" rx="5" width="280" x="100" y="82"></rect>
+<text text-anchor="middle" x="240" y="101">상태 기반 (stateful)</text>
+<text class="s" text-anchor="middle" x="240" y="117">연결 상태를 기억한다</text>
+<text class="b" text-anchor="end" x="86" y="170">L3 네트워크</text>
+<rect class="hd" height="44" rx="5" width="280" x="100" y="144"></rect>
+<text text-anchor="middle" x="240" y="163">패킷 필터 (stateless)</text>
+<text class="s" text-anchor="middle" x="240" y="179">주소와 포트만 본다</text>
+<text class="s" text-anchor="middle" x="200" y="206">위로 갈수록 더 많이 보지만 처리 비용이 커진다</text>
+</svg>
+<figcaption><b>어느 계층에서 보느냐가 유형을 가른다</b> — 패킷 필터는 헤더의 주소·포트만 보므로 빠르지만 연결의 맥락을 모른다. 상태 기반은 연결 상태표를 들고 있어 응답인지 새 연결인지 구분한다. 프록시·WAF·NGFW 는 내용까지 열어 보므로 애플리케이션 공격을 막을 수 있지만 암호화된 트래픽은 복호화해야 보이고, 그만큼 느리고 비싸다.</figcaption>
+</figure>
 <div class="tw"><table>
 <tr><th>유형(계층)</th><th>판단 기준</th><th>한계</th></tr>
 <tr><td><b>패킷 필터</b> (3·4)</td><td>IP·포트·프로토콜</td><td><b>연결 상태를 모른다</b></td></tr>

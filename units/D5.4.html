@@ -331,6 +331,40 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 C.</b> 같은 사용자라도 요청 시점의 신호에 따라 결정이 달라지는 것이 위험 기반 접근 통제다. 결정은 허용, 추가 인증 요구, 제한된 접근, 거부로 조정된다. 제로 트러스트의 지속 평가를 구현하는 수단이며 신호 품질이 통제 품질을 결정한다.</p><ul><li>A · DAC 는 객체 소유자의 권한 부여 재량을 뜻한다.</li><li>B · 고정 거부가 아니라 조건에 따라 접근 수준이 달라지고 있다.</li><li>D · MAC 은 분류 라벨 기반 강제이며 위험 점수와 무관하다.</li></ul><div class="src">원문 위치 · D5.4-Q07</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D5.4.md §3 ABAC, Risk-Based Access Control, §7 사례 5 · 공식 개요 5.4 “Attribute-based access control (ABAC)”, “Risk based access control” · 기존 문제 Q07 주제</div>
 <h2 id="s7"><span class="n">7</span>접근 정책 집행 구조 (PDP / PEP)</h2>
+<figure class="dg">
+<svg aria-label="요청이 PEP 를 거쳐 PDP 의 판단을 받고, PDP 는 PAP 의 정책과 PIP 의 속성을 참고한다" role="img" viewbox="0 0 400 236">
+<rect class="bx" height="34" rx="5" width="78" x="8" y="96"></rect>
+<text text-anchor="middle" x="47" y="117">요청자</text>
+<rect class="hd" height="46" rx="5" width="90" x="112" y="90"></rect>
+<text class="b" text-anchor="middle" x="157" y="110">PEP</text>
+<text class="s" text-anchor="middle" x="157" y="126">집행</text>
+<rect class="hd" height="46" rx="5" width="90" x="232" y="90"></rect>
+<text class="b" text-anchor="middle" x="277" y="110">PDP</text>
+<text class="s" text-anchor="middle" x="277" y="126">결정</text>
+<rect class="bx" height="34" rx="5" width="90" x="232" y="14"></rect>
+<text text-anchor="middle" x="277" y="35">PAP · 정책</text>
+<rect class="bx" height="34" rx="5" width="90" x="232" y="178"></rect>
+<text text-anchor="middle" x="277" y="199">PIP · 속성</text>
+<rect class="ok" height="34" rx="5" width="54" x="340" y="96"></rect>
+<text class="s" text-anchor="middle" x="367" y="117">자원</text>
+<line class="aw" x1="86" x2="104" y1="113" y2="113"></line>
+<polygon class="awh" points="110,113 101,108 101,118"></polygon>
+<line class="aw" x1="202" x2="224" y1="104" y2="104"></line>
+<polygon class="awh" points="230,104 221,99 221,109"></polygon>
+<text class="s" text-anchor="middle" x="216" y="96">질의</text>
+<line class="aw2" x1="224" x2="204" y1="124" y2="124"></line>
+<polygon class="awh2" points="198,124 207,119 207,129"></polygon>
+<text class="s" text-anchor="middle" x="214" y="142">허용·거부</text>
+<line class="dim" x1="277" x2="277" y1="48" y2="88"></line>
+<line class="dim" x1="277" x2="277" y1="138" y2="176"></line>
+<line class="aw" x1="157" x2="157" y1="136" y2="152"></line>
+<polygon class="awh" points="157,158 152,149 162,149"></polygon>
+<text class="s" text-anchor="middle" x="157" y="174">허용된 요청만 통과</text>
+<line class="aw" x1="186" x2="340" y1="166" y2="124"></line>
+<polygon class="awh" points="346,122 337,118 340,128"></polygon>
+</svg>
+<figcaption><b>결정과 집행은 다른 자리다</b> — PEP 는 길목에 서서 막거나 통과시킬 뿐 스스로 판단하지 않고, 판단은 PDP 가 한다. PDP 는 PAP 가 관리하는 <b>정책</b>과 PIP 가 주는 <b>속성</b>(부서, 기기 상태, 시간, 위치)을 받아 결정한다. ABAC 와 위험 기반 통제가 가능한 이유가 이 분리이고, 판단을 못 하는 상황에서는 <b>기본 거부</b>로 떨어져야 한다.</figcaption>
+</figure>
 <p>공식 개요가 명시한 항목입니다. 인가는 <b>결정과 집행을 분리</b>합니다.</p>
 <div class="tw"><table>
 <tr><th>구성요소</th><th>역할</th></tr>
