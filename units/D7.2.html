@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.2">
@@ -383,7 +392,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D7.1.html">D7.1 조사</a> · <a class="xr" href="D8.3.html">D8.3 소프트웨어 보안 효과성</a></td><td>증거로서의 로그, 소프트웨어 감사 로그. 5절의 로그 관리를 참조 (5절)</td></tr>
 <tr><td><a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a> · <a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a></td><td>로그 검토, 침해 공격 시뮬레이션, 지속적 모니터링(ISCM) (3절, 5절)</td></tr>
 <tr><td><a class="xr" href="D2.6.html">D2.6 데이터 보안 통제</a></td><td>DLP와 데이터 보호 (6절)</td></tr>
-<tr><td><a class="xr" href="D1.10.html">D1.10 위협 모델링</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>MITRE ATT&amp;CK, 위협 모델링과 공격 기법 (3절, 7절)</td></tr>
+<tr><td><a class="xr" href="D1.10.html">D1.10 위협 모델링</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td><a class="gt" href="../glossary.html#t-mitre-attack" title="전체 용어집 — MITRE ATT&amp;CK · 공격 전술·기법 지식 베이스">MITRE ATT&amp;CK</a>, 위협 모델링과 공격 기법 (3절, 7절)</td></tr>
 <tr><td><a class="xr" href="D7.6.html">D7.6 사고 관리</a></td><td>사고 대응. 탐지 이후 (1절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>탐지 체계의 네 단계와 지표</h2>
@@ -398,7 +407,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>지표</th><th>의미</th></tr>
 <tr><td><b>MTTD</b> Mean Time To Detect</td><td>침해 발생부터 탐지까지</td></tr>
 <tr><td><b>MTTR</b> Mean Time To Respond / Recover</td><td>탐지부터 대응·복구까지</td></tr>
-<tr><td><b>체류 시간</b> dwell time</td><td>공격자가 탐지되지 않고 머문 기간</td></tr>
+<tr><td><b>체류 시간</b> <a class="gt" href="../glossary.html#t-dwell-time" title="전체 용어집 — Dwell Time · 체류 시간">dwell time</a></td><td>공격자가 탐지되지 않고 머문 기간</td></tr>
 </table></div>
 <p>원본은 탐지 체계의 성숙도를 <b>경보 처리율과 평균 탐지·대응 시간</b>으로 측정한다고 말합니다.</p>
 <div class="src">원문 위치: D7.2.md §2 · 공식 개요 7.2 “Conduct logging and monitoring activities”</div>
@@ -421,7 +430,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>상태 프로토콜 분석</td><td>프로토콜 규격 위반</td><td>규격 일탈 탐지 / 구현 복잡</td></tr>
 <tr><td>휴리스틱·행위</td><td>행위 조합 평가</td><td>변형 대응 / 해석 어려움</td></tr>
 </table></div>
-<p>회피 기법: <b>암호화</b>(TLS 검사는 중간 복호화가 필요하고 프라이버시·법적 문제를 낳음), <b>단편화·재조립 차이</b>, <b>느린 공격(low and slow)</b>, <b>정상 서비스 악용</b>(널리 쓰이는 클라우드 서비스를 C2로 써서 평판으로 구분 불가).</p>
+<p>회피 기법: <b>암호화</b>(<a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 검사는 중간 복호화가 필요하고 프라이버시·법적 문제를 낳음), <b>단편화·재조립 차이</b>, <b>느린 공격(low and slow)</b>, <b>정상 서비스 악용</b>(널리 쓰이는 클라우드 서비스를 C2로 써서 평판으로 구분 불가).</p>
 <div class="box link"><p><span class="tag">연결</span>IDS/IPS의 네트워크 관점은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 2절, 예방·탐지 통제의 분류는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D7.2-Q01</div>
 <p>오탐이 IDS 보다 IPS 에서 더 큰 운영상 결과를 낳는 이유는?</p><ol type="A"><li>IPS 가 더 많은 로그를 저장하므로 오탐이 디스크 공간을 더 빨리 소비한다.</li><li>IPS 는 인라인에 위치해 트래픽을 차단하므로 오탐이 정상 서비스를 중단시킨다.</li><li>IDS 와 달리 IPS 는 배치 후 튜닝할 수 없다.</li><li>IPS 는 SIEM 에 보고하지만 IDS 는 보고하지 않는다.</li></ol>
@@ -528,7 +537,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p><b>IOC</b>(해시, IP, 도메인, URL)는 쉽게 바뀌어 수명이 짧고, <b>TTP</b>(행동 방식)는 바꾸기 어려워 탐지 가치가 깁니다. <b>고통의 피라미드(Pyramid of Pain)</b>: 해시·IP는 공격자가 쉽게 바꾸고, TTP를 탐지하면 공격자가 가장 고통스럽습니다. 원본은 <b>IOC 중심에서 TTP 중심 탐지로 옮겨 가는 것</b>을 성숙화 방향으로 봅니다.</p>
 <p>피드 운영: 적합성(우리 산업·기술 스택과 무관한 지표는 소음), 적시성과 수명(오래된 IOC는 오탐, 만료 관리), <b>자동 차단의 위험</b>(신뢰도에 따라 차단·경보·기록 구분), 공유 표준(STIX 표현, TAXII 전송, NIST SP 800-150).</p>
-<p><b>원문 사례 — 외부 피드 자동 차단이 만든 장애.</b> 외부 피드의 IP 목록을 검증 없이 자동 차단에 연결했다가, 피드에 들어 있던 공용 CDN 주소 하나가 차단되어 다수 업무 서비스가 멈췄습니다. 자동 차단은 고신뢰 지표로 한정하고, 중간 신뢰는 경보, 저신뢰는 기록으로만 쓰고, IOC 만료 관리를 도입했습니다.</p>
+<p><b>원문 사례 — 외부 피드 자동 차단이 만든 장애.</b> 외부 피드의 IP 목록을 검증 없이 자동 차단에 연결했다가, 피드에 들어 있던 공용 <a class="gt" href="../glossary.html#t-cdn" title="전체 용어집 — CDN · 콘텐츠 전송 네트워크">CDN</a> 주소 하나가 차단되어 다수 업무 서비스가 멈췄습니다. 자동 차단은 고신뢰 지표로 한정하고, 중간 신뢰는 경보, 저신뢰는 기록으로만 쓰고, IOC 만료 관리를 도입했습니다.</p>
 <h3 id="s7-hunt">위협 헌팅</h3>
 <p><b>경보를 기다리지 않고 가설을 세워 능동적으로 침해 흔적을 찾는 활동</b>입니다. 가설 수립 → 데이터 조회 → 분석 → (발견 시) 사고 대응 / (미발견 시) 탐지 규칙 추가. 전제는 충분한 로그 커버리지이고, 가설은 위협 인텔리전스의 TTP, ATT&amp;CK 기법, 환경의 취약 지점, 과거 사고에서 나옵니다.</p>
 <p>원본은 헌팅의 산출물이 <b>침해 발견보다 새로운 탐지 규칙과 가시성 공백 식별인 경우가 더 흔하고 더 가치 있다</b>고 말합니다. “발견하지 못함”도 결과이지만, “없다”가 아니라 <b>“이 데이터 범위에서 이 기법의 흔적을 찾지 못했다”</b>로 기록합니다.</p>
@@ -579,7 +588,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D7.2.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">IDS / IPS — Intrusion Detection System / Intrusion Prevention System</span> <span class="term-ko">· 침입 탐지 시스템 / 침입 방지 시스템</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">IDS / IPS — Intrusion Detection System / Intrusion Prevention System</span> <span class="term-ko">· 침입 탐지 시스템 / 침입 방지 시스템</span> <a class="gt-more" href="../glossary.html#t-ids-ips">용어집 ↗</a></h3>
 <p>탐지·경보만 하는 시스템과 탐지 후 차단까지 하는 시스템.</p>
 <h3 id="glossary-2"><span lang="en">NIDS / HIDS — Network Intrusion Detection System / Host-based Intrusion Detection System</span> <span class="term-ko">· 네트워크 기반 침입 탐지 / 호스트 기반 침입 탐지</span></h3>
 <p>네트워크 기반과 호스트 기반 침입 탐지.</p>
@@ -595,27 +604,27 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>이벤트에 자산·사용자·위협 정보를 결합해 판단 가능하게 만드는 과정.</p>
 <h3 id="glossary-8"><span lang="en">Correlation</span> <span class="term-ko">· 상관분석</span></h3>
 <p>여러 이벤트를 연결해 단일 이벤트에 없는 의미를 도출하는 분석.</p>
-<h3 id="glossary-9"><span lang="en">Alert Fatigue</span> <span class="term-ko">· 경보 피로</span></h3>
+<h3 id="glossary-9"><span lang="en">Alert Fatigue</span> <span class="term-ko">· 경보 피로</span> <a class="gt-more" href="../glossary.html#t-alert-fatigue">용어집 ↗</a></h3>
 <p>과다한 경보로 분석가가 경보를 무시하게 되는 현상.</p>
-<h3 id="glossary-10"><span lang="en">MTTD / MTTR — Mean Time to Detect / Mean Time to Respond or Recover</span> <span class="term-ko">· 평균 탐지 시간 / 평균 대응·복구 시간</span></h3>
+<h3 id="glossary-10"><span lang="en">MTTD / MTTR — Mean Time to Detect / Mean Time to Respond or Recover</span> <span class="term-ko">· 평균 탐지 시간 / 평균 대응·복구 시간</span> <a class="gt-more" href="../glossary.html#t-mttd-mttr">용어집 ↗</a></h3>
 <p>평균 탐지 시간과 평균 대응·복구 시간.</p>
-<h3 id="glossary-11"><span lang="en">Dwell Time</span> <span class="term-ko">· 체류 시간</span></h3>
+<h3 id="glossary-11"><span lang="en">Dwell Time</span> <span class="term-ko">· 체류 시간</span> <a class="gt-more" href="../glossary.html#t-dwell-time">용어집 ↗</a></h3>
 <p>공격자가 탐지되지 않고 환경에 머문 기간.</p>
-<h3 id="glossary-12"><span lang="en">Egress Monitoring</span> <span class="term-ko">· 유출 모니터링</span></h3>
+<h3 id="glossary-12"><span lang="en">Egress Monitoring</span> <span class="term-ko">· 유출 모니터링</span> <a class="gt-more" href="../glossary.html#t-egress-monitoring">용어집 ↗</a></h3>
 <p>조직에서 나가는 트래픽을 감시해 유출과 명령·제어를 탐지하는 활동.</p>
 <h3 id="glossary-13"><span lang="en">DLP (Data Loss Prevention)</span> <span class="term-ko">· 데이터 유출 방지</span></h3>
 <p>민감 데이터의 전송을 콘텐츠 검사로 탐지·차단하는 통제.</p>
-<h3 id="glossary-14"><span lang="en">DNS Tunneling</span> <span class="term-ko">· DNS 터널링</span></h3>
+<h3 id="glossary-14"><span lang="en">DNS Tunneling</span> <span class="term-ko">· DNS 터널링</span> <a class="gt-more" href="../glossary.html#t-dns-tunneling">용어집 ↗</a></h3>
 <p>DNS 질의에 데이터를 실어 보내는 유출·통신 기법.</p>
 <h3 id="glossary-15"><span lang="en">Beaconing</span> <span class="term-ko">· 비컨</span></h3>
 <p>감염 단말이 명령·제어 서버에 주기적으로 접속하는 패턴.</p>
-<h3 id="glossary-16"><span lang="en">IoC — Indicator of Compromise</span> <span class="term-ko">· 침해 지표</span></h3>
+<h3 id="glossary-16"><span lang="en">IoC — Indicator of Compromise</span> <span class="term-ko">· 침해 지표</span> <a class="gt-more" href="../glossary.html#t-ioc-ttp">용어집 ↗ IOC / TTP</a> <a class="gt-more" href="../glossary.html#t-ioc">용어집 ↗ Indicator of Compromise</a></h3>
 <p>해시, IP, 도메인 같은 구체적 침해 지표. 수명이 짧다.</p>
-<h3 id="glossary-17"><span lang="en">TTP (Tactics, Techniques, Procedures)</span> <span class="term-ko">· 전술·기법·절차</span></h3>
+<h3 id="glossary-17"><span lang="en">TTP (Tactics, Techniques, Procedures)</span> <span class="term-ko">· 전술·기법·절차</span> <a class="gt-more" href="../glossary.html#t-ioc-ttp">용어집 ↗</a></h3>
 <p>공격자의 행동 방식. 바꾸기 어려워 탐지 가치가 길다.</p>
-<h3 id="glossary-18"><span lang="en">STIX / TAXII — Structured Threat Information Expression / Trusted Automated Exchange of Intelligence Information</span> <span class="term-ko">· 위협 정보 표현 형식 / 위협 정보 교환 프로토콜</span></h3>
+<h3 id="glossary-18"><span lang="en">STIX / TAXII — Structured Threat Information Expression / Trusted Automated Exchange of Intelligence Information</span> <span class="term-ko">· 위협 정보 표현 형식 / 위협 정보 교환 프로토콜</span> <a class="gt-more" href="../glossary.html#t-stix-taxii">용어집 ↗</a></h3>
 <p>위협 정보의 표현 형식과 전송 프로토콜.</p>
-<h3 id="glossary-19"><span lang="en">Threat Hunting</span> <span class="term-ko">· 위협 헌팅</span></h3>
+<h3 id="glossary-19"><span lang="en">Threat Hunting</span> <span class="term-ko">· 위협 헌팅</span> <a class="gt-more" href="../glossary.html#t-threat-hunting">용어집 ↗</a></h3>
 <p>경보를 기다리지 않고 가설 기반으로 침해 흔적을 찾는 능동적 활동.</p>
 <h3 id="glossary-20"><span lang="en">UEBA (User and Entity Behavior Analytics)</span> <span class="term-ko">· 사용자·엔티티 행위 분석</span></h3>
 <p>사용자와 엔티티의 행위 기준선 편차를 탐지하는 분석.</p>

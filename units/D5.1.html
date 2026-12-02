@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D5.1">
@@ -378,12 +387,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td>IAAA(식별·인증·인가·책임추적성). 이 단원은 인가를 구현하는 접근 통제 (1절)</td></tr>
+<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td><a class="gt" href="../glossary.html#t-iaaa" title="전체 용어집 — IAAA · 식별·인증·인가·책임추적성">IAAA</a>(식별·인증·인가·책임추적성). 이 단원은 인가를 구현하는 접근 통제 (1절)</td></tr>
 <tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>인증 전략과 인증 시스템 구현 (1절)</td></tr>
-<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>인가 메커니즘(DAC·MAC·RBAC·ABAC) (5절)</td></tr>
+<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>인가 메커니즘(DAC·MAC·RBAC·<a class="gt" href="../glossary.html#t-abac" title="전체 용어집 — ABAC · 속성 기반 접근 통제">ABAC</a>) (5절)</td></tr>
 <tr><td><a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a></td><td>계정 생애주기와 접근 검토. 권한 누적·고아 계정 (6절)</td></tr>
 <tr><td><a class="xr" href="D3.8.html">D3.8 사이트·설비 설계 원칙</a> · <a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a></td><td>시설 접근의 물리 통제 (2절, 3절)</td></tr>
-<tr><td><a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>IDOR와 API 인가, 서비스 계정 공격(Kerberoasting) (3~4절)</td></tr>
+<tr><td><a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>IDOR와 API 인가, 서비스 계정 공격(<a class="gt" href="../glossary.html#t-kerberoasting" title="전체 용어집 — Kerberoasting · 커버로스팅">Kerberoasting</a>) (3~4절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>접근 통제의 기본 구조</h2>
 <div class="flow">
@@ -415,12 +424,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>공식 개요 5.1이 명시한 여섯 가지 자산입니다.</p>
 <div class="tw"><table>
 <tr><th>자산</th><th>원본이 드는 핵심 통제</th></tr>
-<tr><td><b>정보</b></td><td>파일·DB 권한, <b>열·행·셀 단위 통제</b>, <b>데이터 접근과 키 접근 분리</b>, 라벨 기반 접근(MAC)</td></tr>
+<tr><td><b>정보</b></td><td>파일·DB 권한, <b>열·행·셀 단위 통제</b>, <b>데이터 접근과 키 접근 분리</b>, 라벨 기반 접근(<a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>)</td></tr>
 <tr><td><b>시스템</b></td><td>일반·관리 계정 분리, <b>적시 권한 상승(JIT)</b>, 특권 접근 관리, 점프 서버, 콘솔·대역 외 관리 포트, 하이퍼바이저·클라우드 관리 평면</td></tr>
 <tr><td><b>기기</b></td><td>기기 인증(인증서가 MAC보다 강함), 등록과 인벤토리 연계, <b>기기 상태 기반 접근</b>, 원격 삭제, BYOD는 업무 영역만</td></tr>
 <tr><td><b>시설</b></td><td>구역 등급과 인가, 출입증·생체, <b>출입 기록과 논리 접근 로그의 상관분석</b>, 방문자 동행</td></tr>
-<tr><td><b>애플리케이션</b></td><td>RBAC와 기능 단위 인가, <b>객체 수준 인가</b>, 세션 관리, 권한 상승 경로 차단</td></tr>
-<tr><td><b>서비스</b></td><td>서비스 간 인증(mTLS, 토큰), API 키·토큰의 수명과 범위, <b>서비스 계정 관리</b></td></tr>
+<tr><td><b>애플리케이션</b></td><td><a class="gt" href="../glossary.html#t-rbac" title="전체 용어집 — RBAC · 역할 기반 접근 통제">RBAC</a>와 기능 단위 인가, <b>객체 수준 인가</b>, 세션 관리, 권한 상승 경로 차단</td></tr>
+<tr><td><b>서비스</b></td><td>서비스 간 인증(<a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a>, 토큰), API 키·토큰의 수명과 범위, <b>서비스 계정 관리</b></td></tr>
 </table></div>
 <h3 id="s3-key">정보: 데이터 접근과 키 접근의 분리</h3>
 <p>원본은 <b>키 분리가 중요하다</b>고 짚습니다. DB 관리자가 데이터에 접근할 수 있어도 복호화 키에는 접근할 수 없게 하면 평문을 볼 수 없습니다.</p>
@@ -429,7 +438,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>원본은 <b>현대 접근 통제가 “누가”뿐 아니라 “어떤 기기로”를 함께 본다</b>고 설명합니다. 같은 사용자라도 미등록 기기에서는 제한된 접근만 허용합니다. 또 <b>물리·논리 접근 상관분석</b>을 강력한 탐지 수단으로 꼽습니다. 건물에 없는 사람이 사내망에 로그인하면 이상 신호입니다.</p>
 <p><b>원문 사례 — 물리·논리 로그 상관분석이 잡은 도용.</b> 출입 기록과 VPN 로그인을 교차 분석하니, 한 직원이 출입증으로 건물 안에서 활동하던 시간에 그의 계정이 해외 IP에서 로그인한 것이 확인되었습니다. 물리적으로 한곳에 있는 사람이 동시에 다른 곳에서 로그인할 수는 없습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>여섯 자산을 따로 나열하는 이유는 같은 사람이라도 자산마다 “문”이 다르기 때문입니다. 자료실 출입 카드와 문서 시스템 계정은 서로 다른 경계를 엽니다. 출입이 필요한 시간과 문서를 읽어야 하는 범위가 다르다면 하나의 승인으로 두 권한을 묶지 않는 편이 관리와 추적이 쉽습니다. 그리고 사고를 분석할 때도 자산 층을 나눠 봅니다. 누가 자격증명을 썼는지(인증), 인증 뒤 어떤 대상에 허락되었는지(인가), 어떤 물리 경로로 장비를 만질 수 있었는지(물리). 원인이 인가 누락이라면 인증 요소를 하나 더 붙여도 권한 범위는 그대로입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>열·행·셀 단위 통제와 IDOR는 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>, 점프 서버는 <a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>, 특권 접근 관리(PAM)는 <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a>, 기기 상태 기반 접근은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 NAC와 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 제로 트러스트, 키 관리는 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, BYOD는 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>열·행·셀 단위 통제와 <a class="gt" href="../glossary.html#t-idor" title="전체 용어집 — IDOR · 안전하지 않은 직접 객체 참조">IDOR</a>는 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>, 점프 서버는 <a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>, 특권 접근 관리(<a class="gt" href="../glossary.html#t-pam" title="전체 용어집 — PAM · 특권 접근 관리">PAM</a>)는 <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a>, 기기 상태 기반 접근은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 <a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>와 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 제로 트러스트, 키 관리는 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, BYOD는 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D5.1.md §3 자산 유형별 접근 통제, §7 사례 1, 사례 4 · 공식 개요 5.1 “Information”, “Systems”, “Devices”, “Facilities”, “Applications”, “Services”</div>
 <h2 id="s4"><span class="n">4</span>서비스 계정 — 가장 자주 방치되는 영역</h2>
 <p>사람이 쓰지 않는 계정이라 관리에서 빠지기 쉽습니다.</p>
@@ -472,10 +481,10 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>원본은 <b>“인증했으니 됐다”가 가장 흔한 설계 오류</b>라고 말합니다. 인증은 “누구인가”, 인가는 “무엇을 할 수 있는가”이며 둘은 별개입니다. <b>모든 요청마다 인가를 검증</b>해야 합니다.</p>
 <p><b>원문 사례 — 인증만 하고 인가를 안 본 API.</b> API가 토큰을 검증해 로그인한 사용자인지는 확인했지만, 요청한 주문 ID가 그 사용자의 것인지는 확인하지 않았습니다. 식별자를 바꾸면 다른 고객의 주문이 그대로 반환되었습니다.</p>
-<div class="box think"><p><span class="tag">판단 순서</span>접근 사고의 원인을 찾을 때 ① 인증이 실패했는가(남의 자격증명) ② 인증은 맞았는데 인가가 빠졌는가(IDOR, 권한 과다) ③ 인가 경로를 우회했는가(대체 인터페이스, 물리 접근) ④ 권한이 쌓이거나 회수되지 않았는가(권한 누적, 고아 계정)를 차례로 가립니다. 원인이 ②라면 MFA를 추가해도 해결되지 않습니다.</p></div>
+<div class="box think"><p><span class="tag">판단 순서</span>접근 사고의 원인을 찾을 때 ① 인증이 실패했는가(남의 자격증명) ② 인증은 맞았는데 인가가 빠졌는가(IDOR, 권한 과다) ③ 인가 경로를 우회했는가(대체 인터페이스, 물리 접근) ④ 권한이 쌓이거나 회수되지 않았는가(권한 누적, 고아 계정)를 차례로 가립니다. 원인이 ②라면 <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a>를 추가해도 해결되지 않습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>모든 접근을 매번 검사한다는 완전한 중재는 <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>, 권한 누적은 <a class="xr" href="D1.8.html">D1.8 인적 보안</a>, 고아 계정과 접근 검토는 <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-4"><div class="qh">원본 연습문제 · D5.1-Q01</div>
-<p>어떤 API 가 호출자의 토큰을 검증해 사용자가 로그인했음은 확인하지만 요청된 주문이 그 사용자의 것인지는 검증하지 않는다. 주문 식별자를 바꾸면 다른 고객의 데이터가 반환된다. 근본 원인은?</p><ol type="A"><li>인증은 수행되었으나 객체 수준 인가가 수행되지 않았다.</li><li>전송 계층에 TLS 암호화가 없었다.</li><li>사용자 계정의 비밀번호 복잡도 요건이 약하다.</li><li>토큰 만료 간격이 너무 길게 설정되었다.</li></ol>
+<p>어떤 API 가 호출자의 토큰을 검증해 사용자가 로그인했음은 확인하지만 요청된 주문이 그 사용자의 것인지는 검증하지 않는다. 주문 식별자를 바꾸면 다른 고객의 데이터가 반환된다. 근본 원인은?</p><ol type="A"><li>인증은 수행되었으나 객체 수준 인가가 수행되지 않았다.</li><li>전송 계층에 <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 암호화가 없었다.</li><li>사용자 계정의 비밀번호 복잡도 요건이 약하다.</li><li>토큰 만료 간격이 너무 길게 설정되었다.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 인증은 누구인가를 확인하고 인가는 무엇을 할 수 있는가를 결정하는 별개 단계다. 로그인 여부만 확인하고 요청된 개별 객체에 대한 권한을 검증하지 않으면 식별자만 바꿔 남의 데이터에 접근할 수 있다. 모든 요청마다 객체 수준 인가를 검증해야 한다.</p><ul><li>B · 암호화는 전송 보호이며 권한 문제를 해결하지 않는다.</li><li>C · 비밀번호 강도는 인가 검증 누락과 무관하다.</li><li>D · 토큰 수명은 세션 관리 문제다.</li></ul><div class="src">원문 위치 · D5.1-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D5.1.md §3 접근 통제 실패 유형, §7 사례 3 · 기존 문제 Q01 주제</div>
 <h2 id="s7"><span class="n">7</span>종합 이해 확인</h2>
@@ -510,23 +519,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D5.1.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">10</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Subject / Object</span> <span class="term-ko">· 주체 / 객체</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Subject / Object</span> <span class="term-ko">· 주체 / 객체</span> <a class="gt-more" href="../glossary.html#t-subject-object">용어집 ↗</a></h3>
 <p>접근을 요청하는 능동적 실체와 접근 대상이 되는 수동적 자원. 주체는 사람, 프로세스, 서비스, 기기를 포함한다.</p>
 <h3 id="glossary-2"><span lang="en">Authorization</span> <span class="term-ko">· 인가</span></h3>
 <p>인증된 주체가 무엇을 할 수 있는지 결정하는 단계. 인증과 별개다.</p>
 <h3 id="glossary-3"><span lang="en">Physical / Logical / Administrative Control</span> <span class="term-ko">· 물리적 / 논리적 / 관리적 통제</span></h3>
 <p>공간·장비 접근 통제, 데이터·시스템 접근 통제, 절차·정책 통제.</p>
-<h3 id="glossary-4"><span lang="en">Service Account</span> <span class="term-ko">· 서비스 계정</span></h3>
+<h3 id="glossary-4"><span lang="en">Service Account</span> <span class="term-ko">· 서비스 계정</span> <a class="gt-more" href="../glossary.html#t-service-account">용어집 ↗</a></h3>
 <p>사람이 아닌 애플리케이션이나 서비스가 사용하는 계정. 소유자 지정과 대화형 로그인 차단이 핵심이다.</p>
 <h3 id="glossary-5"><span lang="en">Managed Service Account</span> <span class="term-ko">· 관리형 서비스 계정</span></h3>
 <p>비밀번호가 자동 교체되는 서비스 계정. Kerberoasting 대응에도 효과적이다.</p>
 <h3 id="glossary-6"><span lang="en">Object-Level Authorization</span> <span class="term-ko">· 객체 수준 인가</span></h3>
 <p>요청된 개별 객체에 대해 호출자의 권한을 검증하는 것. IDOR 방어의 핵심이다.</p>
-<h3 id="glossary-7"><span lang="en">Orphaned Account</span> <span class="term-ko">· 고아 계정</span></h3>
+<h3 id="glossary-7"><span lang="en">Orphaned Account</span> <span class="term-ko">· 고아 계정</span> <a class="gt-more" href="../glossary.html#t-orphaned-account">용어집 ↗</a></h3>
 <p>소유자가 없거나 퇴사자의 계정이 남아 있는 상태.</p>
 <h3 id="glossary-8"><span lang="en">Device Posture</span> <span class="term-ko">· 기기 상태</span></h3>
 <p>패치, 암호화, 백신 상태 등 접근 허용 조건으로 쓰이는 기기의 보안 상태.</p>
-<h3 id="glossary-9"><span lang="en">Accountability</span> <span class="term-ko">· 책임추적성</span></h3>
+<h3 id="glossary-9"><span lang="en">Accountability</span> <span class="term-ko">· 책임추적성</span> <a class="gt-more" href="../glossary.html#t-accountability">용어집 ↗</a></h3>
 <p>행위를 특정 개인에게 귀속시킬 수 있는 성질. 공유 계정은 이를 파괴한다.</p>
 <div class="src">원문 위치 · D5.1.md §4 주요 용어 정리</div>
 </div></details>

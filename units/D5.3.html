@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D5.3">
@@ -374,11 +383,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D5.3">문제 풀기 18문항 채점</a><a class="ib" href="../cards.html?topic=D5.3">플래시카드 18장</a></p>
 <p class="src" style="border:0;margin:.2rem 0 1rem">표시 없는 본문은 원본 정리 파일의 내용 ·
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
-<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">조직이 쓰는 SaaS가 스무 개라면 계정도 스무 개, 퇴사 처리도 스무 번입니다. 연합 신원(Federated Identity)은 인증을 조직의 신원 공급자 한 곳에 맡기고, 외부 서비스는 “인증이 일어났다”는 서명된 증거만 믿게 하는 방식입니다. 이 단원은 공식 개요 5.3이 드는 세 가지 배치 모델(온프레미스, 클라우드, 하이브리드)과 함께, 연합이 어디서 깨지는지를 다룹니다.</p>
+<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">조직이 쓰는 SaaS가 스무 개라면 계정도 스무 개, 퇴사 처리도 스무 번입니다. 연합 신원(<a class="gt" href="../glossary.html#t-federated-identity" title="전체 용어집 — Federated Identity · 연합 식별">Federated Identity</a>)은 인증을 조직의 신원 공급자 한 곳에 맡기고, 외부 서비스는 “인증이 일어났다”는 서명된 증거만 믿게 하는 방식입니다. 이 단원은 공식 개요 5.3이 드는 세 가지 배치 모델(온프레미스, 클라우드, 하이브리드)과 함께, 연합이 어디서 깨지는지를 다룹니다.</p>
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a></td><td>SSO, 연합 개요, SAML·OAuth·OIDC의 구분, JIT. 이 단원은 그 상세 (1절, 4절)</td></tr>
+<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a></td><td>SSO, 연합 개요, SAML·OAuth·<a class="gt" href="../glossary.html#t-oidc" title="전체 용어집 — OIDC · 오픈아이디 커넥트">OIDC</a>의 구분, JIT. 이 단원은 그 상세 (1절, 4절)</td></tr>
 <tr><td><a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a></td><td>계정 생애주기와 해지. 연합에서 해지가 전파되지 않는 문제 (7절)</td></tr>
 <tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>인증 시스템 구현 (4절)</td></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>서명과 인증서, HSM. 서명 키 보호와 인증서 만료 (3절, 8절)</td></tr>
@@ -401,18 +410,18 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>원본은 연합의 본질을 이렇게 정리합니다. <b>자격증명을 넘기지 않는 것.</b> 사용자는 SP에 비밀번호를 주지 않고 SP는 비밀번호를 보관하지 않습니다. 오가는 것은 <b>인증이 일어났다는 서명된 증거</b>뿐입니다.</p>
 <h3 id="s1-sso">SSO와 연합의 차이</h3>
-<p><b>SSO</b>는 “한 번 인증으로 여러 시스템에 접근”하는 <b>사용자 경험</b>이고, <b>연합</b>은 “신뢰 경계를 넘어 신원을 전달”하는 <b>구조</b>입니다. 조직 내부 SSO는 연합 없이도 가능하고(예: Kerberos), 연합은 보통 조직 밖까지 SSO를 실현하는 수단이 됩니다.</p>
+<p><b><a class="gt" href="../glossary.html#t-sso" title="전체 용어집 — SSO · 단일 인증">SSO</a></b>는 “한 번 인증으로 여러 시스템에 접근”하는 <b>사용자 경험</b>이고, <b>연합</b>은 “신뢰 경계를 넘어 신원을 전달”하는 <b>구조</b>입니다. 조직 내부 SSO는 연합 없이도 가능하고(예: <a class="gt" href="../glossary.html#t-kerberos" title="전체 용어집 — Kerberos · 커버로스">Kerberos</a>), 연합은 보통 조직 밖까지 SSO를 실현하는 수단이 됩니다.</p>
 <div class="box add"><p><span class="tag">보충</span>호텔 체크인에 비유하면, 호텔(SP)은 손님의 여권 원본을 보관하지 않고 여권청(IdP)이 발급한 여권이 진짜인지(서명), 이 손님 것인지, 유효기간 안인지만 봅니다. 호텔이 여권청을 믿는 근거는 미리 알고 있는 여권의 위조 방지 요소(메타데이터와 서명 키)입니다. 그래서 여권청이 뚫리면 모든 호텔이 속습니다. 연합의 장점과 위험이 같은 지점에서 나옵니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>SSO의 장단점과 SAML·OAuth·OIDC의 첫 구분은 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>의 6~7절에서 다뤘습니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D5.3-Q01</div>
-<p>어떤 조직이 SAML 2.0 을 사용해 제3자 SaaS 공급자와 신원을 연합한다. 사용자가 로그인할 때 SaaS 공급자가 받는 것은?</p><ol type="A"><li>자격증명을 로컬에서 검증할 수 있도록 사용자의 비밀번호 해시.</li><li>매시간 동기화되는 조직 디렉터리의 복사본.</li><li>암호화된 채널로 전달되는 사용자의 평문 자격증명.</li><li>신원 공급자가 사용자를 인증했다는 서명된 주장.</li></ol>
+<p>어떤 조직이 <a class="gt" href="../glossary.html#t-saml" title="전체 용어집 — SAML 2.0 · 보안 주장 표기 언어">SAML 2.0</a> 을 사용해 제3자 SaaS 공급자와 신원을 연합한다. 사용자가 로그인할 때 SaaS 공급자가 받는 것은?</p><ol type="A"><li>자격증명을 로컬에서 검증할 수 있도록 사용자의 비밀번호 해시.</li><li>매시간 동기화되는 조직 디렉터리의 복사본.</li><li>암호화된 채널로 전달되는 사용자의 평문 자격증명.</li><li>신원 공급자가 사용자를 인증했다는 서명된 주장.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> 연합의 본질은 자격증명을 넘기지 않는 것이다. IdP 가 사용자를 인증하고 그 사실을 서명된 주장으로 발급하면 SP 는 서명을 검증해 접근을 허용한다. SP 는 비밀번호나 그 해시를 보관하지 않으므로 SP 침해 시 자격증명이 유출되지 않는다.</p><ul><li>A · 해시를 넘기면 연합의 목적인 자격증명 비전달이 깨진다.</li><li>B · 디렉터리 동기화는 프로비저닝이며 인증 주장 전달과 다르다.</li><li>C · 평문 자격증명을 SP 에 주는 것은 연합이 아니라 자격증명 공유다.</li></ul><div class="src">원문 위치 · D5.3-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D5.3.md §2 · 공식 개요 5.3 “Federated identity with a third-party service” · 기존 문제 Q01 주제</div>
 <h2 id="s2"><span class="n">2</span>왜 연합이 필요한가</h2>
 <p>제3자 SaaS를 쓰기 시작하면 선택지는 둘입니다.</p>
 <div class="tw"><table>
 <tr><th>선택</th><th>결과</th></tr>
-<tr><td><b>SaaS마다 별도 계정</b></td><td>자격증명 분산, 퇴사자 계정 잔존, MFA 정책 제각각, 감사 추적 분산</td></tr>
+<tr><td><b>SaaS마다 별도 계정</b></td><td>자격증명 분산, 퇴사자 계정 잔존, <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 정책 제각각, 감사 추적 분산</td></tr>
 <tr><td><b>연합</b></td><td>인증은 조직의 IdP가 책임지고 SaaS는 결과만 신뢰</td></tr>
 </table></div>
 <p>원본은 연합의 가장 큰 운영 가치를 <b>퇴사 처리 한 번으로 모든 연합 서비스의 로그인이 끊긴다</b>는 점으로 봅니다. 다만 7절에서 보듯 “로그인이 끊긴다”와 “접근이 끊긴다”는 다릅니다.</p>
@@ -444,10 +453,10 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>프로토콜</th><th>하는 일</th></tr>
 <tr><td><b>SAML 2.0</b></td><td>XML 주장으로 인증·속성 전달. 기업 웹 SSO 표준</td></tr>
-<tr><td><b>OIDC</b></td><td>OAuth 2.0 위의 인증 계층. ID 토큰(JWT)으로 신원 전달</td></tr>
+<tr><td><b>OIDC</b></td><td><a class="gt" href="../glossary.html#t-oauth2" title="전체 용어집 — OAuth 2.0 · OAuth 2.0">OAuth 2.0</a> 위의 인증 계층. ID 토큰(JWT)으로 신원 전달</td></tr>
 <tr><td><b>OAuth 2.0</b></td><td>권한 위임(인가) 프레임워크. <b>인증 프로토콜이 아님</b></td></tr>
 <tr><td><b>WS-Federation</b></td><td>레거시 마이크로소프트 계열 연합</td></tr>
-<tr><td><b>SCIM</b></td><td>연합 환경의 계정 <b>프로비저닝·해지</b> 표준</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-scim" title="전체 용어집 — SCIM · 도메인 간 신원 관리 체계">SCIM</a></b></td><td>연합 환경의 계정 <b>프로비저닝·해지</b> 표준</td></tr>
 </table></div>
 <p>가장 중요한 구분: <b>SAML과 OIDC는 “이 사용자가 누구인지”를 전달하고, OAuth 2.0은 “이 앱이 무엇을 해도 되는지”를 전달합니다.</b> OAuth 액세스 토큰을 로그인 성공의 증거로 쓰면 신원 위조로 이어집니다.</p>
 <p><b>원문 사례 — OAuth 토큰을 로그인 증거로 쓴 앱.</b> 외부 소셜 로그인의 액세스 토큰이 유효하면 로그인 성공으로 처리했더니, 다른 앱용으로 발급된 토큰을 제출해도 통과했습니다. OIDC의 ID 토큰으로 바꾸고 발급자, 대상, nonce를 검증했습니다.</p>
@@ -503,7 +512,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s6"><span class="n">6</span>OIDC 흐름 요약</h2>
 <p>표준 권고는 <b>인가 코드 흐름(Authorization Code Flow)</b>입니다.</p>
 <ol class="steps">
-<li>RP → IdP: 인가 요청(<b>state, nonce, PKCE</b> 포함)</li>
+<li>RP → IdP: 인가 요청(<b>state, nonce, <a class="gt" href="../glossary.html#t-pkce" title="전체 용어집 — PKCE · 코드 교환 증명 키">PKCE</a></b> 포함)</li>
 <li>IdP: 사용자 인증과 동의</li>
 <li>IdP → RP: 인가 코드(리다이렉트)</li>
 <li>RP → IdP: 코드와 PKCE verifier를 <b>백채널</b>로 교환</li>
@@ -542,7 +551,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box link"><p><span class="tag">연결</span>서명 키 보호와 HSM은 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, 자산 인벤토리는 <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-4"><div class="qh">원본 연습문제 · D5.3-Q07</div>
 <p>연합에서 신원 공급자의 서명 키가 가장 가치 높은 표적인 이유는?</p><ol type="A"><li>모든 서비스 공급자가 저장한 데이터를 암호화한다.</li><li>이를 보유한 자는 어떤 사용자로든 유효한 주장을 발급할 수 있고 서비스 공급자는 정당한 주장과 구분할 수 없다.</li><li>모든 연합 로그인의 전송 계층을 복호화하는 데 필요하다.</li><li>사용자가 등록할 수 있는 다중 인증 요소를 통제한다.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 B.</b> SP 의 신뢰는 전적으로 IdP 서명 검증에 근거한다. 서명 키를 가진 자는 임의 사용자 명의의 유효한 주장을 만들 수 있고 SP 는 서명이 맞으므로 이를 정당한 것으로 수락한다. 그래서 서명 키는 HSM 에 보관하고 정기 교체하며 발급 이력을 감시한다.</p><ul><li>A · 서명 키는 SP 저장 데이터를 암호화하지 않는다.</li><li>C · 전송 계층 보호는 TLS 인증서의 역할이며 주장 서명 키와 다르다.</li><li>D · MFA 등록 정책은 IdP 설정이며 서명 키의 기능이 아니다.</li></ul><div class="src">원문 위치 · D5.3-Q07</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 B.</b> SP 의 신뢰는 전적으로 IdP 서명 검증에 근거한다. 서명 키를 가진 자는 임의 사용자 명의의 유효한 주장을 만들 수 있고 SP 는 서명이 맞으므로 이를 정당한 것으로 수락한다. 그래서 서명 키는 HSM 에 보관하고 정기 교체하며 발급 이력을 감시한다.</p><ul><li>A · 서명 키는 SP 저장 데이터를 암호화하지 않는다.</li><li>C · 전송 계층 보호는 <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 인증서의 역할이며 주장 서명 키와 다르다.</li><li>D · MFA 등록 정책은 IdP 설정이며 서명 키의 기능이 아니다.</li></ul><div class="src">원문 위치 · D5.3-Q07</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D5.3.md §3 연합 고유의 위험, §7 사례 3 · 기존 문제 Q07 주제</div>
 <h2 id="s9"><span class="n">9</span>실패 시 동작 설계</h2>
 <p>연합은 <b>외부 의존성</b>입니다. IdP 장애 때의 설계 선택이 보안 수준을 결정합니다.</p>
@@ -551,7 +560,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>Fail-secure</b>(기본 거부)</td><td>IdP가 응답하지 않으면 접근 차단</td><td>가용성 손실</td></tr>
 <tr><td><b>Fail-open / 로컬 폴백</b></td><td>로컬 계정으로 우회 허용</td><td><b>공격자가 IdP를 일부러 방해해 약한 경로로 유도</b>할 수 있음</td></tr>
 </table></div>
-<p>실무 타협은 <b>비상 계정(break-glass account)</b>을 소수만 두고 연합을 거치지 않게 하며, 강한 MFA, 금고 보관, 사용 즉시 알림을 적용하는 것입니다.</p>
+<p>실무 타협은 <b>비상 계정(<a class="gt" href="../glossary.html#t-break-glass-account" title="전체 용어집 — Break-glass Account · 비상 계정">break-glass account</a>)</b>을 소수만 두고 연합을 거치지 않게 하며, 강한 MFA, 금고 보관, 사용 즉시 알림을 적용하는 것입니다.</p>
 <p><b>원문 사례 — IdP 장애가 만든 우회 경로.</b> IdP 장애로 전사 로그인이 멈추자 운영팀이 주요 시스템에 로컬 계정 폴백을 허용했습니다. 폴백 계정은 MFA 없이 비밀번호만 요구했고 장애 뒤에도 비활성화되지 않았습니다. 원본의 표현대로 <b>가용성을 위해 만든 경로가 상시 취약점이 되었습니다.</b></p>
 <div class="box add"><p><span class="tag">보충</span>“연합을 쓸 수 없다”와 “인증에 실패했다”는 원인이 다르지만, 인증 증거를 얻지 못했다는 점은 같습니다. 그래서 장애를 이유로 인증을 생략하지 않고, 미리 승인된 최소 권한의 비상 접근을 사유·만료·사후 검토·정상 복귀 조건과 함께 준비해 둡니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>fail-secure와 fail-safe의 구분은 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>, 비상 계정 관리는 <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a>에서 다룹니다.</p></div>
@@ -589,25 +598,25 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D5.3.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 “시험에서 가장 자주 나오는” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">13</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Federated Identity</span> <span class="term-ko">· 연합 식별</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Federated Identity</span> <span class="term-ko">· 연합 식별</span> <a class="gt-more" href="../glossary.html#t-federated-identity">용어집 ↗</a></h3>
 <p>서로 다른 신뢰 경계 간에 신원을 전달해 접근을 허용하는 방식.</p>
-<h3 id="glossary-2"><span lang="en">IdP — Identity Provider</span> <span class="term-ko">· 신원 공급자</span></h3>
+<h3 id="glossary-2"><span lang="en">IdP — Identity Provider</span> <span class="term-ko">· 신원 공급자</span> <a class="gt-more" href="../glossary.html#t-idp-sp">용어집 ↗</a></h3>
 <p>사용자를 인증하고 서명된 주장을 발급하는 주체.</p>
-<h3 id="glossary-3"><span lang="en">SP / RP (Service Provider / Relying Party)</span> <span class="term-ko">· 서비스 제공자 / 신뢰 당사자</span></h3>
+<h3 id="glossary-3"><span lang="en">SP / RP (Service Provider / Relying Party)</span> <span class="term-ko">· 서비스 제공자 / 신뢰 당사자</span> <a class="gt-more" href="../glossary.html#t-idp-sp">용어집 ↗</a></h3>
 <p>주장을 검증해 접근을 허용하는 주체. 자체 비밀번호를 보관하지 않는다.</p>
 <h3 id="glossary-4"><span lang="en">Assertion</span> <span class="term-ko">· 주장</span></h3>
 <p>인증 사실과 속성을 담은 서명된 증거. SAML 에서는 XML, OIDC 에서는 JWT 형식의 ID 토큰이다.</p>
-<h3 id="glossary-5"><span lang="en">SAML 2.0 — Security Assertion Markup Language</span> <span class="term-ko">· 보안 주장 마크업 언어 2.0</span></h3>
+<h3 id="glossary-5"><span lang="en">SAML 2.0 — Security Assertion Markup Language</span> <span class="term-ko">· 보안 주장 마크업 언어 2.0</span> <a class="gt-more" href="../glossary.html#t-saml">용어집 ↗</a></h3>
 <p>XML 기반 연합 표준. 기업 웹 SSO 의 사실상 표준이다.</p>
-<h3 id="glossary-6"><span lang="en">OIDC (OpenID Connect)</span> <span class="term-ko">· 오픈아이디 연결 인증 계층</span></h3>
+<h3 id="glossary-6"><span lang="en">OIDC (OpenID Connect)</span> <span class="term-ko">· 오픈아이디 연결 인증 계층</span> <a class="gt-more" href="../glossary.html#t-oidc">용어집 ↗</a></h3>
 <p>OAuth 2.0 위에 인증을 더한 계층. ID 토큰으로 신원을 전달한다.</p>
-<h3 id="glossary-7"><span lang="en">SCIM (System for Cross-domain Identity Management)</span> <span class="term-ko">· 도메인 간 신원 관리 표준</span></h3>
+<h3 id="glossary-7"><span lang="en">SCIM (System for Cross-domain Identity Management)</span> <span class="term-ko">· 도메인 간 신원 관리 표준</span> <a class="gt-more" href="../glossary.html#t-scim">용어집 ↗</a></h3>
 <p>연합 환경의 계정 프로비저닝·해지 표준. 해지 전파를 가능하게 한다.</p>
 <h3 id="glossary-8"><span lang="en">JIT Provisioning</span> <span class="term-ko">· 적시 프로비저닝</span></h3>
 <p>첫 연합 로그인 시 SP 가 계정을 자동 생성하는 방식. 해지가 전파되지 않는 약점이 있다.</p>
-<h3 id="glossary-9"><span lang="en">PKCE (Proof Key for Code Exchange)</span> <span class="term-ko">· 인가 코드 교환의 요청 주체 검증</span></h3>
+<h3 id="glossary-9"><span lang="en">PKCE (Proof Key for Code Exchange)</span> <span class="term-ko">· 인가 코드 교환의 요청 주체 검증</span> <a class="gt-more" href="../glossary.html#t-pkce">용어집 ↗</a></h3>
 <p>인가 코드 탈취를 막는 OAuth 확장. 공용 클라이언트에 필수다.</p>
-<h3 id="glossary-10"><span lang="en">Break-glass Account</span> <span class="term-ko">· 비상 계정</span></h3>
+<h3 id="glossary-10"><span lang="en">Break-glass Account</span> <span class="term-ko">· 비상 계정</span> <a class="gt-more" href="../glossary.html#t-break-glass-account">용어집 ↗</a></h3>
 <p>연합 장애 시 사용하는 비연합 긴급 계정. 강한 보호와 사용 알림이 필요하다.</p>
 <h3 id="glossary-11"><span lang="en">XSW (XML Signature Wrapping)</span> <span class="term-ko">· XML 서명 래핑</span></h3>
 <p>서명 검증과 데이터 파싱의 해석 차이를 악용하는 SAML 공격.</p>

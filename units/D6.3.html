@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D6.3">
@@ -419,7 +428,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>원본의 주의: <b>“계정 검토 완료율 100%”는 고무도장 승인으로도 달성됩니다.</b> 조치율과 변경 건수를 함께 봐야 의미가 있습니다. 과도한 권한을 탐지하려면 총계정 수 같은 집계가 아니라 <b>사용자별 권한, 마지막 사용 정보, 직무 분리 충돌 표시</b>가 필요합니다.</p>
 <p><b>원문 사례 — 평균값이 숨긴 최악의 사례.</b> 퇴사자 계정 차단 평균이 1.2일로 보고되어 양호해 보였지만, 분포를 보니 90%는 당일이었고 12건이 30일을 넘었으며 2건은 60일이었습니다. 60일 건 하나는 경쟁사로 이직한 직원이었습니다. 지표를 <b>최대값과 초과 건수</b>로 바꾸고 7일 초과 건을 KRI 임계값으로 설정했습니다.</p>
 <h3 id="s2-mgmt">경영 검토와 승인</h3>
-<p><b>거버넌스가 작동한다는 증거</b>입니다. ISO/IEC 27001 9.3의 경영 검토가 대표적입니다. 수집 항목은 회의 개최 기록(일정, 참석자, 안건, 결정), 의사결정 추적(미이행 결정 건수), 위험 수락 승인 기록(누가, 무엇을, 어떤 근거로, 언제까지), 예외 승인 기록(승인자, 보완 통제, 만료일), 정책 승인·개정 이력입니다.</p>
+<p><b>거버넌스가 작동한다는 증거</b>입니다. <a class="gt" href="../glossary.html#t-iso-27001" title="전체 용어집 — ISO/IEC 27001 · 정보보안 경영시스템 요구사항">ISO/IEC 27001</a> 9.3의 경영 검토가 대표적입니다. 수집 항목은 회의 개최 기록(일정, 참석자, 안건, 결정), 의사결정 추적(미이행 결정 건수), 위험 수락 승인 기록(누가, 무엇을, 어떤 근거로, 언제까지), 예외 승인 기록(승인자, 보완 통제, 만료일), 정책 승인·개정 이력입니다.</p>
 <p>원본은 <b>검토 기록이 없으면 결정도 없었던 것으로 취급된다</b>고 말합니다. “구두로 승인했다”는 증거가 아닙니다. 가장 흔한 거버넌스 결함은 <b>결정과 이행 사이의 단절</b>입니다.</p>
 <p><b>원문 사례 — 결정은 있었으나 이행이 없었다.</b> 경영 검토가 분기마다 열리고 회의록도 있었지만, 2년간 결정된 조치 34건 중 19건은 이행 여부가 추적되지 않았고 11건은 미이행이었습니다. 모든 결정에 책임자와 기한을 붙이고 <b>미이행 결정 건수를 KRI로 경영 검토 안건에</b> 넣었습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>ISO 27001 심사에서 9.3 경영 검토를 볼 때 회의록 존재만 확인하면 절반만 본 것입니다. 회의록의 결정 사항을 다음 회의의 입력(이전 검토 조치의 상태)과 대조하고, 결정된 통제 변경이 실제 시스템이나 권한 변경으로 나타났는지 표본으로 확인합니다. 결정 기록은 “정책을 바꾸는 일”과 “예외로 승인하는 일”을 구분할 수 있을 만큼 구체적이어야 합니다.</p></div>
@@ -432,7 +441,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>구분</th><th>답하는 질문</th><th>성격</th><th>예</th></tr>
 <tr><td><b>KPI</b> Key Performance Indicator</td><td>우리가 <b>잘하고 있는가</b></td><td>사후적(lagging)</td><td>중대 취약점 평균 조치 시간, 패치 적용률, 사고 평균 탐지 시간, 교육 이수율</td></tr>
-<tr><td><b>KRI</b> Key Risk Indicator</td><td>위험이 <b>커지고 있는가</b></td><td>선행적(leading)</td><td>특권 계정 증가율, 만료된 예외 건수, <b>미지원 OS 자산 비율</b>, 승인되지 않은 변경 건수, 외부 노출 자산 증가</td></tr>
+<tr><td><b>KRI</b> <a class="gt" href="../glossary.html#t-kri" title="전체 용어집 — Key Risk Indicator · 핵심 위험 지표">Key Risk Indicator</a></td><td>위험이 <b>커지고 있는가</b></td><td>선행적(leading)</td><td>특권 계정 증가율, 만료된 예외 건수, <b>미지원 OS 자산 비율</b>, 승인되지 않은 변경 건수, 외부 노출 자산 증가</td></tr>
 </table></div>
 <p>KRI에는 <b>임계값(threshold)과 경고 수준</b>이 있어야 하고, 임계값을 넘으면 <b>정의된 조치</b>가 따라야 합니다.</p>
 <h3 id="s3-good">좋은 지표의 요건</h3>
@@ -565,23 +574,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Security Process Data</span> <span class="term-ko">· 보안 프로세스 데이터</span></h3>
 <p>보안 활동의 수행과 효과를 보여주는 기술적·관리적 데이터.</p>
-<h3 id="glossary-2"><span lang="en">KPI (Key Performance Indicator)</span> <span class="term-ko">· 핵심 성과 지표</span></h3>
+<h3 id="glossary-2"><span lang="en">KPI (Key Performance Indicator)</span> <span class="term-ko">· 핵심 성과 지표</span> <a class="gt-more" href="../glossary.html#t-kpi-kri">용어집 ↗</a></h3>
 <p>보안 프로세스가 얼마나 잘 수행되는지 측정하는 사후적 지표.</p>
-<h3 id="glossary-3"><span lang="en">KRI (Key Risk Indicator)</span> <span class="term-ko">· 핵심 위험 지표</span></h3>
+<h3 id="glossary-3"><span lang="en">KRI (Key Risk Indicator)</span> <span class="term-ko">· 핵심 위험 지표</span> <a class="gt-more" href="../glossary.html#t-kpi-kri">용어집 ↗</a></h3>
 <p>위험 노출이 증가하고 있음을 미리 알리는 선행적 지표. 임계값이 설정된다.</p>
 <h3 id="glossary-4"><span lang="en">Threshold</span> <span class="term-ko">· 임계값</span></h3>
 <p>KRI 가 초과하면 정의된 조치를 촉발하는 기준값.</p>
-<h3 id="glossary-5"><span lang="en">Paired Metrics</span> <span class="term-ko">· 짝 지표</span></h3>
+<h3 id="glossary-5"><span lang="en">Paired Metrics</span> <span class="term-ko">· 짝 지표</span> <a class="gt-more" href="../glossary.html#t-paired-metrics">용어집 ↗</a></h3>
 <p>한쪽 지표의 왜곡을 상쇄하기 위해 함께 보는 지표. 조치 시간과 미조치 잔량.</p>
 <h3 id="glossary-6"><span lang="en">Management Review</span> <span class="term-ko">· 경영 검토</span></h3>
 <p>경영진이 보안 성과와 위험을 정기적으로 검토하고 결정하는 활동. ISO/IEC 27001 9.3.</p>
 <h3 id="glossary-7"><span lang="en">Risk Acceptance Record</span> <span class="term-ko">· 위험 수용 기록</span></h3>
 <p>누가, 무엇을, 어떤 근거로, 언제까지 위험을 수락했는지 기록한 증거.</p>
-<h3 id="glossary-8"><span lang="en">Backup Verification</span> <span class="term-ko">· 백업 검증</span></h3>
+<h3 id="glossary-8"><span lang="en">Backup Verification</span> <span class="term-ko">· 백업 검증</span> <a class="gt-more" href="../glossary.html#t-backup-verification">용어집 ↗</a></h3>
 <p>백업 데이터로 실제 복구가 가능한지 확인하는 활동. 백업 성공 로그와 다르다.</p>
-<h3 id="glossary-9"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span></h3>
+<h3 id="glossary-9"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span> <a class="gt-more" href="../glossary.html#t-immutable-backup">용어집 ↗</a></h3>
 <p>일정 기간 수정·삭제가 불가능한 백업. 랜섬웨어 대응의 핵심이다.</p>
-<h3 id="glossary-10"><span lang="en">RTO / RPO — Recovery Time Objective / Recovery Point Objective</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점</span></h3>
+<h3 id="glossary-10"><span lang="en">RTO / RPO — Recovery Time Objective / Recovery Point Objective</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗ RTO / RPO / WRT / MTD</a> <a class="gt-more" href="../glossary.html#t-rto">용어집 ↗ Recovery Time Objective</a> <a class="gt-more" href="../glossary.html#t-rpo">용어집 ↗ Recovery Point Objective</a></h3>
 <p>복구 목표 시간과 복구 목표 시점. 실측값과 목표값을 비교해 측정한다.</p>
 <h3 id="glossary-11"><span lang="en">BIA (Business Impact Analysis)</span> <span class="term-ko">· 업무영향분석</span></h3>
 <p>업무 중단의 영향을 분석해 복구 우선순위와 목표를 도출하는 활동.</p>

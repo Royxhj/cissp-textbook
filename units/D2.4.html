@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D2.4">
@@ -380,7 +389,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a> · <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a></td><td>소유자·관리자·시스템 소유자. 이 단원은 공식 개요가 명시한 데이터 역할 5종으로 넓힌다 (1절)</td></tr>
 <tr><td><a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a></td><td>Controller·Processor·정보주체, 최소 수집, 국경 간 이전의 법적 근거 (1~3절)</td></tr>
-<tr><td><a class="xr" href="D1.5.html">D1.5 조사 유형</a> · <a class="xr" href="D7.1.html">D7.1 조사</a></td><td>소송이 예상되면 삭제를 멈추는 보존 의무(Legal Hold) (5절)</td></tr>
+<tr><td><a class="xr" href="D1.5.html">D1.5 조사 유형</a> · <a class="xr" href="D7.1.html">D7.1 조사</a></td><td>소송이 예상되면 삭제를 멈추는 보존 의무(<a class="gt" href="../glossary.html#t-legal-hold" title="전체 용어집 — Legal Hold · 보존 의무">Legal Hold</a>) (5절)</td></tr>
 <tr><td><a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a></td><td>매체 재사용 전 데이터 삭제를 요구했다. 그 방법이 이 단원이다 (7~9절)</td></tr>
 <tr><td><a class="xr" href="D2.5.html">D2.5 자산 보존 (EOL·EOS)</a></td><td>자산 보존(EOL/EOS)과 데이터 보존의 차이, 오래 보관할 데이터의 기술적 과제 (5절)</td></tr>
 <tr><td><a class="xr" href="D7.5.html">D7.5 자원 보호</a></td><td>운영 단계의 매체 관리와 정화 수행 (8절)</td></tr>
@@ -403,7 +412,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>Owner / Custodian</td><td>조직 내부의 책임 구분</td><td>결정 / 수행</td></tr>
 <tr><td>Controller / Processor</td><td>개인정보 보호법의 구분</td><td>목적·수단 결정 / 지시에 따른 처리</td></tr>
 </table></div>
-<p>원본은 <b>클라우드 제공자는 통상 Processor</b>이고 고객 조직이 Controller라고 정리합니다. <b>정보주체(Data Subject)</b>는 그 개인정보가 가리키는 본인이며, GDPR의 접근권·삭제권 같은 권리를 행사하는 주체입니다.</p>
+<p>원본은 <b>클라우드 제공자는 통상 Processor</b>이고 고객 조직이 Controller라고 정리합니다. <b>정보주체(Data Subject)</b>는 그 개인정보가 가리키는 본인이며, <a class="gt" href="../glossary.html#t-gdpr" title="전체 용어집 — GDPR · EU 일반 개인정보보호법">GDPR</a>의 접근권·삭제권 같은 권리를 행사하는 주체입니다.</p>
 <div class="box warn"><p><span class="tag">용어 주의</span>원본 D2.4는 Controller를 ‘관리자’, Custodian을 ‘보관자’로 옮기지만, 이 교재는 다른 단원과 맞추어 <b>Custodian = 데이터 관리자</b>, <b>Controller / Processor = 컨트롤러 / 프로세서</b>로 씁니다. 한국 개인정보 보호법의 ‘개인정보처리자’, ‘수탁자’와 일대일로 같은 개념인지는 이 교재에서 확인하지 않았습니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>두 쌍은 서로 다른 질문에 답하므로 한 조직이 동시에 두 쌍의 역할을 가집니다. 병원이 환자 기록을 외부 클라우드에 보관한다면, 병원은 개인정보 관점에서 Controller이고 클라우드 사업자는 Processor입니다. 병원 안에서는 진료 기록의 업무 책임자가 Owner, 병원 IT팀이 Custodian입니다. “통상 Processor”라는 말에도 조건이 붙습니다. 처리자가 고객 데이터를 자기 목적(예: 자체 제품 개선)으로 쓰기 시작하면 그 처리에 대해서는 스스로 목적을 정하는 쪽이 되므로, 계약과 적용 법을 다시 봐야 합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>Owner·Custodian은 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>과 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서, System Owner는 <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a>에서 나왔습니다. Controller·Processor·정보주체와 GDPR의 권리는 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 다뤘습니다. 처리자를 선정하고 감독하는 일은 <a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a>의 공급자 관리와 같은 일입니다.</p></div>
@@ -421,7 +430,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <h3 id="s2-how">수집 단계의 네 원칙</h3>
 <ul>
-<li><b>최소 수집(Data Minimization)</b> — 목적 달성에 필요한 최소한만 모은다. “나중에 쓸지도 모르니 일단 모은다”가 가장 흔하고 위험한 관행이다.</li>
+<li><b>최소 수집(<a class="gt" href="../glossary.html#t-data-minimization" title="전체 용어집 — Data Minimization · 데이터 최소화">Data Minimization</a>)</b> — 목적 달성에 필요한 최소한만 모은다. “나중에 쓸지도 모르니 일단 모은다”가 가장 흔하고 위험한 관행이다.</li>
 <li><b>목적 제한(Purpose Limitation)</b> — 수집할 때 밝힌 목적 외로 쓰지 않는다. 다른 목적으로 쓰려면 새로운 적법 근거가 필요하다.</li>
 <li><b>동의와 적법 근거</b> — 동의는 여러 근거 중 하나다. 동의를 받는다면 자유롭고 구체적이며 명확한 의사표시여야 한다.</li>
 <li><b>수집 시점의 분류</b> — 수집하는 순간 분류가 정해져야 이후 통제가 적용된다. 나중에 분류하려 하면 이미 부적절한 곳에 저장되어 있다.</li>
@@ -450,7 +459,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box link"><p><span class="tag">연결</span>국경 간 이전과 현지화는 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>, 사본도 원본과 같은 등급의 통제를 받는다는 원칙은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>, 백업 설계는 <a class="xr" href="D7.10.html">D7.10 복구 전략</a>에서 다룹니다. 마스킹·토큰화 같은 기법은 <a class="xr" href="D2.6.html">D2.6 데이터 보안 통제</a>의 데이터 보호 통제입니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D2.4-Q07</div>
 <p>고객의 삭제 요청에 따라 운영 데이터베이스에서 레코드를 삭제했다. 6개월 뒤 백업 복원으로 해당 데이터가 되살아났다. 가장 누락되었을 가능성이 높은 것은?</p><ol type="A"><li>운영 데이터베이스의 더 긴 보존 기간.</li><li>데이터베이스 관리자에 대한 다중요소 인증.</li><li>백업, 복제본, 파생 사본을 포괄하는 문서화된 데이터 맵.</li><li>운영 데이터베이스를 위한 더 강력한 암호화 알고리즘.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 C.</b> 삭제는 모든 사본에 적용되어야 한다. 백업, 재해복구 사이트, 분석 환경, 로그까지 포함한 데이터 맵이 없으면 완전한 삭제가 불가능하다. 백업 즉시 삭제가 어려우면 보존 주기 경과 후 자동 소멸과 복원 시 재삭제 절차를 정의한다.</p><ul><li>A · 보존 기간 연장은 삭제 요청과 상충한다.</li><li>B · MFA 는 접근 통제이며 삭제 범위를 넓히지 않는다.</li><li>D · 암호화 강도는 사본 추적 문제와 무관하다.</li></ul><div class="src">원문 위치 · D2.4-Q07</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 C.</b> 삭제는 모든 사본에 적용되어야 한다. 백업, 재해복구 사이트, 분석 환경, 로그까지 포함한 데이터 맵이 없으면 완전한 삭제가 불가능하다. 백업 즉시 삭제가 어려우면 보존 주기 경과 후 자동 소멸과 복원 시 재삭제 절차를 정의한다.</p><ul><li>A · 보존 기간 연장은 삭제 요청과 상충한다.</li><li>B · <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 는 접근 통제이며 삭제 범위를 넓히지 않는다.</li><li>D · 암호화 강도는 사본 추적 문제와 무관하다.</li></ul><div class="src">원문 위치 · D2.4-Q07</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D2.4.md §3 소재지, §4 Data Residency, §7 사례 2, 사례 4 · 공식 개요 2.4 “Data location” · 기존 문제 Q07 주제</div>
 <h2 id="s4"><span class="n">4</span>유지</h2>
 <p>저장된 데이터는 시간이 지나면서 틀려지고, 낡고, 늘어납니다. 원본이 드는 유지 활동입니다.</p>
@@ -479,7 +488,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ul>
 <li>유출 시 피해 범위가 커진다</li>
 <li>개인정보 보호 규제 위반이 될 수 있다. 목적 달성 후 <b>보유 자체가 위반</b></li>
-<li>소송 시 전자증거 개시(eDiscovery) 비용이 커진다</li>
+<li>소송 시 전자증거 개시(<a class="gt" href="../glossary.html#t-ediscovery" title="전체 용어집 — eDiscovery · 전자증거개시">eDiscovery</a>) 비용이 커진다</li>
 <li>저장·관리 비용</li>
 </ul>
 <p>보존 기간이 서로 다를 때는 <b>가장 긴 법정 의무를 따르되</b>, 그 의무가 적용되지 않는 데이터는 분리해 더 짧게 보존합니다. 그리고 원본은 <b>자동 삭제가 핵심</b>이라고 강조합니다. 수동 삭제에 의존하면 지켜지지 않으므로 보존 정책을 시스템 수준에서 강제합니다.</p>
@@ -505,14 +514,14 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.4.md §3 보존, §4 Retention Period, §7 사례 3 · 공식 개요 2.4 “Data retention” · 기존 문제 주제(과잉 보존, legal hold)</div>
 <h2 id="s6"><span class="n">6</span>잔류: 지웠는데 왜 남는가</h2>
 <h3 id="s6-easy">쉬운 설명</h3>
-<p><b>데이터 잔류(Data Remanence)</b>는 삭제 처리 후에도 매체에 데이터가 남아 복구할 수 있는 상태입니다. 원본이 드는 원인입니다.</p>
+<p><b>데이터 잔류(<a class="gt" href="../glossary.html#t-data-remanence" title="전체 용어집 — Data Remanence · 데이터 잔류">Data Remanence</a>)</b>는 삭제 처리 후에도 매체에 데이터가 남아 복구할 수 있는 상태입니다. 원본이 드는 원인입니다.</p>
 <div class="tw"><table>
 <tr><th>원인</th><th>설명</th></tr>
 <tr><td>논리적 삭제</td><td>파일 삭제는 <b>포인터만 제거</b>하고 데이터 블록은 남는다</td></tr>
 <tr><td>포맷</td><td>빠른 포맷은 파일 시스템 구조만 초기화한다</td></tr>
 <tr><td>슬랙 공간 Slack Space</td><td>할당 단위 안의 미사용 영역에 이전 데이터가 남는다</td></tr>
 <tr><td>저널·스냅샷</td><td>파일 시스템 저널, 섀도 복사본</td></tr>
-<tr><td><b>SSD 웨어 레벨링</b> Wear Leveling</td><td>컨트롤러가 수명을 고르게 하려고 물리 블록을 재배치해, <b>덮어쓰기가 원래 블록에 닿지 않을 수 있다</b></td></tr>
+<tr><td><b>SSD 웨어 레벨링</b> <a class="gt" href="../glossary.html#t-wear-leveling" title="전체 용어집 — Wear Leveling · 웨어 레벨링">Wear Leveling</a></td><td>컨트롤러가 수명을 고르게 하려고 물리 블록을 재배치해, <b>덮어쓰기가 원래 블록에 닿지 않을 수 있다</b></td></tr>
 <tr><td>오버프로비저닝</td><td>SSD의 예비 영역에 데이터가 남는다</td></tr>
 <tr><td>백업·복제본</td><td>원본을 지워도 사본이 남는다</td></tr>
 </table></div>
@@ -551,7 +560,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>또 <b>디가우징한 자기 디스크는 대부분 재사용할 수 없습니다.</b> 디스크가 헤드 위치를 잡는 데 쓰는 서보 트랙까지 지워지기 때문입니다. 원본은 이 점에서 디가우징이 실질적으로 폐기에 가깝다고 설명합니다.</p>
 <p><b>원문 사례 — 디가우징한 SSD.</b> 폐기 절차에 따라 모든 저장 매체를 디가우저에 통과시켰는데, 샘플 검증에서 SSD의 데이터가 그대로 복구되었습니다. 조직은 절차를 매체 유형별로 나누고 SSD는 암호 소거 또는 물리 파괴로 바꿨습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>이 사례에서 문제를 찾아낸 것은 <b>샘플 검증</b>입니다. 절차를 수행했다는 기록만 있었다면 아무도 몰랐을 것입니다. 정화는 수행과 검증이 짝입니다. 그리고 장비 안에 저장 매체가 있다는 사실 자체를 놓치기 쉽습니다. 프린터·복합기, 네트워크 장비, 의료 장비, 산업용 컨트롤러에도 저장 장치가 들어 있으므로 폐기 목록은 “PC와 서버”가 아니라 “저장 매체를 가진 모든 장비”여야 합니다.</p></div>
-<div class="box exam"><p><span class="tag">CISSP 관점</span>매체 정화 상황에서는 ① 매체 종류(자기, 플래시, 광, 종이)를 먼저 확인하고 ② 그 매체에 효과가 있는 방법인지 보고(SSD에 디가우징은 무효) ③ 매체를 재사용할지, 조직 밖으로 나가는지 ④ 데이터 등급을 따져 Clear / Purge / Destroy 중 고릅니다. 원본은 디가우징과 SSD의 조합을 가장 흔한 함정으로 꼽습니다.</p></div>
+<div class="box exam"><p><span class="tag">CISSP 관점</span>매체 정화 상황에서는 ① 매체 종류(자기, 플래시, 광, 종이)를 먼저 확인하고 ② 그 매체에 효과가 있는 방법인지 보고(SSD에 디가우징은 무효) ③ 매체를 재사용할지, 조직 밖으로 나가는지 ④ 데이터 등급을 따져 <a class="gt" href="../glossary.html#t-clear-purge-destroy" title="전체 용어집 — Clear / Purge / Destroy · 정화 3단계">Clear / Purge / Destroy</a> 중 고릅니다. 원본은 디가우징과 SSD의 조합을 가장 흔한 함정으로 꼽습니다.</p></div>
 <div class="quiz" id="question-5"><div class="qh">원본 연습문제 · D2.4-Q01</div>
 <p>조직이 폐기 대상 저장 매체를 모두 디가우저에 통과시켰다. 이후 샘플 검증에서 SSD 로부터 읽을 수 있는 데이터가 복구되었다. 이 결과의 원인은?</p><ol type="A"><li>디가우징은 자기 매체에만 작용하며 플래시 메모리에는 효과가 없다.</li><li>드라이브가 암호화되어 있어 디가우징이 작동하지 않았다.</li><li>디가우징은 처리 중 드라이브에 전원이 공급되어야 한다.</li><li>디가우저의 자기장 세기가 부족하게 설정되었다.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 디가우징은 자기 저장 방식의 매체에만 작용한다. SSD 는 플래시 메모리라 자기장의 영향을 받지 않아 데이터가 그대로 남는다. SSD 에는 암호 소거(cryptographic erase) 또는 물리 파괴를 사용해야 한다.</p><ul><li>B · 암호화는 디가우징 효과와 무관하며 오히려 암호 소거의 전제가 된다.</li><li>C · 디가우징은 전원 공급과 무관하게 수행된다.</li><li>D · 세기 문제가 아니라 저장 원리가 다르다.</li></ul><div class="src">원문 위치 · D2.4-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -612,11 +621,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D2.4.md §8 CISSP 시험 관점, §9 핵심 암기 요약(15항목). 원본의 “가장 자주 출제되는 함정” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 ISO/IEC 27002:2022(정보 삭제, 매체 폐기, 데이터 마스킹), NIST SP 800-53 MP·SI 통제군, DoD 5220.22-M(과거 널리 인용된 덮어쓰기 기준, 지금은 SP 800-88이 기준)은 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">13</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Data Controller / Data Processor</span> <span class="term-ko">· 데이터 컨트롤러 / 데이터 프로세서</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Data Controller / Data Processor</span> <span class="term-ko">· 데이터 컨트롤러 / 데이터 프로세서</span> <a class="gt-more" href="../glossary.html#t-data-controller">용어집 ↗ Data Controller</a> <a class="gt-more" href="../glossary.html#t-data-processor">용어집 ↗ Data Processor</a></h3>
 <p>Controller 는 처리의 목적과 수단을 결정하고, Processor 는 Controller 의 지시에 따라 처리한다. 클라우드 제공자는 통상 Processor 다.</p>
 <h3 id="glossary-2"><span lang="en">Data Subject</span> <span class="term-ko">· 정보주체</span></h3>
 <p>개인정보가 가리키는 본인. 접근권·삭제권 등을 행사하는 주체다.</p>
-<h3 id="glossary-3"><span lang="en">Data Minimization</span> <span class="term-ko">· 데이터 최소화</span></h3>
+<h3 id="glossary-3"><span lang="en">Data Minimization</span> <span class="term-ko">· 데이터 최소화</span> <a class="gt-more" href="../glossary.html#t-data-minimization">용어집 ↗</a></h3>
 <p>목적 달성에 필요한 최소한만 수집하는 원칙.</p>
 <h3 id="glossary-4"><span lang="en">Purpose Limitation</span> <span class="term-ko">· 목적 제한</span></h3>
 <p>수집 시 밝힌 목적 외로 사용하지 않는 원칙.</p>
@@ -624,15 +633,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>데이터가 물리적으로 저장되는 국가·지역. 법적 제약의 대상이 된다.</p>
 <h3 id="glossary-6"><span lang="en">Retention Period</span> <span class="term-ko">· 보존 기간</span></h3>
 <p>데이터를 보유하는 기간. 법정 의무, 계약, 업무 필요, 개인정보 보호 요구를 함께 고려한다.</p>
-<h3 id="glossary-7"><span lang="en">Data Remanence</span> <span class="term-ko">· 데이터 잔류</span></h3>
+<h3 id="glossary-7"><span lang="en">Data Remanence</span> <span class="term-ko">· 데이터 잔류</span> <a class="gt-more" href="../glossary.html#t-data-remanence">용어집 ↗</a></h3>
 <p>삭제 처리 후에도 매체에 데이터가 남아 복구 가능한 상태.</p>
 <h3 id="glossary-8"><span lang="en">Slack Space</span> <span class="term-ko">· 슬랙 공간</span></h3>
 <p>할당 단위 내 미사용 영역. 이전 데이터가 잔존할 수 있다.</p>
-<h3 id="glossary-9"><span lang="en">Wear Leveling</span> <span class="term-ko">· 웨어 레벨링</span></h3>
+<h3 id="glossary-9"><span lang="en">Wear Leveling</span> <span class="term-ko">· 웨어 레벨링</span> <a class="gt-more" href="../glossary.html#t-wear-leveling">용어집 ↗</a></h3>
 <p>SSD 컨트롤러가 수명 균등화를 위해 물리 블록을 재배치하는 기능. 덮어쓰기가 원본 블록에 닿지 않을 수 있다.</p>
-<h3 id="glossary-10"><span lang="en">Clear / Purge / Destroy</span> <span class="term-ko">· 논리적 소거 / 정화 / 파괴</span></h3>
+<h3 id="glossary-10"><span lang="en">Clear / Purge / Destroy</span> <span class="term-ko">· 논리적 소거 / 정화 / 파괴</span> <a class="gt-more" href="../glossary.html#t-clear-purge-destroy">용어집 ↗</a></h3>
 <p>NIST SP 800-88 의 정화 단계. 일반 복구 방어 / 실험실 복구 방어 / 물리 파괴.</p>
-<h3 id="glossary-11"><span lang="en">Degaussing</span> <span class="term-ko">· 디가우징</span></h3>
+<h3 id="glossary-11"><span lang="en">Degaussing</span> <span class="term-ko">· 디가우징</span> <a class="gt-more" href="../glossary.html#t-degaussing">용어집 ↗</a></h3>
 <p>강력한 자기장으로 자기 매체 데이터를 파괴하는 기법. <strong>SSD 에는 효과가 없다.</strong></p>
 <h3 id="glossary-12"><span lang="en">Cryptographic Erase / Crypto-shredding</span> <span class="term-ko">· 암호 소거</span></h3>
 <p>암호화된 데이터의 키를 파기해 복호화 불가능하게 만드는 방식. 사전 암호화가 전제다.</p>

@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.7">
@@ -380,8 +389,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>이 단원의 공격이 노리는 알고리즘·모드·키·인증서. 대응의 대부분이 그 단원에 있다</td></tr>
 <tr><td><a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a> · <a class="xr" href="D3.2.html">D3.2 보안 모델</a></td><td>부채널과 은닉 채널의 구분, 메모리에 남은 키 (6절)</td></tr>
-<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>Kerberos의 동작. 이 단원은 그 구조를 노리는 공격 (9절)</td></tr>
-<tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>특권 계정 관리. Pass the Hash 대응의 핵심 (8절)</td></tr>
+<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td><a class="gt" href="../glossary.html#t-kerberos" title="전체 용어집 — Kerberos · 커버로스">Kerberos</a>의 동작. 이 단원은 그 구조를 노리는 공격 (9절)</td></tr>
+<tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>특권 계정 관리. <a class="gt" href="../glossary.html#t-pass-the-hash" title="전체 용어집 — Pass the Hash · 해시 전달 공격">Pass the Hash</a> 대응의 핵심 (8절)</td></tr>
 <tr><td><a class="xr" href="D7.6.html">D7.6 사고 관리</a> · <a class="xr" href="D7.10.html">D7.10 복구 전략</a></td><td>랜섬웨어 사고 대응과 백업 전략 (10절)</td></tr>
 <tr><td><a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a></td><td>사회공학. 키를 직접 묻는 것이 가장 쉬운 공격 (11절)</td></tr>
 </table></div>
@@ -412,7 +421,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>무차별 대입</b> Brute Force</td><td>가능한 <b>모든 키</b>를 시도. 128비트 키 = 2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup>가지</td><td>충분한 키 길이, 계정 잠금, 속도 제한, 느린 해시 함수</td></tr>
 <tr><td><b>사전 공격</b> Dictionary</td><td><b>흔한 비밀번호 목록</b>을 시도. 훨씬 효율적</td><td>비밀번호 복잡도, 속도 제한</td></tr>
 <tr><td><b>레인보 테이블</b> Rainbow Table</td><td>미리 계산한 해시-평문 대응표</td><td><b>솔트(salt)</b> — 사용자마다 다른 솔트면 미리 만든 표가 쓸모없다</td></tr>
-<tr><td><b>크리덴셜 스터핑</b> Credential Stuffing</td><td>다른 사이트에서 유출된 아이디·비밀번호 <b>조합</b>을 그대로 시도. 비밀번호 재사용을 노린다</td><td><b>MFA</b></td></tr>
+<tr><td><b>크리덴셜 스터핑</b> Credential Stuffing</td><td>다른 사이트에서 유출된 아이디·비밀번호 <b>조합</b>을 그대로 시도. 비밀번호 재사용을 노린다</td><td><b><a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a></b></td></tr>
 </table></div>
 <p>원본은 어떤 암호든 이론적으로는 무차별 대입으로 뚫리지만 <b>키 길이가 충분하면 현실적으로 불가능</b>하다고 설명합니다.</p>
 <div class="box add"><p><span class="tag">보충</span>온라인 공격과 오프라인 공격을 나눠야 대응이 보입니다. 로그인 화면에 하나씩 시도하는 <b>온라인</b> 공격은 서버가 속도를 통제할 수 있으므로 속도 제한, 점증 지연, 이상 탐지, MFA가 가장 효과적입니다. 해시 파일을 훔쳐 자기 컴퓨터에서 돌리는 <b>오프라인</b> 공격은 서버가 개입할 수 없으므로 솔트와 느린 해시 함수(bcrypt, Argon2 등)로 한 번 시도의 비용을 키우는 것이 대응입니다. 크리덴셜 스터핑은 비밀번호가 “맞는” 공격이라 복잡도 규칙이 소용없고, 비밀번호만으로는 부족하게 만드는 MFA가 답입니다.</p></div>
@@ -442,7 +451,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D3.7.md §3 구현 공격, §7 사례 2 · 공식 개요 3.7 “Implementation attacks”</div>
 <h2 id="s6"><span class="n">6</span>물리적 특성을 노리는 공격: 부채널과 오류 주입</h2>
 <h3 id="s6-sc">부채널 공격</h3>
-<p><b>부채널 공격(Side-Channel Attack)</b>은 암호 연산이 밖으로 흘리는 <b>물리적 정보</b>를 관찰해 키를 추출합니다. 알고리즘은 건드리지 않습니다.</p>
+<p><b>부채널 공격(<a class="gt" href="../glossary.html#t-side-channel-attack" title="전체 용어집 — Side-Channel Attack · 부채널 공격">Side-Channel Attack</a>)</b>은 암호 연산이 밖으로 흘리는 <b>물리적 정보</b>를 관찰해 키를 추출합니다. 알고리즘은 건드리지 않습니다.</p>
 <div class="tw"><table>
 <tr><th>채널</th><th>관찰 대상</th></tr>
 <tr><td><b>타이밍</b></td><td>연산 소요 시간</td></tr>
@@ -492,8 +501,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s7-mitm">중간자 공격</h3>
 <p><b>중간자 공격(Man-in-the-Middle, MITM)</b>은 공격자가 통신 양측 사이에 끼어들어 각각과 별도의 연결을 맺는 것입니다. 양측은 서로 직접 통신한다고 믿습니다. 원본은 가능 조건을 한 줄로 정리합니다. <b>상대방의 신원 검증이 없거나 실패할 때.</b></p>
 <ul>
-<li><b>인증서 검증</b> — TLS에서 가장 중요하다</li>
-<li><b>상호 인증(mTLS)</b></li>
+<li><b>인증서 검증</b> — <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a>에서 가장 중요하다</li>
+<li><b>상호 인증(<a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a>)</b></li>
 <li>인증서 고정(certificate pinning)</li>
 <li><b>대역 외 확인</b> — 다른 경로로 키 지문 확인</li>
 <li>HSTS로 다운그레이드 방지</li>
@@ -530,9 +539,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>Kerberos는 <b>티켓 기반 인증 프로토콜</b>이며 동작 원리는 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>에서 다룹니다. 원본은 그 구조에서 비롯된 공격들을 정리합니다.</p>
 <div class="tw"><table>
 <tr><th>공격</th><th>원리</th><th>대응</th></tr>
-<tr><td><b>Kerberoasting</b></td><td>서비스 티켓을 요청해 받은 뒤 <b>오프라인으로 서비스 계정 비밀번호를 크래킹</b></td><td>서비스 계정에 <b>길고 무작위인 비밀번호</b>, 관리형 서비스 계정</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-kerberoasting" title="전체 용어집 — Kerberoasting · 커버로스팅">Kerberoasting</a></b></td><td>서비스 티켓을 요청해 받은 뒤 <b>오프라인으로 서비스 계정 비밀번호를 크래킹</b></td><td>서비스 계정에 <b>길고 무작위인 비밀번호</b>, 관리형 서비스 계정</td></tr>
 <tr><td><b>AS-REP Roasting</b></td><td>사전 인증이 꺼진 계정에서 응답을 받아 오프라인 크래킹</td><td>사전 인증 활성화</td></tr>
-<tr><td><b>Golden Ticket</b></td><td>KRBTGT 계정 해시를 훔쳐 <b>임의의 TGT를 위조</b></td><td><b>KRBTGT 비밀번호를 연속 2회 변경</b></td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-golden-ticket" title="전체 용어집 — Golden Ticket · 골든 티켓 공격">Golden Ticket</a></b></td><td>KRBTGT 계정 해시를 훔쳐 <b>임의의 TGT를 위조</b></td><td><b>KRBTGT 비밀번호를 연속 2회 변경</b></td></tr>
 <tr><td><b>Silver Ticket</b></td><td>서비스 계정 해시로 특정 서비스 티켓 위조</td><td>서비스 계정 비밀번호 관리</td></tr>
 <tr><td><b>Pass the Ticket</b></td><td>유효한 티켓을 훔쳐 재사용</td><td>티켓 수명 단축, 이상 티켓 요청 모니터링</td></tr>
 </table></div>
@@ -550,7 +559,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>단계</th><th>방식</th></tr>
 <tr><td>1세대</td><td>데이터 암호화 후 금전 요구</td></tr>
 <tr><td><b>이중 갈취</b></td><td>암호화 + <b>유출 후 공개 협박</b></td></tr>
-<tr><td>삼중 갈취</td><td>+ 고객·거래처 직접 압박, DDoS</td></tr>
+<tr><td>삼중 갈취</td><td>+ 고객·거래처 직접 압박, <a class="gt" href="../glossary.html#t-ddos" title="전체 용어집 — DDoS · 분산 서비스 거부">DDoS</a></td></tr>
 <tr><td>RaaS</td><td>서비스형 랜섬웨어 — 분업화</td></tr>
 </table></div>
 <p>원본은 <b>이중 갈취 때문에 “백업만 있으면 된다”는 대응이 무너졌다</b>고 말합니다. 백업으로 복구해도 유출된 데이터의 공개는 막을 수 없습니다.</p>
@@ -626,7 +635,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>문자 출현 빈도 통계로 치환 암호를 푸는 고전 기법. 현대 블록 암호에는 통하지 않는다.</p>
 <h3 id="glossary-6"><span lang="en">Padding Oracle Attack</span> <span class="term-ko">· 패딩 오라클 공격</span></h3>
 <p>패딩 오류와 복호화 오류를 구분해 응답하는 구현을 이용해 평문을 복원하는 공격.</p>
-<h3 id="glossary-7"><span lang="en">Side-Channel Attack</span> <span class="term-ko">· 부채널 공격</span></h3>
+<h3 id="glossary-7"><span lang="en">Side-Channel Attack</span> <span class="term-ko">· 부채널 공격</span> <a class="gt-more" href="../glossary.html#t-side-channel-attack">용어집 ↗</a></h3>
 <p>연산이 흘리는 물리적 정보(시간, 전력, 전자파, 캐시)를 관찰해 키를 추출하는 공격.</p>
 <h3 id="glossary-8"><span lang="en">Constant-Time Operation</span> <span class="term-ko">· 상수 시간 연산</span></h3>
 <p>비밀 값에 따라 실행 시간이 달라지지 않게 구현하는 것. 타이밍 공격 대응의 핵심이다.</p>
@@ -638,15 +647,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>더 약한 프로토콜이나 암호군으로 협상을 유도하는 공격.</p>
 <h3 id="glossary-12"><span lang="en">Replay Attack</span> <span class="term-ko">· 리플레이 공격</span></h3>
 <p>유효한 메시지를 가로채 나중에 재전송하는 공격. 타임스탬프·논스·순서번호로 대응한다.</p>
-<h3 id="glossary-13"><span lang="en">Pass the Hash (PtH)</span> <span class="term-ko">· 해시 재사용 인증 공격</span></h3>
+<h3 id="glossary-13"><span lang="en">Pass the Hash (PtH)</span> <span class="term-ko">· 해시 재사용 인증 공격</span> <a class="gt-more" href="../glossary.html#t-pass-the-hash">용어집 ↗</a></h3>
 <p>평문 비밀번호 없이 탈취한 해시값만으로 인증하는 공격.</p>
-<h3 id="glossary-14"><span lang="en">Kerberoasting</span> <span class="term-ko">· 커버로스 서비스 계정 자격 증명을 노리는 유형</span></h3>
+<h3 id="glossary-14"><span lang="en">Kerberoasting</span> <span class="term-ko">· 커버로스 서비스 계정 자격 증명을 노리는 유형</span> <a class="gt-more" href="../glossary.html#t-kerberoasting">용어집 ↗</a></h3>
 <p>서비스 티켓을 요청해 받은 뒤 오프라인으로 서비스 계정 비밀번호를 크래킹하는 공격.</p>
-<h3 id="glossary-15"><span lang="en">Golden Ticket / Silver Ticket</span> <span class="term-ko">· 도메인 티켓 위조 유형 / 서비스 티켓 위조 유형</span></h3>
+<h3 id="glossary-15"><span lang="en">Golden Ticket / Silver Ticket</span> <span class="term-ko">· 도메인 티켓 위조 유형 / 서비스 티켓 위조 유형</span> <a class="gt-more" href="../glossary.html#t-golden-silver-ticket">용어집 ↗</a></h3>
 <p>KRBTGT 해시로 임의의 TGT 를 위조하는 공격과, 서비스 계정 해시로 특정 서비스 티켓을 위조하는 공격.</p>
 <h3 id="glossary-16"><span lang="en">Double Extortion</span> <span class="term-ko">· 이중 갈취</span></h3>
 <p>암호화에 더해 데이터를 유출하고 공개를 협박하는 랜섬웨어 수법.</p>
-<h3 id="glossary-17"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span></h3>
+<h3 id="glossary-17"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span> <a class="gt-more" href="../glossary.html#t-immutable-backup">용어집 ↗</a></h3>
 <p>일정 기간 수정·삭제할 수 없는 백업. 랜섬웨어의 백업 암호화를 막는다.</p>
 <div class="src">원문 위치 · D3.7.md §4 주요 용어 정리</div>
 </div></details>

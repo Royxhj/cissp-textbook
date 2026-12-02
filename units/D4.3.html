@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D4.3">
@@ -379,11 +388,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>제로 트러스트와 SASE. 경로를 믿지 않는 출발점, ZTNA (3절)</td></tr>
-<tr><td><a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a></td><td>융합 프로토콜(VoIP), 대역 외 관리, 이그레스 필터링 (1절, 3~4절)</td></tr>
-<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>TLS·IPSec의 암호, Pass the Hash와 관리자 자격증명 (3~4절)</td></tr>
+<tr><td><a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a></td><td>융합 프로토콜(<a class="gt" href="../glossary.html#t-voip" title="전체 용어집 — VoIP · 인터넷 전화">VoIP</a>), 대역 외 관리, 이그레스 필터링 (1절, 3~4절)</td></tr>
+<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>TLS·IPSec의 암호, <a class="gt" href="../glossary.html#t-pass-the-hash" title="전체 용어집 — Pass the Hash · 해시 전달 공격">Pass the Hash</a>와 관리자 자격증명 (3~4절)</td></tr>
 <tr><td><a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a></td><td>비싱과 딥페이크 음성, 피싱 (1절, 6절)</td></tr>
 <tr><td><a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a> · <a class="xr" href="D1.8.html">D1.8 인적 보안</a></td><td>제3자 계약과 감사 권한, 접근 회수 (7절)</td></tr>
-<tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>특권 접근 관리(PAM) (4절)</td></tr>
+<tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>특권 접근 관리(<a class="gt" href="../glossary.html#t-pam" title="전체 용어집 — PAM · 특권 접근 관리">PAM</a>) (4절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>음성 통신 (VoIP)</h2>
 <p>원본은 <b>음성이 IP 네트워크를 타면서 데이터 네트워크의 위협을 그대로 받는다</b>고 설명합니다.</p>
@@ -396,7 +405,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>SPIT</td><td>음성 스팸</td></tr>
 <tr><td>DoS</td><td>호 처리 마비</td></tr>
 </table></div>
-<p>보호 수단: <b>SRTP</b>(음성 미디어 암호화), <b>SIP over TLS</b>(호 제어 신호 보호), <b>전용 VLAN 분리</b>, 강한 관리자 인증과 기본 자격증명 변경, 국제전화 발신 제한과 <b>이상 발신 모니터링</b>, 발신번호를 신뢰하지 않기.</p>
+<p>보호 수단: <b><a class="gt" href="../glossary.html#t-srtp" title="전체 용어집 — SRTP · 보안 실시간 전송 프로토콜">SRTP</a></b>(음성 미디어 암호화), <b>SIP over <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a></b>(호 제어 신호 보호), <b>전용 VLAN 분리</b>, 강한 관리자 인증과 기본 자격증명 변경, 국제전화 발신 제한과 <b>이상 발신 모니터링</b>, 발신번호를 신뢰하지 않기.</p>
 <p>원본의 경고입니다. <b>발신번호는 위조할 수 있다.</b> 전화로 받은 지시를 신원 증거로 삼으면 안 되며, 딥페이크 음성까지 더해지면 더욱 그렇습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>VoIP 보호는 두 갈래입니다. 통화 내용(미디어, RTP)과 통화를 거는 신호(SIP)가 따로 흐르므로 둘 다 보호해야 합니다. 하나만 암호화하면 다른 쪽으로 새거나 조작됩니다. 톨 사기는 기밀성이 아니라 <b>돈</b>의 문제라서 발신 통계의 이상 감시가 핵심 통제입니다. 주말 새벽에 해외 유료 번호로 수백 건이 걸리는 것은 탐지하기 쉽지만, 아무도 보지 않으면 청구서로 처음 알게 됩니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>음성을 IP로 운반하는 융합 프로토콜과 VLAN 분리는 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>, 비싱과 딥페이크는 <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>에서 다룹니다.</p></div>
@@ -409,7 +418,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>화면 공유로 인한 노출</td><td>호스트 권한 관리</td></tr>
 <tr><td>배경·화이트보드의 민감 정보</td><td>외부 참가자 식별 표시</td></tr>
 </table></div>
-<p>협업 플랫폼에서는 <b>외부 공유 기본값 제한</b>, 게스트 접근의 범위와 기한, 데이터 보존과 eDiscovery 대응, 채널 공개 범위 기본값, 연동 앱(서드파티 통합)의 권한 검토를 봅니다.</p>
+<p>협업 플랫폼에서는 <b>외부 공유 기본값 제한</b>, 게스트 접근의 범위와 기한, 데이터 보존과 <a class="gt" href="../glossary.html#t-ediscovery" title="전체 용어집 — eDiscovery · 전자증거개시">eDiscovery</a> 대응, 채널 공개 범위 기본값, 연동 앱(서드파티 통합)의 권한 검토를 봅니다.</p>
 <p><b>원문 사례 — 화상회의 난입.</b> 개인 회의실 ID를 고정으로 쓰며 비밀번호 없이 링크를 공유해 왔는데, 외부인이 링크를 입수해 경영 회의에 들어와 내용이 유출되었습니다. 고유 회의 ID, 비밀번호, 대기실과 참가 승인을 기본값으로 바꿨습니다. 원본은 여기서도 <b>기본값이 곧 정책</b>이라고 정리합니다.</p>
 <div class="box add"><p><span class="tag">보충</span>회의의 전송이 암호화되어 있다는 것과 누가 회의에 들어올 수 있느냐는 별개입니다. 링크를 받은 사람은 그 링크를 다른 사람에게 넘길 수 있습니다. 그래서 전송 보호와 별도로 참가 승인, 화면 공유 권한, 녹화의 보존·열람 범위를 정해야 하고, 안건이 민감할수록 회의가 끝난 뒤의 기록(녹화, 전사본, 채팅) 접근까지 검토합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>외부 공유 기본값과 “기본값이 곧 정책”은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>, 보존 기간은 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>, 전자증거 개시와 보존 의무는 <a class="xr" href="D1.5.html">D1.5 조사 유형</a>에서 다룹니다.</p></div>
@@ -417,7 +426,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s3"><span class="n">3</span>원격 접근: VPN과 ZTNA</h2>
 <div class="tw"><table>
 <tr><th>방식</th><th>계층</th><th>특징</th></tr>
-<tr><td><b>IPSec VPN</b></td><td>3</td><td>전체 네트워크 접근, 클라이언트 필요, 사이트 간 연결에 적합</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-ipsec" title="전체 용어집 — IPsec · IP 보안">IPSec</a> VPN</b></td><td>3</td><td>전체 네트워크 접근, 클라이언트 필요, 사이트 간 연결에 적합</td></tr>
 <tr><td><b>SSL/TLS VPN</b></td><td>6·7</td><td>브라우저 기반 가능, 애플리케이션 단위 접근, 방화벽 통과 쉬움</td></tr>
 <tr><td><b>ZTNA</b></td><td>7</td><td><b>애플리케이션 단위</b>, 신원·상황 기반, 네트워크 노출 없음</td></tr>
 </table></div>
@@ -430,7 +439,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>분할 터널링의 위험은 단말이 <b>회사망과 인터넷에 동시에 연결</b>되어, 감염된 단말이 외부 C2와 통신하면서 동시에 내부 자원에 접근할 수 있다는 것입니다. 아웃바운드 트래픽도 검사할 수 없습니다. 원본의 절충안은 고위험 트래픽만 터널링하거나, 엔드포인트의 로컬 통제와 클라우드 기반 검사(SASE)를 적용하는 것입니다.</p>
 <p><b>원문 사례 — 분할 터널링으로 번진 침해.</b> 재택 직원 단말이 분할 터널링 상태에서 피싱으로 감염되었고, 외부 C2와 통신하면서 VPN으로 내부 파일 서버에 접근했습니다. 아웃바운드 트래픽이 회사 검사 지점을 거치지 않아 C2 통신이 탐지되지 않았습니다.</p>
-<div class="box think"><p><span class="tag">판단 순서</span>원격 접근 방식을 고를 때 ① 사용자가 필요한 것이 네트워크 전체인가, 특정 애플리케이션 몇 개인가(후자면 ZTNA) ② 사이트 간 연결인가(IPSec) ③ 단말의 인터넷 트래픽을 회사가 검사해야 하는가(그렇다면 전체 터널링 또는 SASE) ④ 단말 상태를 확인하는가(NAC·ZTNA의 상태 검사)를 봅니다.</p></div>
+<div class="box think"><p><span class="tag">판단 순서</span>원격 접근 방식을 고를 때 ① 사용자가 필요한 것이 네트워크 전체인가, 특정 애플리케이션 몇 개인가(후자면 ZTNA) ② 사이트 간 연결인가(IPSec) ③ 단말의 인터넷 트래픽을 회사가 검사해야 하는가(그렇다면 전체 터널링 또는 SASE) ④ 단말 상태를 확인하는가(<a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>·ZTNA의 상태 검사)를 봅니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>ZTNA·SASE와 제로 트러스트는 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>, 이그레스 필터링은 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>, IPSec과 TLS의 차이는 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>·<a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D4.3-Q01</div>
 <p>재택 직원의 노트북이 회사 VPN 과 인터넷에 동시 연결되어 있다. 노트북의 악성코드가 외부 명령 서버와 통신하는 동안 사용자는 내부 파일 공유에 접근한다. 이를 가능하게 한 구성은?</p><ol type="A"><li>모든 트래픽을 회사 네트워크로 보내는 전체 터널링.</li><li>회사 트래픽만 VPN 으로 보내는 분할 터널링.</li><li>인증서 기반 VPN 인증.</li><li>IPSec 터널 모드 캡슐화.</li></ol>
@@ -442,7 +451,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>통제</th><th>내용</th></tr>
 <tr><td><b>점프 서버 / 베스천 호스트</b></td><td>관리 접근을 <b>하나의 통제 지점</b>으로 집중</td></tr>
 <tr><td><b>대역 외 관리</b></td><td>업무망과 분리된 경로</td></tr>
-<tr><td><b>MFA</b></td><td>관리 접근에는 필수</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a></b></td><td>관리 접근에는 필수</td></tr>
 <tr><td><b>PAM</b>(특권 접근 관리)</td><td>자격증명 금고, <b>적시 권한 상승</b></td></tr>
 <tr><td><b>세션 녹화</b></td><td>관리 작업 전체 기록</td></tr>
 <tr><td><b>특권 접근 워크스테이션</b></td><td>전용 단말, 일반 업무·인터넷 사용 금지</td></tr>
@@ -579,7 +588,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D4.3.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">SRTP — Secure Real-time Transport Protocol</span> <span class="term-ko">· 보안 실시간 전송 프로토콜</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">SRTP — Secure Real-time Transport Protocol</span> <span class="term-ko">· 보안 실시간 전송 프로토콜</span> <a class="gt-more" href="../glossary.html#t-srtp">용어집 ↗</a></h3>
 <p>VoIP 음성 미디어 스트림을 암호화하는 프로토콜.</p>
 <h3 id="glossary-2"><span lang="en">SIP (Session Initiation Protocol) over TLS (Transport Layer Security)</span> <span class="term-ko">· TLS로 보호하는 SIP 신호 통신</span></h3>
 <p>VoIP 호 제어 신호를 TLS 로 보호하는 방식.</p>
@@ -589,11 +598,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>네트워크 계층에서 전체 네트워크 접근을 제공하는 방식과, 애플리케이션 계층에서 브라우저 기반 접근을 제공하는 방식.</p>
 <h3 id="glossary-5"><span lang="en">ZTNA — Zero Trust Network Access</span> <span class="term-ko">· 제로 트러스트 네트워크 접근</span></h3>
 <p>신원과 상황에 기반해 애플리케이션 단위로 접근을 허용하는 방식. 네트워크 자체를 노출하지 않는다.</p>
-<h3 id="glossary-6"><span lang="en">Split Tunneling</span> <span class="term-ko">· 분할 터널링</span></h3>
+<h3 id="glossary-6"><span lang="en">Split Tunneling</span> <span class="term-ko">· 분할 터널링</span> <a class="gt-more" href="../glossary.html#t-split-tunneling">용어집 ↗</a></h3>
 <p>회사 트래픽만 VPN 으로 보내고 나머지는 직접 인터넷으로 보내는 구성. 검사 불가와 동시 연결 위험이 있다.</p>
 <h3 id="glossary-7"><span lang="en">Jump Server / Bastion Host</span> <span class="term-ko">· 점프 서버</span></h3>
 <p>관리 접근을 단일 통제 지점으로 집중시키는 중계 서버.</p>
-<h3 id="glossary-8"><span lang="en">PAM — Privileged Access Management</span> <span class="term-ko">· 특권 접근 관리</span></h3>
+<h3 id="glossary-8"><span lang="en">PAM — Privileged Access Management</span> <span class="term-ko">· 특권 접근 관리</span> <a class="gt-more" href="../glossary.html#t-pam">용어집 ↗</a></h3>
 <p>특권 자격증명을 금고에 보관하고 적시 권한 상승과 세션 기록을 제공하는 체계.</p>
 <h3 id="glossary-9"><span lang="en">PAW — Privileged Access Workstation</span> <span class="term-ko">· 특권 접근 전용 워크스테이션</span></h3>
 <p>관리 업무 전용 단말. 일반 업무와 인터넷 사용을 금지한다.</p>

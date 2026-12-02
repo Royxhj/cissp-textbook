@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.9">
@@ -426,7 +435,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>원문 사례 — 영향 분석이 놓친 백업 중단.</b> DB 저장 경로 변경이 승인되고 성공적으로 끝났는데, 3개월 뒤 복구가 필요해졌을 때 백업 작업이 이전 경로를 참조하고 있어 3개월간 백업이 없었습니다. 실패 알림도 없었습니다. 영향 분석에 “백업과 DR 절차가 여전히 유효한가”를 필수로 넣고, 변경 후 검증에 백업 성공 확인을 포함했습니다.</p>
 <h3 id="s2-approve">승인과 CAB</h3>
 <ul>
-<li><b>승인 권한은 위험 수준에 따라</b>: 낮은 위험은 담당 관리자, 높은 위험은 <b>변경 자문 위원회(CAB)</b>.</li>
+<li><b>승인 권한은 위험 수준에 따라</b>: 낮은 위험은 담당 관리자, 높은 위험은 <b>변경 자문 위원회(<a class="gt" href="../glossary.html#t-cab" title="전체 용어집 — CAB · 변경 자문 위원회">CAB</a>)</b>.</li>
 <li><b>요청자와 승인자 분리</b>: 자기 승인은 통제가 아닙니다.</li>
 <li>보안 영향이 있는 변경은 보안 승인.</li>
 <li><b>승인은 범위를 포함</b>합니다. 범위를 넘는 작업은 별도 승인.</li>
@@ -449,7 +458,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D7.9.md §3 단계 — 구현, 검증, 종결, §7 사례 2</div>
 <h2 id="s4"><span class="n">4</span>롤백과 되돌릴 수 없는 변경</h2>
 <p><b>롤백 계획 없는 변경은 승인하지 않는다</b>는 원칙이 일반적입니다. 그리고 <b>롤백 절차를 실제로 시험했는가</b>가 중요합니다. 문서상 롤백은 작동하지 않을 수 있습니다.</p>
-<p><b>되돌릴 수 없는 변경</b>(데이터 마이그레이션, 스키마 변경, 암호화 적용, 매체 폐기)에는 사전 백업과 백업 검증, 단계적 적용과 병행 운영, 더 엄격한 사전 검증, 그리고 <b>중단 기준과 전환 판단 시점(point of no return)</b>의 명시가 필요합니다.</p>
+<p><b>되돌릴 수 없는 변경</b>(데이터 마이그레이션, 스키마 변경, 암호화 적용, 매체 폐기)에는 사전 백업과 백업 검증, 단계적 적용과 병행 운영, 더 엄격한 사전 검증, 그리고 <b>중단 기준과 전환 판단 시점(<a class="gt" href="../glossary.html#t-point-of-no-return" title="전체 용어집 — Point of No Return · 전환 불가 시점">point of no return</a>)</b>의 명시가 필요합니다.</p>
 <p><b>원문 사례 — 작동하지 않은 롤백 계획.</b> 요청서에 롤백 계획이 있었지만 실패 시 작동하지 않았습니다. 한 번도 시험되지 않았고 중간 단계의 의존성을 고려하지 않았습니다. 원본은 <b>문서상 롤백은 롤백이 아니다</b>라고 정리합니다. 고위험 변경에는 롤백 절차의 사전 시험을 승인 조건으로 만들었습니다.</p>
 <p><b>원문 사례 — 되돌릴 수 없는 마이그레이션.</b> 데이터 마이그레이션 중 변환 오류가 났는데 이미 원본 테이블을 삭제한 뒤였고 백업은 전날 것이어서 하루 분 거래가 사라졌습니다. 원본 보존 기간, 병행 운영 기간, 중단 기준, 전환 판단 시점을 변경 계획의 필수 항목으로 만들었습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>코드를 이전 버전으로 내려도, 그동안 새 형식으로 저장된 거래는 남아 있을 수 있습니다. 그래서 롤백은 “프로그램 버전”만이 아니라 “업무 데이터 상태”를 기준으로 계획해야 합니다. 승인 전에 스냅샷이나 사본으로 돌아갈 수 있는 시점과, 그 뒤 생긴 거래를 어떻게 반영할지를 정해 둡니다.</p></div>
@@ -506,7 +515,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>직무 분리</td><td>코드 작성자와 승인자 분리, 운영 배포 권한 분리</td></tr>
 </table></div>
 <p><b>원문 사례 — 파이프라인 변경이 통제되지 않은 경우.</b> IaC로 변경을 코드 커밋으로 통제했지만 배포 파이프라인 설정 자체는 변경 통제 대상이 아니었고, 한 개발자가 파이프라인에서 보안 스캔 단계를 제거한 것을 3개월간 아무도 몰랐습니다. 파이프라인 정의를 코드로 관리해 변경 통제 대상에 넣고, 보안 단계 제거에 경보를 걸었습니다.</p>
-<div class="box link"><p><span class="tag">연결</span>IaC와 policy as code는 <a class="xr" href="D7.3.html">D7.3 구성 관리</a>의 6절, 개발 수명주기와 CI/CD 보안은 <a class="xr" href="D8.1.html">D8.1 SDLC 보안</a>·<a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>IaC와 <a class="gt" href="../glossary.html#t-policy-as-code" title="전체 용어집 — Policy as Code · 정책 코드">policy as code</a>는 <a class="xr" href="D7.3.html">D7.3 구성 관리</a>의 6절, 개발 수명주기와 CI/CD 보안은 <a class="xr" href="D8.1.html">D8.1 SDLC 보안</a>·<a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D7.9.md §3 자동화 환경에서의 변경 관리, §7 사례 9</div>
 <h2 id="s8"><span class="n">8</span>종합 이해 확인</h2>
 <div class="quiz" id="question-5">
@@ -546,15 +555,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>변경의 위험을 관리하기 위해 요청부터 종결까지 통제하는 프로세스.</p>
 <h3 id="glossary-2"><span lang="en">Impact Analysis</span> <span class="term-ko">· 영향 분석</span></h3>
 <p>변경이 시스템, 보안, 가용성, 준수, 복구에 미치는 영향을 평가하는 단계.</p>
-<h3 id="glossary-3"><span lang="en">CAB (Change Advisory Board)</span> <span class="term-ko">· 변경 자문 위원회</span></h3>
+<h3 id="glossary-3"><span lang="en">CAB (Change Advisory Board)</span> <span class="term-ko">· 변경 자문 위원회</span> <a class="gt-more" href="../glossary.html#t-cab">용어집 ↗</a></h3>
 <p>영향이 큰 변경을 검토하는 협의체.</p>
-<h3 id="glossary-4"><span lang="en">Standard Change</span> <span class="term-ko">· 표준 변경</span></h3>
+<h3 id="glossary-4"><span lang="en">Standard Change</span> <span class="term-ko">· 표준 변경</span> <a class="gt-more" href="../glossary.html#t-standard-change">용어집 ↗</a></h3>
 <p>반복적이고 위험이 낮아 사전 승인된 절차로 수행하는 변경.</p>
-<h3 id="glossary-5"><span lang="en">Emergency Change</span> <span class="term-ko">· 긴급 변경</span></h3>
+<h3 id="glossary-5"><span lang="en">Emergency Change</span> <span class="term-ko">· 긴급 변경</span> <a class="gt-more" href="../glossary.html#t-standard-change">용어집 ↗</a></h3>
 <p>즉시 필요해 축약 승인으로 수행하고 사후 보완하는 변경.</p>
 <h3 id="glossary-6"><span lang="en">Rollback Plan</span> <span class="term-ko">· 롤백 계획</span></h3>
 <p>변경 실패 시 이전 상태로 되돌리는 절차.</p>
-<h3 id="glossary-7"><span lang="en">Point of No Return</span> <span class="term-ko">· 전환 불가 시점</span></h3>
+<h3 id="glossary-7"><span lang="en">Point of No Return</span> <span class="term-ko">· 전환 불가 시점</span> <a class="gt-more" href="../glossary.html#t-point-of-no-return">용어집 ↗</a></h3>
 <p>그 이후로는 되돌릴 수 없게 되는 시점. 명시가 필요하다.</p>
 <h3 id="glossary-8"><span lang="en">Unauthorized Change</span> <span class="term-ko">· 승인되지 않은 변경</span></h3>
 <p>승인 절차를 거치지 않은 변경. 설정 일탈과 장애의 원인이다.</p>
@@ -564,7 +573,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>변경을 수행하도록 허용된 시간대.</p>
 <h3 id="glossary-11"><span lang="en">Freeze Period</span> <span class="term-ko">· 변경 동결 기간</span></h3>
 <p>중요 업무 기간에 변경을 금지하는 기간.</p>
-<h3 id="glossary-12"><span lang="en">Infrastructure as Code</span> <span class="term-ko">· 코드형 인프라</span></h3>
+<h3 id="glossary-12"><span lang="en">Infrastructure as Code</span> <span class="term-ko">· 코드형 인프라</span> <a class="gt-more" href="../glossary.html#t-iac">용어집 ↗</a></h3>
 <p>인프라 정의를 코드로 관리해 코드 검토가 변경 승인이 되게 하는 방식.</p>
 <div class="src">원문 위치 · D7.9.md §4 주요 용어 정리</div>
 </div></details>

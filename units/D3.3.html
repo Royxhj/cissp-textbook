@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.3">
@@ -379,7 +388,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D1.9.html">D1.9 위험 관리</a></td><td>위험 평가, 통제 가치(ALE 감소분 − 비용), 잔여위험 수용 (2절, 4절, 7절)</td></tr>
-<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td>FIPS 199 범주화와 FIPS 200의 최고값 원칙. RMF의 Categorize 단계 (2절)</td></tr>
+<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td><a class="gt" href="../glossary.html#t-fips-199" title="전체 용어집 — FIPS 199 · 보안 범주화 기준">FIPS 199</a> 범주화와 FIPS 200의 최고값 원칙. RMF의 Categorize 단계 (2절)</td></tr>
 <tr><td><a class="xr" href="D2.6.html">D2.6 데이터 보안 통제</a></td><td>스코핑·테일러링의 상세. 이 단원은 그것이 RMF의 Select 단계에 속한다는 것을 본다 (3절)</td></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>설계 원칙. 통제가 서로 보완하도록 예방·탐지·교정을 섞는다 (4절)</td></tr>
 <tr><td><a class="xr" href="D3.2.html">D3.2 보안 모델</a></td><td>TCSEC이 바탕으로 삼은 Bell-LaPadula (6절)</td></tr>
@@ -400,7 +409,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>출처</th><th>예시</th></tr>
 <tr><td>법규·규제</td><td>개인정보 보호, 산업별 규제</td></tr>
-<tr><td>계약</td><td>SLA, PCI DSS</td></tr>
+<tr><td>계약</td><td>SLA, <a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a></td></tr>
 <tr><td>비즈니스</td><td>가용성 목표, 신뢰도</td></tr>
 <tr><td>위험 평가</td><td>식별된 위험에 대한 대응</td></tr>
 <tr><td>내부 정책</td><td>조직 표준과 기준선</td></tr>
@@ -440,7 +449,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <figcaption><b>끝나지 않는다</b> — 감시(Monitor)에서 얻은 변화가 다시 분류와 선정을 흔들기 때문에 RMF 는 직선이 아니라 고리다. 시험에서 자주 걸리는 자리는 둘이다. <b>준비(Prepare)</b> 는 2018년 개정으로 들어온 1단계이고, <b>인가(Authorize)</b> 는 기술 담당이 아니라 책임자가 잔여 위험을 받아들이는 경영 판단이다. 분류를 잘못하면 그 뒤 모든 단계가 어긋나므로 분류가 사실상의 출발점이다.</figcaption>
 </figure>
 <h3 id="s2-easy">쉬운 설명</h3>
-<p>NIST SP 800-37의 위험 관리 프레임워크(RMF, Risk Management Framework)는 시스템 하나에 통제를 고르고 운영을 승인하기까지의 단계를 정리한 것입니다.</p>
+<p>NIST SP 800-37의 위험 관리 프레임워크(RMF, <a class="gt" href="../glossary.html#t-nist-rmf" title="전체 용어집 — Risk Management Framework · 위험관리 프레임워크">Risk Management Framework</a>)는 시스템 하나에 통제를 고르고 운영을 승인하기까지의 단계를 정리한 것입니다.</p>
 <div class="tw"><table>
 <tr><th>단계</th><th>하는 일</th></tr>
 <tr><td>1. <b>Prepare</b> 준비</td><td>역할, 위험 전략, 조직 수준의 준비</td></tr>
@@ -462,7 +471,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box exam"><p><span class="tag">CISSP 관점</span>RMF 상황에서는 ① 지문의 활동이 일곱 단계 중 어디인지 붙여 보고 ② “다음에 할 일”을 물으면 순서상 바로 뒤 단계를 고릅니다. 통제를 고르기 전에 범주화가 빠졌으면 그것이 답이고, 평가가 끝났는데 운영 중이라면 인가(위험 수용 결정)가 빠진 것입니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D3.3-Q05</div>
 <p>보안팀이 업계 체크리스트의 동일한 통제 집합을 모든 시스템에 적용했다. 저영향 시스템에는 과도한 비용이, 고영향 시스템에는 부족한 보호가 적용되었다. 무엇을 건너뛴 것인가?</p><ol type="A"><li>ISO 27001 인증을 취득하는 것.</li><li>외부 침투 테스트 업체를 고용하는 것.</li><li>상용 거버넌스 플랫폼을 구매하는 것.</li><li>통제를 선택하기 전에 시스템을 영향도 등급으로 범주화하는 것.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> 영향도를 모르면 적정 통제 수준을 정할 수 없다. RMF 에서 Categorize 가 Select 보다 먼저인 이유이며 FIPS 199 의 high water mark 로 시스템 범주를 정한 뒤 그에 맞는 베이스라인을 고른다.</p><ul><li>A · 인증은 체계 수립의 결과이지 통제 수준 결정 방법이 아니다.</li><li>B · 침투 테스트는 검증 활동이며 선택 기준이 아니다.</li><li>C · 도구는 판단의 근거를 만들어 주지 않는다.</li></ul><div class="src">원문 위치 · D3.3-Q05</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> 영향도를 모르면 적정 통제 수준을 정할 수 없다. RMF 에서 Categorize 가 Select 보다 먼저인 이유이며 FIPS 199 의 <a class="gt" href="../glossary.html#t-high-water-mark" title="전체 용어집 — High Water Mark · 최고 수위 원칙">high water mark</a> 로 시스템 범주를 정한 뒤 그에 맞는 베이스라인을 고른다.</p><ul><li>A · 인증은 체계 수립의 결과이지 통제 수준 결정 방법이 아니다.</li><li>B · 침투 테스트는 검증 활동이며 선택 기준이 아니다.</li><li>C · 도구는 판단의 근거를 만들어 주지 않는다.</li></ul><div class="src">원문 위치 · D3.3-Q05</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D3.3.md §3 NIST RMF, §6 NIST SP 800-37 Rev.2·FIPS 199/200, §7 사례 2 · 기존 문제 Q05 주제</div>
 <h2 id="s3"><span class="n">3</span>베이스라인 선정과 조정</h2>
 <p><b>베이스라인(Baseline)</b>은 시스템 영향도 등급에 대응하는 <b>통제의 기본 집합</b>입니다. NIST SP 800-53B는 Low / Moderate / High 베이스라인을 제공합니다.</p>
@@ -613,7 +622,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D3.3.md §8 CISSP 시험 관점, §9 핵심 암기 요약(14항목). 원본의 “오답 방향”, “가장 자주 나오는 함정” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 NIST SP 800-30(위험 평가), ISO/IEC 27001 부속서 A와 적용성 명세서(SoA)는 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">RMF — Risk Management Framework</span> <span class="term-ko">· 위험 관리 프레임워크</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">RMF — Risk Management Framework</span> <span class="term-ko">· 위험 관리 프레임워크</span> <a class="gt-more" href="../glossary.html#t-nist-rmf">용어집 ↗</a></h3>
 <p>NIST SP 800-37 의 위험관리 수명주기. Prepare-Categorize-Select-Implement-Assess-Authorize-Monitor.</p>
 <h3 id="glossary-2"><span lang="en">Control Baseline</span> <span class="term-ko">· 통제 베이스라인</span></h3>
 <p>시스템 영향도 등급에 대응하는 통제의 기본 집합. NIST SP 800-53B 가 Low/Moderate/High 를 제공한다.</p>

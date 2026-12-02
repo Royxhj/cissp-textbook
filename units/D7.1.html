@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.1">
@@ -417,7 +426,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>직접 증거 Direct</td><td>목격 등 사실을 직접 입증</td></tr>
 <tr><td>정황 증거 Circumstantial</td><td>추론을 통해 사실을 뒷받침</td></tr>
 <tr><td>보강 증거 Corroborative</td><td>다른 증거를 보강</td></tr>
-<tr><td><b>전문 증거</b> Hearsay</td><td>직접 경험하지 않은 내용의 전달. 원칙적으로 제한되지만 <b>업무상 통상적으로 생성된 기록(business records)</b>은 예외로 인정되는 경우가 많음 → <b>로그가 증거로 쓰이는 근거</b></td></tr>
+<tr><td><b>전문 증거</b> <a class="gt" href="../glossary.html#t-hearsay" title="전체 용어집 — Hearsay · 전문 증거">Hearsay</a></td><td>직접 경험하지 않은 내용의 전달. 원칙적으로 제한되지만 <b>업무상 통상적으로 생성된 기록(business records)</b>은 예외로 인정되는 경우가 많음 → <b>로그가 증거로 쓰이는 근거</b></td></tr>
 </table></div>
 <p>원본은 <b>로그가 증거능력을 가지려면 “업무상 정상적으로 생성·보관되었다”를 입증해야 한다</b>고 말합니다. 사고 이후 급히 켠 로그나 수동으로 편집한 로그는 신뢰성이 떨어집니다.</p>
 <div class="src">원문 위치: D7.1.md §3 증거의 요건, 증거 유형 · 공식 개요 7.1 “Evidence collection and handling”</div>
@@ -464,7 +473,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s5"><span class="n">5</span>획득과 보존</h2>
 <div class="tw"><table>
 <tr><th>원칙</th><th>내용</th></tr>
-<tr><td><b>쓰기 방지</b> write blocker</td><td>이미지를 뜰 때 원본에 쓰기가 발생하지 않게</td></tr>
+<tr><td><b>쓰기 방지</b> <a class="gt" href="../glossary.html#t-write-blocker" title="전체 용어집 — Write Blocker · 쓰기 방지 장치">write blocker</a></td><td>이미지를 뜰 때 원본에 쓰기가 발생하지 않게</td></tr>
 <tr><td><b>비트 단위 이미지</b></td><td>파일 복사가 아니라 섹터 단위 전체 복제. 삭제 파일 잔존, 슬랙 공간, 미할당 영역 포함</td></tr>
 <tr><td><b>해시 검증</b></td><td>획득 전후 해시 일치. 두 개 이상의 해시 알고리즘을 쓰는 관행도 있음</td></tr>
 <tr><td><b>원본 보존, 분석은 사본</b></td><td>원본을 직접 분석하지 않음</td></tr>
@@ -487,7 +496,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>데이터</b></td><td>로그, DB 기록, 파일, <b>메타데이터</b>(생성·수정·접근 시각, 작성자, 편집 이력), 클라우드 서비스 기록</td><td><b>타임스탬프 해석</b>: 시간대, 시각 동기화, 시각 조작 여부. 상관분석에는 공통 시각 기준 필수</td></tr>
 <tr><td><b>컴퓨터</b></td><td>디스크 이미지(삭제 잔존, 슬랙, 스왑, 최대 절전 파일), OS 아티팩트(레지스트리·설정 저장소, 실행 흔적, 자동 실행, 예약 작업, 셸 히스토리), 타임라인</td><td><b>전체 디스크 암호화</b>: 끄면 복호화가 어려워질 수 있음 → 켜진 동안 메모리에서 키 획득이나 라이브 획득</td></tr>
 <tr><td><b>네트워크</b></td><td>전체 패킷 캡처(상세, 고비용), <b>흐름 데이터</b>(비용 대비 가치 높음), <b>DNS 질의 기록</b>(C2·유출 탐지), 프록시·방화벽 로그</td><td>암호화 트래픽도 연결 패턴·목적지·시점·크기는 분석 가능. <b>가장 빨리 사라지므로 초기에 보존 요청</b></td></tr>
-<tr><td><b>모바일 기기</b></td><td>논리적 → 파일 시스템 → 물리적 획득 순으로 더 많은 데이터, 더 높은 난도. 클라우드 동기화 데이터도 함께</td><td><b>첫 조치는 전파 차단</b>(비행기 모드, Faraday bag)으로 원격 삭제 차단. 가능하면 <b>전원 유지</b></td></tr>
+<tr><td><b>모바일 기기</b></td><td>논리적 → 파일 시스템 → 물리적 획득 순으로 더 많은 데이터, 더 높은 난도. 클라우드 동기화 데이터도 함께</td><td><b>첫 조치는 전파 차단</b>(비행기 모드, <a class="gt" href="../glossary.html#t-faraday-bag" title="전체 용어집 — Faraday Bag · 전파 차단 봉투">Faraday bag</a>)으로 원격 삭제 차단. 가능하면 <b>전원 유지</b></td></tr>
 </table></div>
 <p><b>원문 사례 — 모바일 기기의 원격 삭제.</b> 퇴사 직원의 회사 지급 스마트폰을 회수해 책상에 두었는데, 다음 날 아침 초기화된 상태였습니다. 직원이 원격 삭제를 실행한 것이었습니다. 전파 차단 봉투나 비행기 모드로 즉시 네트워크를 분리하고 가능하면 전원을 유지해야 했습니다.</p>
 <p><b>원문 사례 — 시각이 어긋나 뒤집힌 순서.</b> 로그 상관분석에서 공격이 탐지 경보보다 나중에 일어난 것처럼 보였는데, 원인은 웹 서버 시각이 7분 앞서 있었던 것이었습니다. 조사 때 각 출처의 시각 기준과 오차를 먼저 확인하는 절차를 넣었습니다.</p>
@@ -523,7 +532,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>제약</th><th>내용</th></tr>
 <tr><td><b>법무·HR 조기 참여</b></td><td>조사 개시 전 협의. 사후 참여는 절차 흠결을 돌이킬 수 없음</td></tr>
-<tr><td><b>소송 보류</b> litigation hold</td><td>분쟁이 예상되면 관련 데이터의 <b>자동 삭제와 보존 주기를 정지</b>. 정상 정책에 따른 삭제도 <b>증거 인멸로 간주될 수 있음</b></td></tr>
+<tr><td><b>소송 보류</b> <a class="gt" href="../glossary.html#t-litigation-hold" title="전체 용어집 — Litigation Hold · 소송 보류">litigation hold</a></td><td>분쟁이 예상되면 관련 데이터의 <b>자동 삭제와 보존 주기를 정지</b>. 정상 정책에 따른 삭제도 <b>증거 인멸로 간주될 수 있음</b></td></tr>
 <tr><td>근로자 모니터링</td><td>사전 고지·동의, 정책 명시, 비례성. 지역별 요건이 크게 다름</td></tr>
 <tr><td>개인정보 보호</td><td>조사 목적이라도 최소 수집, 목적 제한, 보존 기간 제한</td></tr>
 <tr><td>역외 데이터</td><td>다른 국가의 데이터를 수집·이전할 때 그 국가의 법 적용</td></tr>
@@ -568,11 +577,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D7.1.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 “보관 연속성”은 제작기준에 따라 “관리 연속성”으로 적었습니다.</div>
 <h2 id="glossary"><span class="n">13</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Chain of Custody</span> <span class="term-ko">· 관리 연속성</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Chain of Custody</span> <span class="term-ko">· 관리 연속성</span> <a class="gt-more" href="../glossary.html#t-chain-of-custody">용어집 ↗</a></h3>
 <p>증거의 취득부터 제출까지 취급 이력의 끊기지 않는 기록.</p>
-<h3 id="glossary-2"><span lang="en">Order of Volatility</span> <span class="term-ko">· 휘발성 순서</span></h3>
+<h3 id="glossary-2"><span lang="en">Order of Volatility</span> <span class="term-ko">· 휘발성 순서</span> <a class="gt-more" href="../glossary.html#t-order-of-volatility">용어집 ↗</a></h3>
 <p>사라지기 쉬운 증거부터 수집하는 순서 원칙.</p>
-<h3 id="glossary-3"><span lang="en">Write Blocker</span> <span class="term-ko">· 쓰기 방지 장치</span></h3>
+<h3 id="glossary-3"><span lang="en">Write Blocker</span> <span class="term-ko">· 쓰기 방지 장치</span> <a class="gt-more" href="../glossary.html#t-write-blocker">용어집 ↗</a></h3>
 <p>원본 매체에 쓰기가 발생하지 않도록 차단하는 장치나 소프트웨어.</p>
 <h3 id="glossary-4"><span lang="en">Bit-stream Image</span> <span class="term-ko">· 비트 단위 이미지</span></h3>
 <p>섹터 단위 전체 복제. 삭제 파일 잔존과 미할당 영역을 포함한다.</p>
@@ -584,13 +593,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>할당 단위와 실제 데이터 크기의 차이로 남는 영역. 이전 데이터 잔존 가능성이 있다.</p>
 <h3 id="glossary-8"><span lang="en">File Carving</span> <span class="term-ko">· 파일 카빙</span></h3>
 <p>파일 시스템 정보 없이 시그니처로 파일을 복원하는 기법.</p>
-<h3 id="glossary-9"><span lang="en">Hearsay</span> <span class="term-ko">· 전문 증거</span></h3>
+<h3 id="glossary-9"><span lang="en">Hearsay</span> <span class="term-ko">· 전문 증거</span> <a class="gt-more" href="../glossary.html#t-hearsay">용어집 ↗</a></h3>
 <p>직접 경험하지 않은 내용의 전달. 업무상 기록은 예외로 인정되는 경우가 많다.</p>
 <h3 id="glossary-10"><span lang="en">Best Evidence</span> <span class="term-ko">· 최량 증거</span></h3>
 <p>원본 증거. 법정이 선호한다.</p>
-<h3 id="glossary-11"><span lang="en">Litigation Hold</span> <span class="term-ko">· 보존 의무</span></h3>
+<h3 id="glossary-11"><span lang="en">Litigation Hold</span> <span class="term-ko">· 보존 의무</span> <a class="gt-more" href="../glossary.html#t-litigation-hold">용어집 ↗</a></h3>
 <p>분쟁 예상 시 관련 데이터의 삭제와 보존 주기를 정지시키는 조치.</p>
-<h3 id="glossary-12"><span lang="en">Faraday Bag</span> <span class="term-ko">· 전파 차단 봉투</span></h3>
+<h3 id="glossary-12"><span lang="en">Faraday Bag</span> <span class="term-ko">· 전파 차단 봉투</span> <a class="gt-more" href="../glossary.html#t-faraday-bag">용어집 ↗</a></h3>
 <p>무선 신호를 차단해 원격 삭제와 네트워크 변경을 막는 모바일 증거 보관 수단.</p>
 <h3 id="glossary-13"><span lang="en">Flow Data</span> <span class="term-ko">· 흐름 데이터</span></h3>
 <p>통신 당사자, 시점, 양을 기록한 네트워크 메타데이터.</p>
@@ -598,7 +607,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>여러 출처의 시각 정보를 병합해 사건 순서를 재구성하는 분석.</p>
 <h3 id="glossary-15"><span lang="en">Preponderance of Evidence</span> <span class="term-ko">· 증거의 우월</span></h3>
 <p>민사 사건의 증명 기준. 그럴 가능성이 더 높다는 수준.</p>
-<h3 id="glossary-16"><span lang="en">Beyond a Reasonable Doubt</span> <span class="term-ko">· 합리적 의심 없음</span></h3>
+<h3 id="glossary-16"><span lang="en">Beyond a Reasonable Doubt</span> <span class="term-ko">· 합리적 의심 없음</span> <a class="gt-more" href="../glossary.html#t-beyond-reasonable-doubt">용어집 ↗</a></h3>
 <p>형사 사건의 증명 기준. 가장 엄격하다.</p>
 <div class="src">원문 위치 · D7.1.md §4 주요 용어 정리</div>
 </div></details>

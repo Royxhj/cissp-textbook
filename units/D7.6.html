@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.6">
@@ -462,7 +471,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s4"><span class="n">4</span>대응 — 지휘, 격리, 제거 (Response)</h2>
 <h3 id="s4-init">초기 활동</h3>
 <ul>
-<li><b>단일 사고 지휘자</b>(incident commander): 없으면 중복 조치와 상충 결정이 생깁니다.</li>
+<li><b>단일 사고 지휘자</b>(<a class="gt" href="../glossary.html#t-incident-commander" title="전체 용어집 — Incident Commander · 사고 지휘자">incident commander</a>): 없으면 중복 조치와 상충 결정이 생깁니다.</li>
 <li><b>기록 시작</b>: 모든 조치와 판단을 시각과 함께. 사후 조사와 법적 절차의 근거입니다.</li>
 <li><b>증거 보존 판단</b>: 조사 가치가 있으면 <b>격리 전에 메모리 획득</b>을 고려합니다.</li>
 <li><b>범위 확정 노력</b>: 알려진 지표로 다른 시스템을 점검합니다. 범위를 과소평가한 복구가 재침해를 만듭니다.</li>
@@ -483,7 +492,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>원문 사례 — 부분 격리가 알린 탐지 사실.</b> 표적 공격 조사 중 감염 확인된 서버 한 대만 격리하자, 공격자는 탐지되었음을 알고 다른 경로로 옮기며 흔적을 지웠습니다.</p>
 <h3 id="s4-erad">제거 (Eradication)</h3>
 <p>악성코드, 백도어, 생성된 계정, 변경된 설정, 지속성 메커니즘을 제거합니다. 지속성은 여러 곳에 숨습니다(예약 작업, 서비스, 자동 실행, WMI 구독, 웹셸, 펌웨어). <b>청소보다 재구축이 안전</b>합니다. 그리고 <b>공격자가 만든 접근 수단 전부</b>를 대상으로 합니다: 추가 계정, 추가된 SSH 키, 앱 비밀번호, OAuth 동의, <b>메일 전달 규칙(자주 놓침)</b>.</p>
-<p><b>원문 사례 — 메일 전달 규칙을 놓친 제거.</b> 계정 탈취 대응에서 비밀번호를 재설정하고 세션을 무효화했지만, 공격자가 설정한 메일 자동 전달 규칙이 남아 수개월간 메일이 외부로 전달되었습니다. 전달 규칙, 위임 설정, OAuth 동의, 추가 MFA 수단, 앱 비밀번호를 점검 목록에 넣었습니다.</p>
+<p><b>원문 사례 — 메일 전달 규칙을 놓친 제거.</b> 계정 탈취 대응에서 비밀번호를 재설정하고 세션을 무효화했지만, 공격자가 설정한 메일 자동 전달 규칙이 남아 수개월간 메일이 외부로 전달되었습니다. 전달 규칙, 위임 설정, OAuth 동의, 추가 <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 수단, 앱 비밀번호를 점검 목록에 넣었습니다.</p>
 <div class="box link"><p><span class="tag">연결</span>메모리 획득과 증거 보존은 <a class="xr" href="D7.1.html">D7.1 조사</a>의 4절, 연합 환경의 토큰 무효화는 <a class="xr" href="D5.3.html">D5.3 연합 식별</a>의 7절, krbtgt 두 번 교체는 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>의 2절, 재구축은 <a class="xr" href="D7.3.html">D7.3 구성 관리</a>의 7절에서 다룹니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D7.6-Q06</div>
 <p>계정 탈취 후 비밀번호를 재설정하고 세션을 무효화했다. 수개월 후 그 기간 내내 메일이 외부로 전달되고 있었음이 발견되었다. 놓친 것은?</p><ol type="A"><li>조사 기간 중 다중 인증을 비활성화해야 했다.</li><li>메일함을 삭제하고 다시 생성해야 했다.</li><li>제거는 메일 전달 규칙, 위임 설정, OAuth 동의, 애플리케이션 비밀번호를 포함해 공격자가 만든 모든 접근 수단을 대상으로 해야 한다.</li><li>사용자에게 비밀번호를 한 번 더 변경하도록 요구해야 했다.</li></ol>
@@ -627,23 +636,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>관찰 가능한 발생 / 주의가 필요한 사건 / 보안 위협 / 데이터 노출.</p>
 <h3 id="glossary-2"><span lang="en">CSIRT (Computer Security Incident Response Team)</span> <span class="term-ko">· 컴퓨터 보안 사고 대응팀</span></h3>
 <p>사고 대응 조직. 역할과 권한을 사전에 정의한다.</p>
-<h3 id="glossary-3"><span lang="en">Incident Commander</span> <span class="term-ko">· 사고 지휘자</span></h3>
+<h3 id="glossary-3"><span lang="en">Incident Commander</span> <span class="term-ko">· 사고 지휘자</span> <a class="gt-more" href="../glossary.html#t-incident-commander">용어집 ↗</a></h3>
 <p>단일 지휘 체계를 담당하는 역할. 중복 조치와 상충 결정을 막는다.</p>
 <h3 id="glossary-4"><span lang="en">Triage</span> <span class="term-ko">· 분류 판단</span></h3>
 <p>경보가 사고인지 판단하고 분류·우선순위를 정하는 활동.</p>
-<h3 id="glossary-5"><span lang="en">Containment</span> <span class="term-ko">· 격리</span></h3>
+<h3 id="glossary-5"><span lang="en">Containment</span> <span class="term-ko">· 격리</span> <a class="gt-more" href="../glossary.html#t-containment">용어집 ↗</a></h3>
 <p>피해 확산을 멈추는 활동. 전략 선택이 핵심이다.</p>
-<h3 id="glossary-6"><span lang="en">Eradication</span> <span class="term-ko">· 제거</span></h3>
+<h3 id="glossary-6"><span lang="en">Eradication</span> <span class="term-ko">· 제거</span> <a class="gt-more" href="../glossary.html#t-eradication">용어집 ↗</a></h3>
 <p>악성코드, 백도어, 지속성 메커니즘, 생성된 접근 수단을 제거하는 활동.</p>
-<h3 id="glossary-7"><span lang="en">Persistence Mechanism</span> <span class="term-ko">· 지속성 메커니즘</span></h3>
+<h3 id="glossary-7"><span lang="en">Persistence Mechanism</span> <span class="term-ko">· 지속성 메커니즘</span> <a class="gt-more" href="../glossary.html#t-persistence-mechanism">용어집 ↗</a></h3>
 <p>공격자가 재접근을 위해 남기는 수단. 예약 작업, 서비스, 웹셸, 메일 전달 규칙 등.</p>
 <h3 id="glossary-8"><span lang="en">Recovery</span> <span class="term-ko">· 복구</span></h3>
 <p>정상 운영으로 되돌리는 활동.</p>
 <h3 id="glossary-9"><span lang="en">Remediation</span> <span class="term-ko">· 교정</span></h3>
 <p>근본 원인을 제거해 재발을 막는 활동.</p>
-<h3 id="glossary-10"><span lang="en">Blameless Post-incident Review</span> <span class="term-ko">· 비난 없는 사후 검토</span></h3>
+<h3 id="glossary-10"><span lang="en">Blameless Post-incident Review</span> <span class="term-ko">· 비난 없는 사후 검토</span> <a class="gt-more" href="../glossary.html#t-blameless-review">용어집 ↗</a></h3>
 <p>개인 책임 추궁 대신 시스템적 원인을 찾는 검토 방식.</p>
-<h3 id="glossary-11"><span lang="en">MTTD / MTTR — Mean Time to Detect / Mean Time to Respond or Recover</span> <span class="term-ko">· 평균 탐지 시간 / 평균 대응·복구 시간</span></h3>
+<h3 id="glossary-11"><span lang="en">MTTD / MTTR — Mean Time to Detect / Mean Time to Respond or Recover</span> <span class="term-ko">· 평균 탐지 시간 / 평균 대응·복구 시간</span> <a class="gt-more" href="../glossary.html#t-mttd-mttr">용어집 ↗</a></h3>
 <p>평균 탐지 시간과 평균 대응·복구 시간.</p>
 <h3 id="glossary-12"><span lang="en">Playbook</span> <span class="term-ko">· 플레이북</span></h3>
 <p>사고 유형별 대응 절차 문서.</p>

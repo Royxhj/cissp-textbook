@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.4">
@@ -380,7 +389,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>“단순하고 작게”. TCB는 작을수록 검증할 수 있다 (1절)</td></tr>
 <tr><td><a class="xr" href="D3.2.html">D3.2 보안 모델</a></td><td>보안 모델의 규칙을 실제로 강제하는 장치가 참조 모니터, 은닉 채널 (1절, 10절)</td></tr>
-<tr><td><a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a></td><td>하드웨어 신뢰 루트(Silicon Root of Trust)와 PUF (6절)</td></tr>
+<tr><td><a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a></td><td>하드웨어 신뢰 루트(<a class="gt" href="../glossary.html#t-silicon-root-of-trust" title="전체 용어집 — Silicon Root of Trust · 실리콘 신뢰 기반">Silicon Root of Trust</a>)와 PUF (6절)</td></tr>
 <tr><td><a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a> · <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a></td><td>사용 중 데이터 보호(기밀 컴퓨팅), 암호 소거와 자체 암호화 드라이브 (7~8절)</td></tr>
 <tr><td><a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a></td><td>가상화·컨테이너·클라우드의 취약점과 완화 (9절)</td></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>암호 알고리즘과 키 관리, HSM (5절, 8절)</td></tr>
@@ -390,9 +399,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s1-easy">쉬운 설명</h3>
 <div class="tw"><table>
 <tr><th>개념</th><th>의미</th><th>성격</th></tr>
-<tr><td><b>TCB</b> Trusted Computing Base 신뢰 컴퓨팅 기반</td><td>보안을 강제하는 <b>모든 보호 메커니즘의 집합</b>(하드웨어·펌웨어·소프트웨어)</td><td>전체</td></tr>
+<tr><td><b>TCB</b> <a class="gt" href="../glossary.html#t-tcb" title="전체 용어집 — Trusted Computing Base · 신뢰 컴퓨팅 기반">Trusted Computing Base</a> 신뢰 컴퓨팅 기반</td><td>보안을 강제하는 <b>모든 보호 메커니즘의 집합</b>(하드웨어·펌웨어·소프트웨어)</td><td>전체</td></tr>
 <tr><td><b>보안 커널</b> Security Kernel</td><td>참조 모니터를 <b>실제로 구현한 것</b></td><td>구현체</td></tr>
-<tr><td><b>참조 모니터</b> Reference Monitor</td><td>주체의 객체 접근을 <b>중재하는 추상 개념</b></td><td>개념</td></tr>
+<tr><td><b>참조 모니터</b> <a class="gt" href="../glossary.html#t-reference-monitor" title="전체 용어집 — Reference Monitor · 참조 모니터">Reference Monitor</a></td><td>주체의 객체 접근을 <b>중재하는 추상 개념</b></td><td>개념</td></tr>
 </table></div>
 <p>원본은 관계를 <b>TCB ⊃ 보안 커널 ⊃ 참조 모니터</b>로 정리합니다. 그리고 <b>TCB는 작을수록 좋다</b>고 강조합니다. 신뢰해야 하는 범위가 작아야 검증할 수 있기 때문입니다.</p>
 <h3 id="s1-rm">참조 모니터의 세 가지 요건</h3>
@@ -410,7 +419,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 참조 모니터는 모든 접근 요청을 예외 없이 검사하고(완전한 중재), 격리되어 수정할 수 없으며(변조 불가), 충분히 작고 단순해 정확성을 분석할 수 있어야 한다(검증 가능). 우회 경로가 하나라도 있으면 참조 모니터는 무의미해진다.</p><ul><li>B · 데이터 상태별 암호화는 별개의 보호 수단이다.</li><li>C · 성능과 라이선스는 참조 모니터의 정의 요건이 아니다.</li><li>D · 이중화는 가용성 설계 요소다.</li></ul><div class="src">원문 위치 · D3.4-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D3.4.md §2, §3 참조 모니터의 세 가지 요건, §5 첫 표, §6 Anderson Report · 공식 개요 3.4 “Understand security capabilities of Information Systems (IS)”</div>
 <h2 id="s2"><span class="n">2</span>보호 링</h2>
-<p><b>보호 링(Protection Rings)</b>은 CPU가 제공하는 권한 계층입니다. 안쪽일수록 권한이 높습니다.</p>
+<p><b>보호 링(<a class="gt" href="../glossary.html#t-protection-rings" title="전체 용어집 — Protection Rings · 보호 링">Protection Rings</a>)</b>은 CPU가 제공하는 권한 계층입니다. 안쪽일수록 권한이 높습니다.</p>
 <div class="tw"><table>
 <tr><th>링</th><th>영역</th></tr>
 <tr><td>Ring -3</td><td>관리 엔진 등 하위 펌웨어</td></tr>
@@ -449,13 +458,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D3.4.md §3 프로세스 격리와 메모리 보호, §7 사례 4 · 기존 문제 주제(완화 기법)</div>
 <h2 id="s4"><span class="n">4</span>TPM — 기기의 무결성을 보증하는 칩</h2>
 <h3 id="s4-easy">쉬운 설명</h3>
-<p><b>TPM(Trusted Platform Module)</b>은 메인보드에 들어 있는 하드웨어 보안 칩이며, TCG(Trusted Computing Group) 표준입니다.</p>
+<p><b>TPM(<a class="gt" href="../glossary.html#t-tpm" title="전체 용어집 — Trusted Platform Module · 신뢰 플랫폼 모듈">Trusted Platform Module</a>)</b>은 메인보드에 들어 있는 하드웨어 보안 칩이며, TCG(Trusted Computing Group) 표준입니다.</p>
 <div class="tw"><table>
 <tr><th>기능</th><th>설명</th></tr>
 <tr><td><b>키 생성·보관</b></td><td>하드웨어 난수로 키를 만들고, 키가 칩 밖으로 나오지 않는다</td></tr>
 <tr><td><b>플랫폼 무결성 측정</b></td><td>부팅 과정의 해시를 <b>PCR</b>에 누적 기록</td></tr>
 <tr><td><b>봉인(Sealing)</b></td><td>특정 플랫폼 상태에서만 복호화되도록 데이터를 묶는다</td></tr>
-<tr><td><b>증명(Attestation)</b></td><td>플랫폼 상태를 외부에 증명한다</td></tr>
+<tr><td><b>증명(<a class="gt" href="../glossary.html#t-phrase-attestation" title="전체 용어집 — attestation · 확인, 증명">Attestation</a>)</b></td><td>플랫폼 상태를 외부에 증명한다</td></tr>
 <tr><td><b>바인딩(Binding)</b></td><td>특정 TPM에서만 복호화할 수 있게 암호화</td></tr>
 </table></div>
 <p><b>PCR(Platform Configuration Register)</b>은 부팅의 각 단계를 측정한 해시를 누적합니다. 한 단계라도 바뀌면 PCR 값이 달라집니다.</p>
@@ -482,7 +491,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>구분</th><th>동작</th><th>목적</th></tr>
 <tr><td><b>Secure Boot</b> 보안 부팅</td><td>서명을 검증해 <b>맞지 않으면 부팅을 중단</b></td><td>차단</td></tr>
-<tr><td><b>Measured Boot</b> 측정 부팅</td><td>각 단계를 측정해 <b>PCR에 기록하고 부팅은 계속</b></td><td>기록과 증명</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-measured-boot" title="전체 용어집 — Measured Boot · 측정 부팅">Measured Boot</a></b> 측정 부팅</td><td>각 단계를 측정해 <b>PCR에 기록하고 부팅은 계속</b></td><td>기록과 증명</td></tr>
 </table></div>
 <p>측정 부팅은 나중에 <b>원격 증명(remote attestation)</b>으로 “이 기기가 어떤 상태로 부팅했는지”를 입증하는 데 쓰입니다.</p>
 <h3 id="s6-chain">신뢰 사슬</h3>
@@ -519,7 +528,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>TEE(Trusted Execution Environment)</b>는 <b>CPU 안에 격리된 실행 영역</b>을 만들어 그 안의 코드와 데이터를 운영체제조차 접근할 수 없게 합니다.</p>
 <ul>
 <li>운영체제나 하이퍼바이저가 침해되어도 <b>enclave 내부는 보호</b>된다</li>
-<li><b>기밀 컴퓨팅(Confidential Computing)</b>의 기반이다</li>
+<li><b>기밀 컴퓨팅(<a class="gt" href="../glossary.html#t-confidential-computing" title="전체 용어집 — Confidential Computing · 기밀 컴퓨팅">Confidential Computing</a>)</b>의 기반이다</li>
 <li>사용 중(in use) 데이터 보호의 핵심 수단이다</li>
 </ul>
 <div class="box add"><p><span class="tag">보충</span>TEE가 줄이는 위험과 남기는 위험을 나눠 봐야 합니다. 줄이는 것은 “같은 기계의 운영체제나 관리자가 처리 중인 데이터를 들여다보는 위험”입니다. 남는 것은 TEE에 넣은 코드 자체의 버그, 밖에서 들어오는 입력을 누가 검사하는가, 결과가 어디로 나가는가입니다. 안전한 영역에서 계산해도 결과를 평문 로그로 내보내면 그 로그는 여전히 보호가 필요합니다. 또 TEE도 부채널 공격의 대상이 될 수 있습니다(10절).</p></div>
@@ -563,7 +572,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>대응은 자원 분리, 잡음 추가, 대역폭 제한, 감사입니다. 원본은 <b>완전한 제거는 어렵고 대역폭을 받아들일 수 있는 수준으로 낮추는 것</b>이 현실적인 목표라고 설명합니다.</p>
 <p><b>원문 사례 — 은닉 채널을 통한 유출.</b> 격리된 고등급 시스템에서 저등급 시스템으로 디스크 사용량 변화를 이용해 데이터가 새어 나갔습니다. 고등급 프로세스가 파일 크기를 조절하고 저등급 프로세스가 남은 용량을 관찰하는 방식이었습니다.</p>
-<p>원본은 <b>부채널 공격(Side-channel attack)</b>과 구분하라고 합니다. 은닉 채널은 <b>내부 공모자가 일부러</b> 정보를 내보내는 경로이고, 부채널은 <b>관찰을 통해 비밀을 추출</b>하는 공격(전력 소비, 전자파, 처리 시간 분석)입니다.</p>
+<p>원본은 <b>부채널 공격(<a class="gt" href="../glossary.html#t-side-channel-attack" title="전체 용어집 — Side-Channel Attack · 부채널 공격">Side-channel attack</a>)</b>과 구분하라고 합니다. 은닉 채널은 <b>내부 공모자가 일부러</b> 정보를 내보내는 경로이고, 부채널은 <b>관찰을 통해 비밀을 추출</b>하는 공격(전력 소비, 전자파, 처리 시간 분석)입니다.</p>
 <div class="box link"><p><span class="tag">연결</span>비간섭 모델은 <a class="xr" href="D3.2.html">D3.2 보안 모델</a>, 전력·타이밍 분석 같은 부채널 공격은 <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.4.md §3 은닉 채널, §7 사례 5</div>
 <h2 id="s11"><span class="n">11</span>종합 이해 확인</h2>
@@ -601,15 +610,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D3.4.md §8 CISSP 시험 관점, §9 핵심 암기 요약(16항목). 원본의 “가장 자주 묻는 구분” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 공식 개요 3.4의 예시는 memory protection, Trusted Platform Module (TPM), encryption/decryption입니다.</div>
 <h2 id="glossary"><span class="n">14</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">TCB — Trusted Computing Base</span> <span class="term-ko">· 신뢰 컴퓨팅 기반</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">TCB — Trusted Computing Base</span> <span class="term-ko">· 신뢰 컴퓨팅 기반</span> <a class="gt-more" href="../glossary.html#t-tcb">용어집 ↗</a></h3>
 <p>보안 정책을 강제하는 하드웨어·펌웨어·소프트웨어의 총합. 작을수록 검증이 쉽다.</p>
-<h3 id="glossary-2"><span lang="en">Reference Monitor</span> <span class="term-ko">· 참조 모니터</span></h3>
+<h3 id="glossary-2"><span lang="en">Reference Monitor</span> <span class="term-ko">· 참조 모니터</span> <a class="gt-more" href="../glossary.html#t-reference-monitor">용어집 ↗</a></h3>
 <p>주체의 객체 접근을 중재하는 추상 개념. 완전한 중재, 변조 불가, 검증 가능을 충족해야 한다.</p>
 <h3 id="glossary-3"><span lang="en">Security Kernel</span> <span class="term-ko">· 보안 커널</span></h3>
 <p>참조 모니터를 실제로 구현한 TCB 의 핵심 부분.</p>
 <h3 id="glossary-4"><span lang="en">Complete Mediation</span> <span class="term-ko">· 완전한 중재</span></h3>
 <p>모든 접근 요청을 예외 없이 검사해야 한다는 요건. 우회 경로가 하나라도 있으면 무의미하다.</p>
-<h3 id="glossary-5"><span lang="en">Protection Rings</span> <span class="term-ko">· 보호 링</span></h3>
+<h3 id="glossary-5"><span lang="en">Protection Rings</span> <span class="term-ko">· 보호 링</span> <a class="gt-more" href="../glossary.html#t-protection-rings">용어집 ↗</a></h3>
 <p>CPU 가 제공하는 권한 계층. Ring 0 커널, Ring 3 사용자, Ring -1 하이퍼바이저, Ring -2 SMM.</p>
 <h3 id="glossary-6"><span lang="en">Process Isolation</span> <span class="term-ko">· 프로세스 격리</span></h3>
 <p>각 프로세스가 자신의 주소 공간만 접근하도록 제한하는 것.</p>
@@ -619,17 +628,17 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>데이터 영역에서 코드가 실행되지 못하게 하는 기법.</p>
 <h3 id="glossary-9"><span lang="en">Stack Canary</span> <span class="term-ko">· 스택 카나리</span></h3>
 <p>스택에 삽입한 값의 변조 여부로 버퍼 오버플로를 탐지하는 기법.</p>
-<h3 id="glossary-10"><span lang="en">TPM — Trusted Platform Module</span> <span class="term-ko">· 신뢰 플랫폼 모듈</span></h3>
+<h3 id="glossary-10"><span lang="en">TPM — Trusted Platform Module</span> <span class="term-ko">· 신뢰 플랫폼 모듈</span> <a class="gt-more" href="../glossary.html#t-tpm">용어집 ↗</a></h3>
 <p>플랫폼 무결성 측정과 키 보호를 담당하는 메인보드 내장 보안 칩.</p>
 <h3 id="glossary-11"><span lang="en">PCR — Platform Configuration Register</span> <span class="term-ko">· 플랫폼 구성 레지스터</span></h3>
 <p>TPM 내부에서 부팅 단계별 측정 해시를 누적 기록하는 레지스터.</p>
 <h3 id="glossary-12"><span lang="en">Sealing</span> <span class="term-ko">· 봉인</span></h3>
 <p>데이터를 특정 플랫폼 상태(PCR 값)에 묶어 그 상태에서만 복호화되게 하는 TPM 기능.</p>
-<h3 id="glossary-13"><span lang="en">Attestation</span> <span class="term-ko">· 증명</span></h3>
+<h3 id="glossary-13"><span lang="en">Attestation</span> <span class="term-ko">· 증명</span> <a class="gt-more" href="../glossary.html#t-phrase-attestation">용어집 ↗</a></h3>
 <p>플랫폼의 무결성 상태를 외부에 입증하는 기능.</p>
 <h3 id="glossary-14"><span lang="en">HSM — Hardware Security Module</span> <span class="term-ko">· 하드웨어 보안 모듈</span></h3>
 <p>키 관리와 대량 암호 연산을 수행하는 전용 하드웨어. FIPS 140 인증이 일반적이다.</p>
-<h3 id="glossary-15"><span lang="en">Secure Boot / Measured Boot</span> <span class="term-ko">· 보안 부팅 / 측정 부팅</span></h3>
+<h3 id="glossary-15"><span lang="en">Secure Boot / Measured Boot</span> <span class="term-ko">· 보안 부팅 / 측정 부팅</span> <a class="gt-more" href="../glossary.html#t-measured-boot">용어집 ↗</a></h3>
 <p>서명 검증 실패 시 부팅을 중단하는 방식과, 각 단계를 측정해 기록하되 부팅은 계속하는 방식.</p>
 <h3 id="glossary-16"><span lang="en">Root of Trust</span> <span class="term-ko">· 신뢰 기반</span></h3>
 <p>변경 불가능한 신뢰의 출발점. 신뢰 사슬이 여기서 시작된다.</p>

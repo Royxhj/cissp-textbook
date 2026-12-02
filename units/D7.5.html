@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.5">
@@ -382,7 +391,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a></td><td>데이터 잔류와 파기(Clear·Purge·Destroy), SP 800-88 개정 (3절, 4절)</td></tr>
 <tr><td><a class="xr" href="D2.6.html">D2.6 데이터 보안 통제</a></td><td>데이터 상태별 보호와 DLP (1절, 5~7절)</td></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>암호와 키 관리, HSM (5절, 8절)</td></tr>
-<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a></td><td>TLS 등 안전한 통신 채널 (6절)</td></tr>
+<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a></td><td><a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 등 안전한 통신 채널 (6절)</td></tr>
 <tr><td><a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a></td><td>데이터 접근과 키 접근의 분리 (5절, 8절)</td></tr>
 <tr><td><a class="xr" href="D7.14.html">D7.14 물리적 보안</a></td><td>데이터센터 물리 보안 (5절)</td></tr>
 </table></div>
@@ -390,7 +399,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>상태</th><th>위치</th><th>주된 보호 수단</th></tr>
 <tr><td><b>저장</b> at rest</td><td>디스크, 테이프, 백업, 객체 저장소</td><td>암호화 + 접근 통제 + 물리 보호</td></tr>
-<tr><td><b>전송</b> in transit</td><td>네트워크</td><td>TLS, IPsec, 상호 인증</td></tr>
+<tr><td><b>전송</b> in transit</td><td>네트워크</td><td>TLS, <a class="gt" href="../glossary.html#t-ipsec" title="전체 용어집 — IPsec · IP 보안">IPsec</a>, 상호 인증</td></tr>
 <tr><td><b>사용</b> in use</td><td>메모리, CPU</td><td>격리, 메모리 보호, 기밀 컴퓨팅</td></tr>
 </table></div>
 <p>원본은 암호화가 막는 것을 분명히 합니다. <b>매체 분실, 디스크 탈취, 전송 가로채기</b>입니다. 정당한 경로로 들어온 사용자나 그 계정을 탈취한 공격자는 암호화의 영향을 받지 않습니다. <b>매체는 데이터의 물리적 담체</b>이고, 데이터 분류가 매체 취급 수준을 결정합니다.</p>
@@ -433,7 +442,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D7.5.md §3 매체 관리, §7 사례 3, 사례 4 · 공식 개요 7.5 “Media management” · 기존 문제 Q11, Q08 주제</div>
 <h2 id="s3"><span class="n">3</span>잔류 데이터와 객체 재사용</h2>
 <ul>
-<li><b>데이터 잔류</b>(data remanence): 삭제했다고 생각한 데이터가 매체에 남아 있는 현상.</li>
+<li><b>데이터 잔류</b>(<a class="gt" href="../glossary.html#t-data-remanence" title="전체 용어집 — Data Remanence · 데이터 잔류">data remanence</a>): 삭제했다고 생각한 데이터가 매체에 남아 있는 현상.</li>
 <li><b>삭제와 포맷은 데이터를 지우지 않습니다.</b> 파일 시스템의 포인터만 제거하거나 메타데이터만 초기화합니다.</li>
 <li><b>객체 재사용</b>(object reuse): 이전 사용자의 데이터가 남은 저장 공간이 다른 주체에게 할당되는 문제. 메모리와 디스크 모두에 적용됩니다.</li>
 <li>슬랙 공간과 미할당 영역에 잔존 데이터가 남습니다(포렌식이 이를 이용).</li>
@@ -499,7 +508,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>수단</th><th>특징</th></tr>
 <tr><td><b>TLS</b></td><td>가장 보편적. 서버 인증 + 기밀성 + 무결성</td></tr>
-<tr><td><b>mTLS</b></td><td>양쪽 인증. 서비스 간 통신의 기본</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a></b></td><td>양쪽 인증. 서비스 간 통신의 기본</td></tr>
 <tr><td>IPsec</td><td>네트워크 계층. 사이트 간 연결, 레거시 프로토콜 보호</td></tr>
 <tr><td>SSH</td><td>관리 접속과 파일 전송</td></tr>
 <tr><td>애플리케이션 계층 암호화</td><td>중간 지점을 신뢰할 수 없을 때 종단 간 보호</td></tr>
@@ -579,17 +588,17 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Media Management</span> <span class="term-ko">· 매체 관리</span></h3>
 <p>정보를 담은 매체의 취득부터 폐기까지 생애주기를 통제하는 활동.</p>
-<h3 id="glossary-2"><span lang="en">Data Remanence</span> <span class="term-ko">· 데이터 잔류</span></h3>
+<h3 id="glossary-2"><span lang="en">Data Remanence</span> <span class="term-ko">· 데이터 잔류</span> <a class="gt-more" href="../glossary.html#t-data-remanence">용어집 ↗</a></h3>
 <p>삭제했다고 생각한 데이터가 매체에 남아 있는 현상.</p>
 <h3 id="glossary-3"><span lang="en">Object Reuse</span> <span class="term-ko">· 객체 재사용</span></h3>
 <p>이전 사용자의 데이터가 남은 저장 공간이 다른 주체에게 할당되는 문제.</p>
-<h3 id="glossary-4"><span lang="en">Clear / Purge / Destroy</span> <span class="term-ko">· 소거 / 제거 / 파괴</span></h3>
+<h3 id="glossary-4"><span lang="en">Clear / Purge / Destroy</span> <span class="term-ko">· 소거 / 제거 / 파괴</span> <a class="gt-more" href="../glossary.html#t-clear-purge-destroy">용어집 ↗</a></h3>
 <p>NIST SP 800-88 의 세 가지 정화 수준.</p>
-<h3 id="glossary-5"><span lang="en">Degaussing</span> <span class="term-ko">· 디가우징</span></h3>
+<h3 id="glossary-5"><span lang="en">Degaussing</span> <span class="term-ko">· 디가우징</span> <a class="gt-more" href="../glossary.html#t-degaussing">용어집 ↗</a></h3>
 <p>강한 자기장으로 자기 매체의 데이터를 제거하는 방법. 자기 매체에만 유효하다.</p>
 <h3 id="glossary-6"><span lang="en">Cryptographic Erase</span> <span class="term-ko">· 암호 소거</span></h3>
 <p>암호화된 데이터의 키만 안전하게 삭제해 복호화 불가능하게 만드는 방식.</p>
-<h3 id="glossary-7"><span lang="en">Wear Leveling</span> <span class="term-ko">· 웨어 레벨링</span></h3>
+<h3 id="glossary-7"><span lang="en">Wear Leveling</span> <span class="term-ko">· 웨어 레벨링</span> <a class="gt-more" href="../glossary.html#t-wear-leveling">용어집 ↗</a></h3>
 <p>플래시 저장장치가 쓰기를 분산하는 기법. 덮어쓰기 기반 정화를 신뢰할 수 없게 만든다.</p>
 <h3 id="glossary-8"><span lang="en">Over-provisioning</span> <span class="term-ko">· 과잉 프로비저닝</span></h3>
 <p>SSD 가 예비로 보유하는 영역. 논리 주소로 접근되지 않아 데이터가 잔존한다.</p>
@@ -599,9 +608,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>디스크 전체를 암호화하는 방식. 분실과 탈취에 효과적이다.</p>
 <h3 id="glossary-11"><span lang="en">TDE (Transparent Data Encryption)</span> <span class="term-ko">· 투명 데이터 암호화</span></h3>
 <p>데이터베이스가 데이터 파일을 투명하게 암호화하는 기능.</p>
-<h3 id="glossary-12"><span lang="en">Confidential Computing</span> <span class="term-ko">· 기밀 컴퓨팅</span></h3>
+<h3 id="glossary-12"><span lang="en">Confidential Computing</span> <span class="term-ko">· 기밀 컴퓨팅</span> <a class="gt-more" href="../glossary.html#t-confidential-computing">용어집 ↗</a></h3>
 <p>하드웨어 기반 신뢰 실행 환경에서 처리해 OS 와 하이퍼바이저로부터 격리하는 기술.</p>
-<h3 id="glossary-13"><span lang="en">Tokenization</span> <span class="term-ko">· 토큰화</span></h3>
+<h3 id="glossary-13"><span lang="en">Tokenization</span> <span class="term-ko">· 토큰화</span> <a class="gt-more" href="../glossary.html#t-tokenization">용어집 ↗</a></h3>
 <p>민감 값을 대체 값으로 바꾸어 처리 구간에서 평문을 없애는 기법.</p>
 <h3 id="glossary-14"><span lang="en">BYOK / HYOK — Bring Your Own Key / Hold Your Own Key</span> <span class="term-ko">· 고객 키 가져오기 / 고객이 키 보유</span></h3>
 <p>고객이 키를 제공하거나 자체 보유하는 클라우드 키 관리 모델.</p>

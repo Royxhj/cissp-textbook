@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.5">
@@ -400,13 +409,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <h3 id="s1-how">각 유형의 특징</h3>
 <ul>
-<li><b>행정 조사</b> — 조직 내부의 정책 위반을 다룬다. 징계가 목적이므로 법정 증거 기준을 충족할 필요가 없고 절차도 유연하다. 다만 부당해고 소송으로 이어질 수 있어 <b>적법 절차(due process)</b>와 일관성은 지켜야 한다.</li>
+<li><b>행정 조사</b> — 조직 내부의 정책 위반을 다룬다. 징계가 목적이므로 법정 증거 기준을 충족할 필요가 없고 절차도 유연하다. 다만 부당해고 소송으로 이어질 수 있어 <b>적법 절차(<a class="gt" href="../glossary.html#t-due-process" title="전체 용어집 — Due Process · 적법 절차">due process</a>)</b>와 일관성은 지켜야 한다.</li>
 <li><b>형사 조사</b> — 수사기관이 주도하며 유죄가 입증되면 징역·벌금이 부과된다. 가장 높은 기준이 적용되므로 증거 수집·보관 절차가 가장 엄격하다. 조직은 수사에 협조하되 <b>통제권은 수사기관에 넘어간다.</b></li>
-<li><b>민사 조사</b> — 금전 배상이 목적이다. <b>eDiscovery(전자증거개시)</b> 절차에서 상대방 요구에 따라 전자문서를 제출해야 하므로, 평소의 <b>보존 의무(Legal Hold)</b>와 보관 정책이 중요하다.</li>
+<li><b>민사 조사</b> — 금전 배상이 목적이다. <b><a class="gt" href="../glossary.html#t-ediscovery" title="전체 용어집 — eDiscovery · 전자증거개시">eDiscovery</a>(전자증거개시)</b> 절차에서 상대방 요구에 따라 전자문서를 제출해야 하므로, 평소의 <b>보존 의무(<a class="gt" href="../glossary.html#t-legal-hold" title="전체 용어집 — Legal Hold · 보존 의무">Legal Hold</a>)</b>와 보관 정책이 중요하다.</li>
 <li><b>규제 조사</b> — 규제기관이 법규 준수 여부를 확인한다. 조직은 통상 <b>협조 의무</b>가 있고, 비협조 자체가 제재 사유가 될 수 있다.</li>
 <li><b>산업 표준 조사</b> — 계약이나 업계 표준 준수를 확인한다. 카드 결제 침해 시 수행되는 포렌식 조사가 대표적이며, 근거는 법률이 아니라 <b>계약</b>이다.</li>
 </ul>
-<div class="box link"><p><span class="tag">연결</span>표의 입증 기준은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 온 것입니다. 형사의 beyond a reasonable doubt, 민사의 preponderance of the evidence(사실일 개연성이 50%를 넘으면 충족)가 그대로 조사에서 모아야 할 증거의 무게가 됩니다. 산업 표준 조사의 근거가 계약이라는 점은 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>·<a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 “PCI DSS는 법률이 아니라 계약상 의무”와 같은 이야기입니다. 규제 조사의 ‘중간’과 행정 조사의 ‘가장 낮음’은 원본의 상대적 표현이며, 정해진 법적 기준 이름이 있는 것은 형사와 민사입니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>표의 입증 기준은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 온 것입니다. 형사의 beyond a reasonable doubt, 민사의 <a class="gt" href="../glossary.html#t-preponderance-of-evidence" title="전체 용어집 — Preponderance of the Evidence · 증거의 우월">preponderance of the evidence</a>(사실일 개연성이 50%를 넘으면 충족)가 그대로 조사에서 모아야 할 증거의 무게가 됩니다. 산업 표준 조사의 근거가 계약이라는 점은 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>·<a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 “<a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a>는 법률이 아니라 계약상 의무”와 같은 이야기입니다. 규제 조사의 ‘중간’과 행정 조사의 ‘가장 낮음’은 원본의 상대적 표현이며, 정해진 법적 기준 이름이 있는 것은 형사와 민사입니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>‘행정’이라는 말이 두 단원에서 다르게 쓰입니다. D1.4의 행정(Administrative law)은 규제기관이 규제 위반을 다루는 법 영역이고, 이 단원의 행정 조사(Administrative investigation)는 <b>조직 내부</b>의 정책 위반 조사입니다. D1.4의 행정에 가까운 것은 오히려 이 단원의 ‘규제 조사’입니다.</p></div>
 <h3 id="s1-first">가장 중요한 원칙: 의심스러우면 가장 높은 기준으로</h3>
 <p><b>조사 초기에 어떤 유형으로 갈지 판단해야 합니다.</b> 내부 조사로 시작했다가 나중에 형사로 전환하면 이미 수집한 증거가 법정에서 배척될 수 있습니다. 증거 수집 기준은 <b>사후에 소급해 올릴 수 없기</b> 때문입니다. 그래서 <b>의심스러우면 가장 높은 기준(형사)으로 수집</b>합니다.</p>
@@ -433,7 +442,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.5.md §2, §3 조사 유형 5가지, §5 첫 표, §7 사례 1 · 암기노트 K01, K02 · 기존 문제 Q03, Q10, Q11 주제</div>
 <h2 id="s2"><span class="n">2</span>증거의 허용성</h2>
 <h3 id="s2-easy">쉬운 설명</h3>
-<p><b>허용성(Admissibility)</b>은 증거가 법정에서 증거로 인정받기 위한 요건입니다. 세 가지를 모두 충족해야 합니다.</p>
+<p><b>허용성(<a class="gt" href="../glossary.html#t-admissibility" title="전체 용어집 — Admissibility · 증거 허용성">Admissibility</a>)</b>은 증거가 법정에서 증거로 인정받기 위한 요건입니다. 세 가지를 모두 충족해야 합니다.</p>
 <div class="tw"><table>
 <tr><th>요건</th><th>묻는 것</th><th>무너지는 경우 (보충)</th></tr>
 <tr><td><b>관련성</b> Relevant</td><td>사건의 쟁점과 관계있는가</td><td>사건과 무관한 자료</td></tr>
@@ -452,7 +461,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>문서 증거</b> Documentary Evidence</td><td>문서로 된 기록</td><td>로그, 계약서, 이메일</td></tr>
 <tr><td><b>정황 증거</b> Circumstantial Evidence</td><td>사실을 추론하게 하는 간접 증거</td><td>사건 시각에 그의 출입카드가 찍힘</td></tr>
 <tr><td><b>입증 보조</b> Demonstrative Evidence</td><td>이해를 돕는 보조 자료</td><td>도표, 재현물</td></tr>
-<tr><td><b>전문 증거</b> Hearsay</td><td>법정 밖 진술을 내용의 진실성 입증에 쓰는 것</td><td>“동료가 그렇게 말하는 것을 들었다”</td></tr>
+<tr><td><b>전문 증거</b> <a class="gt" href="../glossary.html#t-hearsay" title="전체 용어집 — Hearsay · 전문 증거">Hearsay</a></td><td>법정 밖 진술을 내용의 진실성 입증에 쓰는 것</td><td>“동료가 그렇게 말하는 것을 들었다”</td></tr>
 </table></div>
 <p>(직접·정황·전문 증거의 예는 보충입니다.)</p>
 <h3 id="s3-hearsay">전문 증거와 로그</h3>
@@ -460,7 +469,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box add"><p><span class="tag">보충</span>전문 증거를 배척하는 이유는 그 말을 한 사람을 법정에서 직접 신문해 확인할 수 없기 때문입니다. 업무상 기록 예외에서는 통상적인 생성·보관 외에도, 사건 당시 또는 그 무렵에 지식이 있는 사람이 기록했거나 그런 사람의 정보로 기록했는지와 기록의 신뢰성 등을 살핍니다.</p></div>
 <p><b>원문 사례 — 로그가 배척될 뻔한 경우.</b> 침해 입증의 핵심 증거가 애플리케이션 로그였는데, 그 로그는 사건 이후 디버깅을 위해 임시로 켜 둔 것이었습니다. 원본 사례는 이 로그에 업무상 기록 예외가 필요한 진술이 들어 있다고 보는 상황으로 읽을 수 있습니다. 사건 뒤 임시로 만든 기록이라 통상적 업무 기록임을 보여 주기 어려웠습니다. 교훈: 로그 수집이 정상 업무 절차의 일부임을 정책과 운영 기록으로 뒷받침해 두어야 증거 가치가 유지됩니다.</p>
 <h3 id="s3-best">최량 증거 원칙</h3>
-<p><b>최량 증거 원칙(Best Evidence Rule)</b>은 원본을 제출해야 한다는 원칙입니다. 디지털 증거에서는 비트 단위 이미지 사본이 원본에 준하는 것으로 취급되며, <b>해시로 동일성을 입증</b>합니다.</p>
+<p><b>최량 증거 원칙(<a class="gt" href="../glossary.html#t-best-evidence-rule" title="전체 용어집 — Best Evidence Rule · 최량 증거 원칙">Best Evidence Rule</a>)</b>은 원본을 제출해야 한다는 원칙입니다. 디지털 증거에서는 비트 단위 이미지 사본이 원본에 준하는 것으로 취급되며, <b>해시로 동일성을 입증</b>합니다.</p>
 <div class="box link"><p><span class="tag">연결</span>로그를 평소 어떻게 관리해야 증거가 되는지는 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>의 로그 관리(생성·수집·보존·보호·분석·폐기)에서 이어집니다. 그 단원은 보존 기간을 조사 요구에 맞춰 설계해야 하고(체류 시간이 수개월인 사례가 흔해 90일 보존으로는 초기 침입을 추적할 수 없다), 로그 자체의 무결성을 보호해야 한다고 설명합니다. 해시가 “내용이 바뀌지 않았다”를 보여 주는 원리는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 무결성에서 본 것입니다. 용어: 원본은 Best Evidence를 D1.5에서 ‘최량 증거’, D7.1에서 ‘최선 증거’로 적습니다. 같은 말이며 이 교재는 ‘최량 증거’로 통일합니다.</p></div>
 <div class="src">원문 위치: D1.5.md §3 증거의 유형, §4 Best Evidence Rule·Hearsay, §7 사례 3 · 암기노트 K09 · 기존 문제 Q08 주제 · 연결: D7.2.md 로그 관리·보존 기간 설계</div>
 <h2 id="s4"><span class="n">4</span>관리 연속성 (Chain of Custody)</h2>
@@ -472,7 +481,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>관리 연속성이 깨지면 증거 자체가 조작되지 않았더라도 <b>신뢰성을 입증할 수 없어 배척</b>될 수 있습니다. 원본은 이를 조사에서 가장 흔한 실패 지점으로 꼽습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>침해가 의심되는 노트북을 월요일에 수거해 이미징하고, 금요일에 외부 분석 업체에 넘겼습니다. 기록에는 월요일 수거와 금요일 인계만 있고, 화~목 사흘간 노트북이 어디에 있었는지가 없습니다. 실제로는 담당자 책상 서랍에 있었고 아무도 손대지 않았습니다. 그래도 상대방은 “그 사흘 동안 누군가 내용을 바꿨을 수 있다”고 주장할 수 있고, 이쪽은 아니라는 것을 보여 줄 기록이 없습니다. 증거는 진짜인데 쓸 수 없게 되는 구조입니다. 잠금 보관함과 출납 기록이 있었다면 막을 수 있었습니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>해시값과 취급 기록은 서로를 보완합니다. 해시는 “수집한 시점과 지금의 내용이 같다”를 보여 주고, 취급 기록은 “그 사이 누가 접근할 수 있었는가”를 보여 줍니다. 수집 직후에 해시를 계산해 기록에 적어 두면, 이후 어느 시점에 다시 계산해도 같은 값임을 보일 수 있습니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>공식 개요 3.9의 시설 통제에 ‘증거 보관소(Evidence Storage)’가 따로 있는 이유가 이 절입니다(<a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a>). 접근이 통제되고 출입이 기록되는 보관 장소가 관리 연속성의 물리적 기반입니다. 수집과 보존의 상세 절차는 <a class="xr" href="D7.1.html">D7.1 조사</a>에서 다룹니다. 용어: 원본은 Chain of Custody를 D1.5에서 ‘관리 연속성’, D7.1에서 ‘보관 연속성’으로 적습니다. 같은 말이며 이 교재는 ‘관리 연속성’으로 통일합니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>공식 개요 3.9의 시설 통제에 ‘증거 보관소(Evidence Storage)’가 따로 있는 이유가 이 절입니다(<a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a>). 접근이 통제되고 출입이 기록되는 보관 장소가 관리 연속성의 물리적 기반입니다. 수집과 보존의 상세 절차는 <a class="xr" href="D7.1.html">D7.1 조사</a>에서 다룹니다. 용어: 원본은 <a class="gt" href="../glossary.html#t-chain-of-custody" title="전체 용어집 — Chain of Custody · 관리 연속성">Chain of Custody</a>를 D1.5에서 ‘관리 연속성’, D7.1에서 ‘보관 연속성’으로 적습니다. 같은 말이며 이 교재는 ‘관리 연속성’으로 통일합니다.</p></div>
 <div class="box exam"><p><span class="tag">CISSP 관점</span>“증거 자체는 진짜인데 왜 문제가 되는가”라는 상황이라면 내용이 아니라 <b>취급 과정</b>을 봅니다. 수집자가 원본을 직접 만졌는지, 인수인계 기록에 공백이 있는지, 수집이 적법했는지. 2절의 세 요건 중 어느 것이 흔들리는지 이름을 붙이면 답이 좁혀집니다.</p></div>
 <h3 id="s4-worked">증거의 내용과 인계 기록을 함께 보기</h3>
 <div class="box ex"><p><span class="tag">가상 예시</span>조사 사본을 받아 해시가 수집 시점의 기록과 일치함을 확인했습니다. 그런데 사본에 접근한 임시 보관 담당자의 승인 기록과 인수 시각이 비어 있습니다.</p></div>
@@ -529,7 +538,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li><b>분석(Analysis)</b> — 사실관계 재구성</li>
 <li><b>보고(Reporting)</b> — 결과 문서화</li>
 </ol>
-<p>원본 보존의 원칙: 원본에는 <b>쓰기 방지 장치(Write Blocker)</b>를 걸고 <b>비트 단위 이미지</b>를 떠서 <b>사본으로 분석</b>합니다. 원본에 직접 작업하면 무결성을 잃습니다. 원본 암기노트는 원본을 부팅하는 것만으로도 다수 파일이 변경된다고 적습니다.</p>
+<p>원본 보존의 원칙: 원본에는 <b>쓰기 방지 장치(<a class="gt" href="../glossary.html#t-write-blocker" title="전체 용어집 — Write Blocker · 쓰기 방지 장치">Write Blocker</a>)</b>를 걸고 <b>비트 단위 이미지</b>를 떠서 <b>사본으로 분석</b>합니다. 원본에 직접 작업하면 무결성을 잃습니다. 원본 암기노트는 원본을 부팅하는 것만으로도 다수 파일이 변경된다고 적습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>‘비트 단위 이미지’는 파일을 복사하는 것과 다릅니다. 파일 복사는 지금 보이는 파일만 가져오지만, 비트 단위 이미지는 디스크의 모든 영역을 그대로 옮기므로 삭제된 파일의 흔적이 남은 빈 공간까지 포함합니다. Windows 장비를 예로 들면, 탐색기로 폴더를 열어 보기만 해도 접근 시각 등 기록이 바뀔 수 있습니다. 1절 원문 사례에서 “직접 로그인해 파일을 열어 본 것”이 문제가 된 이유입니다.</p></div>
 <div class="quiz" id="question-3">
 <div class="qh">이해 확인 3 · 자작 상황 문제</div>
@@ -556,7 +565,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <p>원본 암기노트가 짚는 세 가지입니다. 보존 의무는 소송이 <b>합리적으로 예상되는 시점</b>부터 생깁니다. <b>법원 명령을 기다릴 필요가 없습니다.</b> 삭제를 계속하면 증거 인멸로 평가되어 제재 사유가 됩니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>회사 메일은 180일이 지나면 자동 삭제되도록 설정되어 있습니다. 3월에 한 협력사가 계약 위반을 주장하는 내용증명을 보내 왔습니다. 이 시점부터 그 협력사와 관련된 메일·문서·메신저 기록에 대해서는 자동 삭제를 멈춰야 합니다. IT 운영팀이 이 사실을 통지받지 못해 삭제가 계속되었다면, 삭제 정책이 평소에는 정당했더라도 문제가 됩니다. 법무가 보존 대상을 정하고, IT가 삭제 예외를 설정하고, 그 범위와 시점을 기록하는 절차가 미리 있어야 합니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>이 절은 서로 반대 방향의 의무가 만나는 자리입니다. <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 보존(Retention)은 “정한 기간이 지나면 지운다”이고, 보존 의무는 “지우지 마라”입니다. <a class="xr" href="D7.1.html">D7.1 조사</a>은 분쟁이 예상되면 자동 삭제와 보존 주기를 정지시켜야 하고 정상 삭제 정책에 의한 삭제도 증거 인멸로 간주될 수 있다고 설명하며, 메일 90일 자동 삭제가 계속 작동해 증거 인멸을 주장당한 사례를 듭니다. <a class="xr" href="D1.1.html">D1.1 전문가 윤리</a>에서 “지시에 따른 로그 삭제”가 답이 될 수 없었던 법적 배경이 이것입니다. 원본은 eDiscovery 단계 모델로 EDRM(Electronic Discovery Reference Model)도 듭니다. 용어: 원본은 D1.5에서 Legal Hold를 ‘보존 의무’, D7.1에서 Litigation Hold를 ‘소송 보류’로 적습니다. 같은 제도를 가리키며 이 교재는 ‘보존 의무’로 통일합니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 절은 서로 반대 방향의 의무가 만나는 자리입니다. <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 보존(Retention)은 “정한 기간이 지나면 지운다”이고, 보존 의무는 “지우지 마라”입니다. <a class="xr" href="D7.1.html">D7.1 조사</a>은 분쟁이 예상되면 자동 삭제와 보존 주기를 정지시켜야 하고 정상 삭제 정책에 의한 삭제도 증거 인멸로 간주될 수 있다고 설명하며, 메일 90일 자동 삭제가 계속 작동해 증거 인멸을 주장당한 사례를 듭니다. <a class="xr" href="D1.1.html">D1.1 전문가 윤리</a>에서 “지시에 따른 로그 삭제”가 답이 될 수 없었던 법적 배경이 이것입니다. 원본은 eDiscovery 단계 모델로 EDRM(Electronic Discovery Reference Model)도 듭니다. 용어: 원본은 D1.5에서 Legal Hold를 ‘보존 의무’, D7.1에서 <a class="gt" href="../glossary.html#t-litigation-hold" title="전체 용어집 — Litigation Hold · 소송 보류">Litigation Hold</a>를 ‘소송 보류’로 적습니다. 같은 제도를 가리키며 이 교재는 ‘보존 의무’로 통일합니다.</p></div>
 <div class="quiz" id="question-4">
 <div class="qh">이해 확인 4 · 자작 상황 문제</div>
 <p>회사는 전 직원에게서 “부당 해고에 대해 법적 조치를 취하겠다”는 서면을 받았다. 아직 소장은 접수되지 않았다. 관련 인사 기록과 메일은 다음 주 정기 삭제 대상이다. 가장 적절한 조치는?</p>
@@ -584,13 +593,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <p>그래서 신고 여부는 보안팀이 단독으로 결정하지 않고 <b>경영진과 법무의 판단</b>을 거칩니다. 다만 <b>법적 신고 의무가 있는 경우에는 선택의 여지가 없습니다.</b></p>
 <div class="box add"><p><span class="tag">보충</span>이 목록을 “그러니 신고하지 않는 편이 낫다”로 읽으면 안 됩니다. 수사기관은 조직이 할 수 없는 일(외부 사업자에 대한 자료 요구, 국제 공조, 범인 검거)을 할 수 있습니다. 목록의 뜻은 신고가 조직 전체에 영향을 주는 <b>경영 판단</b>이므로 그 무게에 맞는 사람이 결정해야 한다는 것입니다. 보안 담당자의 역할은 결정에 필요한 사실과 선택지를 정리해 올리는 것입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>누가 결정하는가의 원칙은 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 책임 구조에서 옵니다. 결과에 답하는 쪽이 결정합니다. ‘법적 신고 의무’의 예가 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 GDPR 72시간 침해 통지입니다. 감독기관 통지와 수사기관 신고는 상대와 목적이 다르므로, 한쪽을 했다고 다른 쪽이 끝난 것은 아닙니다. 사고 대응 절차 안에서의 보고 단계는 <a class="xr" href="D7.6.html">D7.6 사고 관리</a>에 있습니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>누가 결정하는가의 원칙은 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 책임 구조에서 옵니다. 결과에 답하는 쪽이 결정합니다. ‘법적 신고 의무’의 예가 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 <a class="gt" href="../glossary.html#t-gdpr" title="전체 용어집 — GDPR · EU 일반 개인정보보호법">GDPR</a> 72시간 침해 통지입니다. 감독기관 통지와 수사기관 신고는 상대와 목적이 다르므로, 한쪽을 했다고 다른 쪽이 끝난 것은 아닙니다. 사고 대응 절차 안에서의 보고 단계는 <a class="xr" href="D7.6.html">D7.6 사고 관리</a>에 있습니다.</p></div>
 <div class="src">원문 위치: D1.5.md §3 법 집행기관 개입의 의미 · 암기노트 K08 · 기존 문제 Q07 주제</div>
 <h2 id="s8"><span class="n">8</span>함정교사와 유인: Entrapment와 Enticement</h2>
 <div class="tw"><table>
 <tr><th>구분</th><th>의미</th><th>범의(범죄 의사)</th><th>적법성</th></tr>
-<tr><td><b>Entrapment</b> 함정교사</td><td>범의가 없던 자를 <b>유도해</b> 범죄를 저지르게 함</td><td>없던 것을 만들어 냄</td><td>위법, 피고인의 항변 사유</td></tr>
-<tr><td><b>Enticement</b> 유인</td><td>이미 범의를 가진 자를 <b>끌어들여</b> 증거를 확보</td><td>이미 있음</td><td>일반적으로 적법</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-entrapment" title="전체 용어집 — Entrapment · 함정교사">Entrapment</a></b> 함정교사</td><td>범의가 없던 자를 <b>유도해</b> 범죄를 저지르게 함</td><td>없던 것을 만들어 냄</td><td>위법, 피고인의 항변 사유</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-enticement" title="전체 용어집 — Enticement · 유인">Enticement</a></b> 유인</td><td>이미 범의를 가진 자를 <b>끌어들여</b> 증거를 확보</td><td>이미 있음</td><td>일반적으로 적법</td></tr>
 </table></div>
 <p>허니팟(honeypot, 공격자를 관찰하려고 일부러 둔 미끼 시스템)은 enticement에 해당한다는 것이 일반적 해석입니다. 이미 침입을 시도하는 공격자를 관찰하는 것이기 때문입니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>내부망에 실제 업무와 무관한 미끼 서버를 두고, 스캔하다 들어온 접근을 기록합니다. 이미 침입해 돌아다니는 자만 걸리므로 유인입니다. 반면 직원들에게 “이 서버에 임원 연봉 자료가 있고 비밀번호는 1234”라는 메일을 뿌려 호기심으로 접속하게 만든 뒤 징계한다면, 접속할 생각이 없던 사람을 부추긴 것이어서 함정교사에 가까워집니다. 구분의 기준은 <b>그 생각을 누가 먼저 했는가</b>입니다.</p></div>
@@ -645,27 +654,27 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.5.md §8 CISSP 시험 관점, §9 핵심 암기 요약(10항목). 원본의 “자주 나온다 / 대체로 오답”류의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 ISO/IEC 27037(디지털 증거의 식별·수집·획득·보존), ISO/IEC 27041·27042·27043(조사 방법의 적합성, 분석과 해석, 사고 조사 원칙)은 본문에 따로 풀지 않고 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div>
-<h3 id="glossary-1"><span lang="en">Chain of Custody</span> <span class="term-ko">· 관리 연속성</span></h3>
+<h3 id="glossary-1"><span lang="en">Chain of Custody</span> <span class="term-ko">· 관리 연속성</span> <a class="gt-more" href="../glossary.html#t-chain-of-custody">용어집 ↗</a></h3>
 <p>증거 수집부터 제출까지 취급 이력을 끊김 없이 기록하는 것. 깨지면 증거가 배척될 수 있다.</p>
-<h3 id="glossary-2"><span lang="en">Admissibility</span> <span class="term-ko">· 증거 허용성</span></h3>
+<h3 id="glossary-2"><span lang="en">Admissibility</span> <span class="term-ko">· 증거 허용성</span> <a class="gt-more" href="../glossary.html#t-admissibility">용어집 ↗</a></h3>
 <p>증거가 법정에서 인정되기 위한 요건. 관련성, 신뢰성, 적법성 세 가지를 충족해야 한다.</p>
-<h3 id="glossary-3"><span lang="en">Best Evidence Rule</span> <span class="term-ko">· 최량 증거 원칙</span></h3>
+<h3 id="glossary-3"><span lang="en">Best Evidence Rule</span> <span class="term-ko">· 최량 증거 원칙</span> <a class="gt-more" href="../glossary.html#t-best-evidence-rule">용어집 ↗</a></h3>
 <p>원본 제출을 요구하는 원칙. 디지털 증거는 해시로 동일성이 입증된 비트 단위 이미지가 이에 준한다.</p>
-<h3 id="glossary-4"><span lang="en">Hearsay</span> <span class="term-ko">· 전문 증거</span></h3>
+<h3 id="glossary-4"><span lang="en">Hearsay</span> <span class="term-ko">· 전문 증거</span> <a class="gt-more" href="../glossary.html#t-hearsay">용어집 ↗</a></h3>
 <p>미국 연방증거규칙의 예에서, 법정 밖에서 한 사람의 진술을 그 내용이 사실임을 입증하기 위해 낼 때 해당 여부를 검토합니다. 업무상 기록 등의 예외 요건과 데이터의 출처·진정성 인증은 별도로 판단합니다.</p>
-<h3 id="glossary-5"><span lang="en">Order of Volatility</span> <span class="term-ko">· 휘발성 순서</span></h3>
+<h3 id="glossary-5"><span lang="en">Order of Volatility</span> <span class="term-ko">· 휘발성 순서</span> <a class="gt-more" href="../glossary.html#t-order-of-volatility">용어집 ↗</a></h3>
 <p>사라지기 쉬운 증거부터 수집하는 원칙. 레지스터·캐시 → 메모리 → 네트워크 상태 → 디스크 순이다.</p>
-<h3 id="glossary-6"><span lang="en">Write Blocker</span> <span class="term-ko">· 쓰기 방지 장치</span></h3>
+<h3 id="glossary-6"><span lang="en">Write Blocker</span> <span class="term-ko">· 쓰기 방지 장치</span> <a class="gt-more" href="../glossary.html#t-write-blocker">용어집 ↗</a></h3>
 <p>원본 매체에 쓰기가 발생하지 않도록 차단하는 장비. 무결성 보존의 기본 도구다.</p>
-<h3 id="glossary-7"><span lang="en">eDiscovery</span> <span class="term-ko">· 전자증거개시</span></h3>
+<h3 id="glossary-7"><span lang="en">eDiscovery</span> <span class="term-ko">· 전자증거개시</span> <a class="gt-more" href="../glossary.html#t-ediscovery">용어집 ↗</a></h3>
 <p>소송 과정에서 전자적으로 저장된 정보를 식별·보존·제출하는 절차.</p>
-<h3 id="glossary-8"><span lang="en">Legal Hold</span> <span class="term-ko">· 보존 의무</span></h3>
+<h3 id="glossary-8"><span lang="en">Legal Hold</span> <span class="term-ko">· 보존 의무</span> <a class="gt-more" href="../glossary.html#t-legal-hold">용어집 ↗</a></h3>
 <p>소송이 예상되는 시점부터 관련 데이터의 삭제를 중단하고 보존해야 하는 의무.</p>
 <h3 id="glossary-9"><span lang="en">Entrapment</span> <span class="term-ko">· 함정교사</span></h3>
 <p>미국법을 다루는 이 단원에서는 정부 측 유도와 피고인의 범행 성향 여부를 검토하는 항변을 가리킵니다. 구체적 요건은 관할과 사실관계에 따라 달라집니다.</p>
 <h3 id="glossary-10"><span lang="en">Enticement</span> <span class="term-ko">· 유인</span></h3>
 <p>이미 범의를 가진 자를 끌어들여 증거를 확보하는 것. 일반적으로 적법하다.</p>
-<h3 id="glossary-11"><span lang="en">Due Process</span> <span class="term-ko">· 적법 절차</span></h3>
+<h3 id="glossary-11"><span lang="en">Due Process</span> <span class="term-ko">· 적법 절차</span> <a class="gt-more" href="../glossary.html#t-due-process">용어집 ↗</a></h3>
 <p>권리를 제한하기 전 공정한 절차를 보장해야 한다는 원칙. 행정 조사에서도 지켜야 한다.</p>
 <div class="src">원문 위치 · D1.5.md §4 주요 용어 정리</div></div></details>
 <section class="question-list" aria-labelledby="questions"><h2 id="questions">연습문제 5개</h2><p>문항을 선택하면 본문의 지문과 해설로 이동합니다.</p><ol><li><a href="#question-1">퇴사를 앞둔 연구원이 최근 2주간 설계 문서를 평소보다 훨씬 많이 내려받았다는 경보가 떴다. 인사팀은 “일단 내부 징계 건으로 가볍게 확인해 달라”고 한다. 보안 담당자가 조사를 시작하는 방식으로 가장 적절한 것은?</a></li>

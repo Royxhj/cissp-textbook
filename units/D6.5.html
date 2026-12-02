@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D6.5">
@@ -378,7 +387,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D6.1.html">D6.1 평가·테스트·감사 전략</a></td><td>테스트·평가·감사의 구분, 내부·외부·제3자와 위치의 축, SOC 2와 CUEC (1절, 4절, 5절)</td></tr>
+<tr><td><a class="xr" href="D6.1.html">D6.1 평가·테스트·감사 전략</a></td><td>테스트·평가·감사의 구분, 내부·외부·제3자와 위치의 축, SOC 2와 <a class="gt" href="../glossary.html#t-cuec" title="전체 용어집 — CUEC · 보완 사용자 통제">CUEC</a> (1절, 4절, 5절)</td></tr>
 <tr><td><a class="xr" href="D6.4.html">D6.4 결과 분석과 보고</a></td><td>발견 사항 보고서와 재검증 (3절)</td></tr>
 <tr><td><a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a></td><td>경영 검토 기록, 미이행 결정 KRI (3절)</td></tr>
 <tr><td><a class="xr" href="D1.1.html">D1.1 전문가 윤리</a></td><td>ISC2 윤리 강령. 감사 지원의 넘지 말아야 할 선 (6절)</td></tr>
@@ -424,7 +433,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ul>
 <li><b>진술만으로는 결론을 낼 수 없습니다.</b> “분기마다 검토합니다”는 주장이고, 검토 기록이 증거입니다.</li>
 <li>감사인이 직접 추출한 데이터가 조직이 제출한 보고서보다 강합니다. 조직이 만든 요약에는 선택과 가공이 들어갑니다.</li>
-<li><b>재수행(reperformance)</b>: 감사인이 통제를 직접 다시 실행해 결과를 확인. 가장 강한 시험 방법입니다.</li>
+<li><b>재수행(<a class="gt" href="../glossary.html#t-reperformance" title="전체 용어집 — Reperformance · 재수행">reperformance</a>)</b>: 감사인이 통제를 직접 다시 실행해 결과를 확인. 가장 강한 시험 방법입니다.</li>
 </ul>
 <h3 id="s2-design">설계 적정성과 운영 효과성</h3>
 <div class="tw"><table>
@@ -467,7 +476,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>구분</th><th>독립성의 근거와 한계</th><th>주의</th></tr>
 <tr><td><b>내부</b></td><td>독립성 확보 수단은 <b>보고 경로(이사회·감사위원회)</b>. IIA 기준: 조직적 독립성, 개인적 객관성, 직접 수행했던 업무는 일정 기간 감사하지 않음</td><td>급여를 조직에서 받는 구조적 압력, 사각지대 공유</td></tr>
 <tr><td><b>외부</b></td><td>재무제표 감사, ISO 인증 심사, 규제 요구 감사. 독립성·전문성·업계 비교</td><td>비용을 내는 관계 → 감사인 교체 주기, 비감사 용역 제한, 품질 관리. <b>계약 범위 밖은 보지 않음</b>: “외부 감사 통과”가 모든 영역의 적정성을 뜻하지 않음</td></tr>
-<tr><td><b>제3자</b></td><td>공급자 감사, 공급자 보고서 수령(SOC 2 Type II, ISO 27001 인증서), 인증 기관 심사, 규제 기관 검사</td><td>공급자 감사는 <b>감사권(right to audit) 조항</b>이 계약에 있어야 가능</td></tr>
+<tr><td><b>제3자</b></td><td>공급자 감사, 공급자 보고서 수령(SOC 2 Type II, ISO 27001 인증서), 인증 기관 심사, 규제 기관 검사</td><td>공급자 감사는 <b>감사권(<a class="gt" href="../glossary.html#t-right-to-audit" title="전체 용어집 — Right to Audit · 감사 권한">right to audit</a>) 조항</b>이 계약에 있어야 가능</td></tr>
 </table></div>
 <p>원본은 공급자 감사가 현실적으로 어려운 이유를 설명합니다. 대형 클라우드 사업자는 수천 고객을 개별 감사하게 할 수 없으므로 <b>제3자 감사 보고서를 공통 증거로 제공</b>하는 구조가 표준이 되었습니다. 조직은 그 보고서의 <b>범위, 기간, 예외 사항, CUEC</b>를 검토해야 합니다.</p>
 <p><b>원문 사례 — 감사권 조항이 없었던 공급자.</b> 핵심 업무를 위탁한 공급자에 감사를 요청했지만 계약에 감사권 조항이 없어 거부되었고, 공급자는 제3자 보고서도 없었습니다. 계약 갱신 때 감사권과 제3자 보고서 제공 의무를 추가하고 신규 계약 표준 조항에 넣었습니다. 그 사이에는 보완 조치로 질의서 기반 평가와 산출물 검증을 적용했습니다.</p>
@@ -562,9 +571,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>준수 여부를 판단하는 근거가 되는 표준, 규제, 계약, 정책.</p>
 <h3 id="glossary-2"><span lang="en">Audit Evidence</span> <span class="term-ko">· 감사 증거</span></h3>
 <p>결론의 근거가 되는 기록, 진술, 관찰, 추출 데이터.</p>
-<h3 id="glossary-3"><span lang="en">Reperformance</span> <span class="term-ko">· 재수행</span></h3>
+<h3 id="glossary-3"><span lang="en">Reperformance</span> <span class="term-ko">· 재수행</span> <a class="gt-more" href="../glossary.html#t-reperformance">용어집 ↗</a></h3>
 <p>감사인이 통제를 직접 다시 실행해 결과를 확인하는 가장 강한 시험 방법.</p>
-<h3 id="glossary-4"><span lang="en">Design vs Operating Effectiveness</span> <span class="term-ko">· 설계 vs 운영 효과성</span></h3>
+<h3 id="glossary-4"><span lang="en">Design vs Operating Effectiveness</span> <span class="term-ko">· 설계 vs 운영 효과성</span> <a class="gt-more" href="../glossary.html#t-design-vs-operating-effectiveness">용어집 ↗</a></h3>
 <p>통제가 제대로 설계되었는가와 기간 동안 실제로 작동했는가.</p>
 <h3 id="glossary-5"><span lang="en">Sampling</span> <span class="term-ko">· 표본 추출</span></h3>
 <p>전수 검사가 불가능할 때 모집단을 대표하는 표본을 뽑는 방법.</p>
@@ -578,9 +587,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>보고 전에 발견 사항의 사실 관계를 피감 조직과 확인하는 절차.</p>
 <h3 id="glossary-10"><span lang="en">Repeat Finding</span> <span class="term-ko">· 반복 지적 사항</span></h3>
 <p>이전 감사에서 지적되었으나 해소되지 않아 다시 지적된 항목.</p>
-<h3 id="glossary-11"><span lang="en">Right to Audit</span> <span class="term-ko">· 감사권</span></h3>
+<h3 id="glossary-11"><span lang="en">Right to Audit</span> <span class="term-ko">· 감사권</span> <a class="gt-more" href="../glossary.html#t-right-to-audit">용어집 ↗</a></h3>
 <p>고객이 공급자를 감사할 수 있도록 계약에 명시하는 권리.</p>
-<h3 id="glossary-12"><span lang="en">CUEC (Complementary User Entity Controls)</span> <span class="term-ko">· 고객 조직이 수행할 보완 통제</span></h3>
+<h3 id="glossary-12"><span lang="en">CUEC (Complementary User Entity Controls)</span> <span class="term-ko">· 고객 조직이 수행할 보완 통제</span> <a class="gt-more" href="../glossary.html#t-cuec">용어집 ↗</a></h3>
 <p>제3자 보고서에서 고객이 수행해야 하는 보완 통제.</p>
 <h3 id="glossary-13"><span lang="en">Configuration History</span> <span class="term-ko">· 구성 이력</span></h3>
 <p>설정 변경의 시간 이력. 기간 내내 적정했음을 입증하는 증거가 된다.</p>

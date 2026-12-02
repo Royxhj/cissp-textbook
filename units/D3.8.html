@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.8">
@@ -405,7 +414,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D3.8.md §2 · 공식 개요 3.8 “Apply security principles to site and facility design” · 기존 문제 Q04 주제</div>
 <h2 id="s2"><span class="n">2</span>CPTED — 환경 설계를 통한 범죄 예방</h2>
 <h3 id="s2-easy">쉬운 설명</h3>
-<p><b>CPTED(Crime Prevention Through Environmental Design)</b>는 물리적 환경을 설계해 범죄 기회를 줄이는, 원본이 <b>물리 보안 설계의 핵심 프레임워크</b>로 꼽는 방법입니다.</p>
+<p><b><a class="gt" href="../glossary.html#t-cpted" title="전체 용어집 — CPTED · 환경 설계를 통한 범죄 예방">CPTED</a>(Crime Prevention Through Environmental Design)</b>는 물리적 환경을 설계해 범죄 기회를 줄이는, 원본이 <b>물리 보안 설계의 핵심 프레임워크</b>로 꼽는 방법입니다.</p>
 <div class="tw"><table>
 <tr><th>전략</th><th>의미</th><th>예시</th></tr>
 <tr><td><b>자연적 접근 통제</b> Natural Access Control</td><td>동선을 설계해 출입을 유도·제한</td><td>조경, 보도 배치, 단일 주출입구</td></tr>
@@ -549,7 +558,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D3.8.md §8 CISSP 시험 관점, §9 핵심 암기 요약(15항목). 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 공식 개요 3.8에는 세부 항목이 없습니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">CPTED — Crime Prevention Through Environmental Design</span> <span class="term-ko">· 환경 설계를 통한 범죄 예방</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">CPTED — Crime Prevention Through Environmental Design</span> <span class="term-ko">· 환경 설계를 통한 범죄 예방</span> <a class="gt-more" href="../glossary.html#t-cpted">용어집 ↗</a></h3>
 <p>환경 설계로 범죄 기회를 줄이는 접근법. 자연적 접근 통제, 자연적 감시, 영역성 강화가 세 전략이다.</p>
 <h3 id="glossary-2"><span lang="en">Natural Access Control</span> <span class="term-ko">· 자연적 접근 통제</span></h3>
 <p>동선과 구조물 배치로 출입을 유도하고 제한하는 것.</p>
@@ -561,11 +570,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>부지 경계부터 캐비닛까지 여러 계층에 통제를 중첩하는 물리 보안 설계.</p>
 <h3 id="glossary-6"><span lang="en">Slab-to-Slab Wall</span> <span class="term-ko">· 슬래브 투 슬래브 벽</span></h3>
 <p>바닥 구조체에서 천장 구조체까지 이어진 벽. 가짜 천장 위를 통한 침입을 막는다.</p>
-<h3 id="glossary-7"><span lang="en">Mantrap / Access Control Vestibule</span> <span class="term-ko">· 맨트랩</span></h3>
+<h3 id="glossary-7"><span lang="en">Mantrap / Access Control Vestibule</span> <span class="term-ko">· 맨트랩</span> <a class="gt-more" href="../glossary.html#t-mantrap">용어집 ↗</a></h3>
 <p>두 문 사이 공간으로 한 문이 닫혀야 다른 문이 열리는 구조. 테일게이팅을 막는다.</p>
-<h3 id="glossary-8"><span lang="en">Tailgating / Piggybacking</span> <span class="term-ko">· 테일게이팅</span></h3>
+<h3 id="glossary-8"><span lang="en">Tailgating / Piggybacking</span> <span class="term-ko">· 테일게이팅</span> <a class="gt-more" href="../glossary.html#t-tailgating">용어집 ↗</a></h3>
 <p>인가된 출입자를 따라 물리 통제를 통과하는 행위.</p>
-<h3 id="glossary-9"><span lang="en">Fail-Open / Fail-Secure</span> <span class="term-ko">· 물리 보안 맥락</span></h3>
+<h3 id="glossary-9"><span lang="en">Fail-Open / Fail-Secure</span> <span class="term-ko">· 물리 보안 맥락</span> <a class="gt-more" href="../glossary.html#t-fail-safe-fail-secure">용어집 ↗</a></h3>
 <p>전원 상실 시 잠금이 해제되는 방식과 잠긴 상태를 유지하는 방식. 인명이 걸린 곳은 fail-open 이다.</p>
 <h3 id="glossary-10"><span lang="en">Bollard</span> <span class="term-ko">· 볼라드</span></h3>
 <p>차량 진입을 막는 기둥형 구조물.</p>

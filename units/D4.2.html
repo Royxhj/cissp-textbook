@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D4.2">
@@ -374,21 +383,21 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D4.2">문제 풀기 36문항 채점</a><a class="ib" href="../cards.html?topic=D4.2">플래시카드 21장</a></p>
 <p class="src" style="border:0;margin:.2rem 0 1rem">표시 없는 본문은 원본 정리 파일의 내용 ·
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
-<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">방화벽, 스위치, 라우터, IDS, NAC, 엔드포인트 에이전트. 네트워크를 이루는 구성 요소마다 볼 수 있는 것과 볼 수 없는 것이 다릅니다. 원본의 출발점은 한 문장입니다. <b>네트워크 구성 요소의 보안은 “어느 계층에서 무엇을 볼 수 있는가”로 결정된다.</b> 이 단원은 각 장비가 무엇을 근거로 판단하는지, 그래서 무엇을 놓치는지를 다룹니다.</p>
+<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">방화벽, 스위치, 라우터, IDS, <a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>, 엔드포인트 에이전트. 네트워크를 이루는 구성 요소마다 볼 수 있는 것과 볼 수 없는 것이 다릅니다. 원본의 출발점은 한 문장입니다. <b>네트워크 구성 요소의 보안은 “어느 계층에서 무엇을 볼 수 있는가”로 결정된다.</b> 이 단원은 각 장비가 무엇을 근거로 판단하는지, 그래서 무엇을 놓치는지를 다룹니다.</p>
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a></td><td>OSI 계층, 세그멘테이션, 2계층 공격의 배경. 이 단원은 그것을 다루는 장비 (1절, 4절)</td></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>심층 방어와 안전한 기본값. 방화벽 기본 거부 (1절)</td></tr>
 <tr><td><a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a></td><td>방화벽·IDS/IPS·허니팟의 운영과 조정 (1~2절)</td></tr>
-<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>802.1X·RADIUS 같은 인증 시스템 (5절)</td></tr>
+<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td><a class="gt" href="../glossary.html#t-dot1x" title="전체 용어집 — 802.1X · 802.1X 포트 기반 접근 통제">802.1X</a>·<a class="gt" href="../glossary.html#t-radius" title="전체 용어집 — RADIUS · 원격 인증 다이얼인 사용자 서비스">RADIUS</a> 같은 인증 시스템 (5절)</td></tr>
 <tr><td><a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a></td><td>배선실·관로의 물리 보호, 전원 이중화 (3절, 7절)</td></tr>
 <tr><td><a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a> · <a class="xr" href="D2.5.html">D2.5 자산 보존 (EOL·EOS)</a></td><td>골든 이미지·구성 관리, EOL 추적과 허용 목록 (6~7절)</td></tr>
 </table></div>
 <div class="tw"><table>
 <tr><th>장비</th><th>동작 계층</th><th>판단 근거</th></tr>
 <tr><td>허브</td><td>1</td><td>없음(모든 포트로 전달)</td></tr>
-<tr><td><b>스위치</b></td><td><b>2</b></td><td>MAC 주소</td></tr>
+<tr><td><b>스위치</b></td><td><b>2</b></td><td><a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a> 주소</td></tr>
 <tr><td><b>라우터</b></td><td><b>3</b></td><td>IP 주소</td></tr>
 <tr><td>방화벽</td><td>3~7</td><td>유형에 따라 다름</td></tr>
 <tr><td><b>프록시</b></td><td><b>7</b></td><td>애플리케이션 내용</td></tr>
@@ -418,16 +427,16 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>패킷 필터</b> (3·4)</td><td>IP·포트·프로토콜</td><td><b>연결 상태를 모른다</b></td></tr>
 <tr><td><b>상태 기반</b> Stateful (3·4)</td><td>연결 상태 추적</td><td>내용은 보지 못한다</td></tr>
 <tr><td><b>애플리케이션/프록시</b> (7)</td><td>내용 검사</td><td>느림, 프로토콜별 구현 필요</td></tr>
-<tr><td><b>차세대(NGFW)</b> (3~7)</td><td>앱 식별·사용자·IPS 통합</td><td>복잡도·비용</td></tr>
-<tr><td><b>WAF</b> (7)</td><td>웹 공격 패턴</td><td>웹 전용</td></tr>
+<tr><td><b>차세대(<a class="gt" href="../glossary.html#t-ngfw" title="전체 용어집 — NGFW · 차세대 방화벽">NGFW</a>)</b> (3~7)</td><td>앱 식별·사용자·IPS 통합</td><td>복잡도·비용</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a></b> (7)</td><td>웹 공격 패턴</td><td>웹 전용</td></tr>
 </table></div>
 <p><b>상태 기반 방화벽</b>은 연결 테이블을 유지해 내부에서 나간 요청에 대한 응답만 허용합니다. 패킷 필터는 이를 못 해서 응답 포트를 넓게 열어야 했습니다.</p>
 <p><b>원문 사례 — 상태를 모르는 방화벽.</b> 레거시 패킷 필터가 내부에서 나간 요청의 응답을 받으려고 1024~65535 포트를 전면 개방하고 있었고, 공격자가 그 범위로 직접 접속해 내부 서비스에 닿았습니다. 상태 기반 방화벽으로 바꾸자 세션 테이블에 기록된 유효한 응답만 통과해 그 범위를 닫을 수 있었습니다.</p>
 <h3 id="s1-proxy">프록시, 베스천 호스트, DMZ</h3>
 <ul>
-<li><b>프록시</b>는 양쪽 연결을 <b>중계</b>합니다. 클라이언트와 서버가 직접 연결되지 않아 내부 구조가 숨겨지고, 내용 검사와 캐싱이 가능합니다. <b>포워드 프록시</b>는 내부 사용자의 외부 접근을, <b>리버스 프록시</b>는 외부 요청을 내부 서버로 중계합니다(부하 분산, TLS 종단).</li>
+<li><b>프록시</b>는 양쪽 연결을 <b>중계</b>합니다. 클라이언트와 서버가 직접 연결되지 않아 내부 구조가 숨겨지고, 내용 검사와 캐싱이 가능합니다. <b>포워드 프록시</b>는 내부 사용자의 외부 접근을, <b>리버스 프록시</b>는 외부 요청을 내부 서버로 중계합니다(부하 분산, <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 종단).</li>
 <li><b>베스천 호스트(Bastion Host)</b>는 외부에 노출되어 강화된 호스트입니다. 공격면을 최소화합니다.</li>
-<li><b>DMZ / 스크린드 서브넷</b>은 외부 공개 서비스를 내부망과 분리된 구간에 둡니다. 외부에서 DMZ로는 접근할 수 있지만 <b>DMZ에서 내부망으로의 접근은 제한</b>됩니다.</li>
+<li><b><a class="gt" href="../glossary.html#t-dmz" title="전체 용어집 — DMZ · 비무장지대, 완충 구역">DMZ</a> / 스크린드 서브넷</b>은 외부 공개 서비스를 내부망과 분리된 구간에 둡니다. 외부에서 DMZ로는 접근할 수 있지만 <b>DMZ에서 내부망으로의 접근은 제한</b>됩니다.</li>
 </ul>
 <div class="box add"><p><span class="tag">보충</span>유형 표를 위에서 아래로 읽으면 “방화벽이 점점 많은 것을 보게 된 역사”입니다. 패킷 필터는 봉투의 주소만, 상태 기반은 “이 편지가 우리가 보낸 편지의 답장인가”까지, 프록시·NGFW·WAF는 편지 내용까지 봅니다. 많이 볼수록 정밀하지만 느려지고 복잡해집니다. 그래서 실제 네트워크는 하나만 쓰지 않고 경계에는 상태 기반·NGFW, 웹 서버 앞에는 WAF를 겹쳐 둡니다(<a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 심층 방어 사례). DMZ 규칙의 핵심은 방향입니다. 외부에서 DMZ로는 열고, DMZ에서 내부로는 닫습니다. DMZ 서버가 털리는 것을 전제로 그다음을 막는 설계입니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D4.2-Q01</div>
@@ -450,11 +459,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ul>
 <li><b>NIDS/NIPS</b> — 네트워크 기반. 세그먼트 전체를 보지만 <b>암호화 트래픽은 보지 못한다</b></li>
 <li><b>HIDS/HIPS</b> — 호스트 기반. 복호화된 내용과 시스템 활동을 보지만 호스트마다 배포해야 한다</li>
-<li><b>허니팟/허니넷</b> — 공격자를 유인해 관찰한다. 원본은 이것이 enticement(유인)라 적법하다고 설명한다</li>
+<li><b>허니팟/허니넷</b> — 공격자를 유인해 관찰한다. 원본은 이것이 <a class="gt" href="../glossary.html#t-enticement" title="전체 용어집 — Enticement · 유인">enticement</a>(유인)라 적법하다고 설명한다</li>
 </ul>
 <p><b>원문 사례 — 암호화 트래픽을 보지 못한 NIDS.</b> NIDS가 세그먼트 전체를 감시했지만 대부분의 트래픽이 TLS로 암호화되어 내부에서 외부 C2로 나가는 통신을 탐지하지 못했습니다. 조직은 HIDS/EDR을 병행해 호스트에서 복호화된 활동을 보고, TLS 종단 프록시로 검사 지점을 만들고, 목적지·빈도·인증서 특징 같은 메타데이터 기반 탐지를 더했습니다.</p>
 <div class="box think"><p><span class="tag">판단 순서</span>탐지 수단을 고르거나 탐지 실패를 분석할 때 ① 그 트래픽이 암호화되어 있는가(그렇다면 네트워크 장비는 내용을 못 본다 → 호스트 기반이나 종단 지점 검사) ② 알려진 공격인가 새 공격인가(시그니처 vs 이상 기반) ③ 차단까지 해야 하는가, 오탐 시 업무가 멈춰도 되는가(IPS vs IDS) 순서로 봅니다.</p></div>
-<div class="box warn"><p><span class="tag">용어 주의</span>원본 D1.5와 D7.7은 Entrapment/Enticement의 한국어 표기가 서로 반대로 되어 있습니다. 이 교재는 <b>Enticement = 유인</b>(이미 범행 의도가 있는 사람에게 기회를 노출, 적법), <b>Entrapment = 함정교사</b>(의도 없는 사람을 범행으로 끌어들임, 위법)로 통일합니다.</p></div>
+<div class="box warn"><p><span class="tag">용어 주의</span>원본 D1.5와 D7.7은 <a class="gt" href="../glossary.html#t-entrapment" title="전체 용어집 — Entrapment · 함정교사">Entrapment</a>/Enticement의 한국어 표기가 서로 반대로 되어 있습니다. 이 교재는 <b>Enticement = 유인</b>(이미 범행 의도가 있는 사람에게 기회를 노출, 적법), <b>Entrapment = 함정교사</b>(의도 없는 사람을 범행으로 끌어들임, 위법)로 통일합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>IDS/IPS·허니팟의 운영과 조정은 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>, 로그와 경보 분석은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>, 유인과 함정교사의 법적 구분은 <a class="xr" href="D1.5.html">D1.5 조사 유형</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D4.2-Q24</div>
 <p>시그니처 기반 탐지와 이상 기반 탐지를 올바르게 대비한 설명은?</p><ol type="A"><li>이상 기반 탐지는 시그니처 갱신과 튜닝의 필요성을 없앤다.</li><li>둘 다 탐지를 시작하기 전에 학습 기간이 필요하다.</li><li>시그니처 기반은 알려진 패턴을 일치시켜 오탐이 적지만 신종 공격을 놓치고 이상 기반은 신종 활동을 표시할 수 있으나 기준선이 필요하고 오탐이 더 많다.</li><li>시그니처 기반은 미지의 공격을, 이상 기반은 알려진 공격만 탐지한다.</li></ol>
@@ -522,7 +531,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>Authenticator</b></td><td>스위치·AP (통로 역할)</td></tr>
 <tr><td><b>Authentication Server</b></td><td>RADIUS 서버 (실제 인증 판단)</td></tr>
 </table></div>
-<p><b>인증 전에는 포트가 차단</b>되고 인증 성공 후에만 통신이 허용됩니다. EAP로 다양한 인증 방식을 받아들입니다.</p>
+<p><b>인증 전에는 포트가 차단</b>되고 인증 성공 후에만 통신이 허용됩니다. <a class="gt" href="../glossary.html#t-eap" title="전체 용어집 — EAP · 확장 인증 프로토콜">EAP</a>로 다양한 인증 방식을 받아들입니다.</p>
 <h3 id="s5-posture">상태 검사와 결과</h3>
 <p>NAC는 기기의 상태(Posture)도 검사합니다. 운영체제 패치 수준, 안티멀웨어 설치·갱신, 디스크 암호화, 승인된 기기인지(인증서, MAC). 결과는 <b>통과 → 정상 VLAN</b>, <b>미흡 → 격리 VLAN에서 치유</b>, <b>실패 → 차단 또는 게스트 VLAN</b>입니다.</p>
 <div class="tw"><table>
@@ -533,7 +542,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>사후 인증(post-admission)</td><td>접속 <b>후</b> 행위 기반 통제</td></tr>
 </table></div>
 <h3 id="s5-limit">한계: MAB</h3>
-<p>원본은 MAC 주소 기반 통제가 <b>스푸핑</b>에 약하고, 802.1X와 인증서 기반이 더 강하다고 설명합니다. 프린터·IoT처럼 802.1X를 지원하지 않는 기기에는 <b>MAB(MAC Authentication Bypass)</b>를 쓰는데, 이것이 우회 경로가 됩니다.</p>
+<p>원본은 MAC 주소 기반 통제가 <b>스푸핑</b>에 약하고, 802.1X와 인증서 기반이 더 강하다고 설명합니다. 프린터·IoT처럼 802.1X를 지원하지 않는 기기에는 <b><a class="gt" href="../glossary.html#t-mab" title="전체 용어집 — MAB · MAC 인증 우회">MAB</a>(MAC Authentication Bypass)</b>를 쓰는데, 이것이 우회 경로가 됩니다.</p>
 <p><b>원문 사례 — MAB로 우회된 NAC.</b> 802.1X를 전면 적용했지만 프린터와 IP 카메라에는 MAB를 허용했고, 공격자가 프린터의 MAC 주소를 위조해 진입했습니다. MAB 대상 기기를 전용 VLAN으로 격리해 통신 범위를 제한하고, 프로파일링으로 기기 종류를 교차 확인하게 보완했습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>NAC는 세 가지를 따로 묻습니다. 누가(사용자 신원), 어떤 기기로(기기 신원), 지금 어떤 상태로(패치·암호화) 접속하는가. 직원 인증이 성공해도 기기가 필수 상태를 충족하지 못하면 업무망 대신 격리 구역에 둘 수 있습니다. 병원 네트워크라면 의료 장비 대부분이 802.1X를 지원하지 않아 MAB 대상이 되기 쉽습니다. 그래서 장비 종류별 전용 구역과 허용 통신 목록이 MAB의 약점을 메우는 핵심이 됩니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>RADIUS·EAP 같은 인증 시스템은 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>, 기기 인증과 인증서는 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>·<a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, 의료·IoT 기기의 구조적 약점은 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>에서 다룹니다.</p></div>
@@ -601,13 +610,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Stateful Firewall</span> <span class="term-ko">· 상태 기반 방화벽</span></h3>
 <p>연결 상태를 추적해 유효한 세션의 패킷만 허용하는 방화벽.</p>
-<h3 id="glossary-2"><span lang="en">Proxy</span> <span class="term-ko">· 프록시</span></h3>
+<h3 id="glossary-2"><span lang="en">Proxy</span> <span class="term-ko">· 프록시</span> <a class="gt-more" href="../glossary.html#t-proxy">용어집 ↗</a></h3>
 <p>클라이언트와 서버 사이에서 연결을 중계하는 장치. 포워드는 내부→외부, 리버스는 외부→내부 요청을 중계한다.</p>
 <h3 id="glossary-3"><span lang="en">Bastion Host</span> <span class="term-ko">· 베스천 호스트</span></h3>
 <p>외부에 노출되어 특별히 강화된 호스트. 공격면을 최소화한다.</p>
-<h3 id="glossary-4"><span lang="en">DMZ (Demilitarized Zone) / Screened Subnet</span> <span class="term-ko">· 외부 노출 서비스를 분리한 완충 구역 / 필터링된 서브넷</span></h3>
+<h3 id="glossary-4"><span lang="en">DMZ (Demilitarized Zone) / Screened Subnet</span> <span class="term-ko">· 외부 노출 서비스를 분리한 완충 구역 / 필터링된 서브넷</span> <a class="gt-more" href="../glossary.html#t-dmz">용어집 ↗</a></h3>
 <p>외부 공개 서비스를 내부망과 분리해 두는 구간.</p>
-<h3 id="glossary-5"><span lang="en">IDS / IPS — Intrusion Detection System / Intrusion Prevention System</span> <span class="term-ko">· 침입 탐지 시스템 / 침입 방지 시스템</span></h3>
+<h3 id="glossary-5"><span lang="en">IDS / IPS — Intrusion Detection System / Intrusion Prevention System</span> <span class="term-ko">· 침입 탐지 시스템 / 침입 방지 시스템</span> <a class="gt-more" href="../glossary.html#t-ids-ips">용어집 ↗</a></h3>
 <p>탐지와 경보만 하는 수동 시스템과, 인라인에서 탐지·차단까지 하는 시스템.</p>
 <h3 id="glossary-6"><span lang="en">Signature-Based / Anomaly-Based Detection</span> <span class="term-ko">· 서명 기반 탐지 / 이상 기반 탐지</span></h3>
 <p>알려진 패턴 대조 방식과 정상 기준선 이탈 탐지 방식.</p>
@@ -619,7 +628,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>인접 선로 간 신호 간섭.</p>
 <h3 id="glossary-10"><span lang="en">TEMPEST</span> <span class="term-ko">· 장비의 비의도적 전자파 방출 보안</span></h3>
 <p>전자기 방출을 통한 정보 유출을 막기 위한 기준과 대책.</p>
-<h3 id="glossary-11"><span lang="en">NAC — Network Access Control</span> <span class="term-ko">· 네트워크 접근 제어</span></h3>
+<h3 id="glossary-11"><span lang="en">NAC — Network Access Control</span> <span class="term-ko">· 네트워크 접근 제어</span> <a class="gt-more" href="../glossary.html#t-nac">용어집 ↗</a></h3>
 <p>연결하려는 기기를 검증하고 정책에 따라 접근을 허용하는 체계.</p>
 <h3 id="glossary-12"><span lang="en">IEEE 802.1X</span> <span class="term-ko">· 포트 기반 네트워크 접근 제어 표준</span></h3>
 <p>포트 기반 네트워크 접근 제어 표준. Supplicant, Authenticator, Authentication Server 로 구성된다.</p>
@@ -627,7 +636,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>접속 기기의 패치·백신·암호화 상태를 검사하는 과정.</p>
 <h3 id="glossary-14"><span lang="en">Quarantine VLAN</span> <span class="term-ko">· 격리 VLAN</span></h3>
 <p>정책 미충족 기기를 치유 전까지 격리하는 네트워크 구간.</p>
-<h3 id="glossary-15"><span lang="en">MAB — MAC Authentication Bypass</span> <span class="term-ko">· MAC 주소 기반 대체 접근 확인</span></h3>
+<h3 id="glossary-15"><span lang="en">MAB — MAC Authentication Bypass</span> <span class="term-ko">· MAC 주소 기반 대체 접근 확인</span> <a class="gt-more" href="../glossary.html#t-mab">용어집 ↗</a></h3>
 <p>802.1X 를 지원하지 않는 기기를 MAC 주소로 인증하는 우회 방식. 스푸핑에 취약하다.</p>
 <h3 id="glossary-16"><span lang="en">EDR / XDR — Endpoint Detection and Response / Extended Detection and Response</span> <span class="term-ko">· 엔드포인트 탐지 및 대응 / 확장 탐지 및 대응</span></h3>
 <p>엔드포인트 행위를 기록해 탐지·조사·대응을 지원하는 체계와, 이를 네트워크·클라우드까지 확장한 것.</p>

@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.11">
@@ -560,7 +569,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>인원, 물리, 시스템, 데이터, 접근 가능성, 공급자 상태를 파악하는 활동.</p>
 <h3 id="glossary-9"><span lang="en">Restoration Order</span> <span class="term-ko">· 복원 순서</span></h3>
 <p>BIA 우선순위와 의존성에 따른 복구 실행 순서.</p>
-<h3 id="glossary-10"><span lang="en">Failback / Return to Normal</span> <span class="term-ko">· 정상 복귀</span></h3>
+<h3 id="glossary-10"><span lang="en">Failback / Return to Normal</span> <span class="term-ko">· 정상 복귀</span> <a class="gt-more" href="../glossary.html#t-failback">용어집 ↗</a></h3>
 <p>대체 사이트에서 주 사이트로 되돌리는 과정.</p>
 <h3 id="glossary-11"><span lang="en">Reverse Replication</span> <span class="term-ko">· 역동기화</span></h3>
 <p>대체 사이트에서 발생한 데이터를 주 사이트로 되돌리는 작업.</p>

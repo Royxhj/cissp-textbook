@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.11">
@@ -377,7 +386,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">우리 시스템을 아무리 단단히 지켜도, 우리가 믿고 들여오는 부품·소프트웨어·서비스가 오염되어 있으면 소용이 없습니다. 공격자는 견고한 목표를 직접 치는 대신 그 목표가 신뢰하는 공급자를 칩니다. 이 단원은 “믿고 받는 것”을 어떻게 확인하고 통제할지를 다룹니다.</p>
 <details class="more"><summary>공식 개요 세부 항목</summary><div><ul>
 <li lang="en">Risks associated with the acquisition of products and services from suppliers and providers (e.g., product tampering, counterfeits, implants)</li>
-<li lang="en">Risk mitigations (e.g., third-party assessment and monitoring, minimum security requirements, service level requirements, silicon root of trust, physically unclonable function, software bill of materials)</li>
+<li lang="en">Risk mitigations (e.g., third-party assessment and monitoring, minimum security requirements, service level requirements, silicon root of trust, <a class="gt" href="../glossary.html#t-puf" title="전체 용어집 — Physically Unclonable Function · 물리적 복제 방지 함수">physically unclonable function</a>, <a class="gt" href="../glossary.html#t-sbom" title="전체 용어집 — Software Bill of Materials · 소프트웨어 자재 명세서">software bill of materials</a>)</li>
 </ul></div></details>
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
@@ -393,12 +402,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <h2 id="s1"><span class="n">1</span>공급망 위험 관리의 전제</h2>
 <h3 id="s1-why">왜 필요한가</h3>
-<p><b>공급망 위험 관리(SCRM, Supply Chain Risk Management)</b>는 공급자와 그 산출물에서 오는 위험을 식별·평가·완화하는 관리 체계입니다. 원본의 전제는 이렇습니다. <b>조직의 보안 수준은 가장 약한 공급자의 수준을 넘지 못한다.</b></p>
+<p><b>공급망 위험 관리(SCRM, <a class="gt" href="../glossary.html#t-scrm" title="전체 용어집 — Supply Chain Risk Management · 공급망 위험 관리">Supply Chain Risk Management</a>)</b>는 공급자와 그 산출물에서 오는 위험을 식별·평가·완화하는 관리 체계입니다. 원본의 전제는 이렇습니다. <b>조직의 보안 수준은 가장 약한 공급자의 수준을 넘지 못한다.</b></p>
 <p>공급망 공격이 공격자에게 매력적인 이유는 <b>한 번의 침해로 다수의 최종 조직에 도달</b>할 수 있기 때문입니다.</p>
 <h3 id="s1-easy">가장 먼저 잡을 구분</h3>
 <div class="box sum"><p><b>업무는 위탁할 수 있지만 책임은 위탁할 수 없다.</b> 공급자에게 처리를 맡겨도 최종 책임은 조직에 남는다.</p></div>
 <p>원본 암기노트의 설명: 규제기관은 위탁자에게 책임을 묻는 경우가 많고 평판 손실도 조직의 몫입니다.</p>
-<div class="box link"><p><span class="tag">연결</span>이 문장은 도메인 1 전체를 지나온 원칙이 공급자에게 적용된 것입니다. <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>에서는 “실무(responsibility)는 위임되지만 책임(accountability)은 위임되지 않는다”, <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서는 “위험을 전가해도 법적 책임과 평판은 남는다”, <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서는 “클라우드로 옮겨도 데이터 백업은 대체로 고객 몫”으로 나왔습니다. 네 문장은 같은 말입니다. 그래서 공급자는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 위험 평가 범위에 들어가야 하고, 공급자가 운영하는 통제도 평가 대상이 됩니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 문장은 도메인 1 전체를 지나온 원칙이 공급자에게 적용된 것입니다. <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>에서는 “실무(responsibility)는 위임되지만 책임(<a class="gt" href="../glossary.html#t-accountability" title="전체 용어집 — Accountability · 책임추적성">accountability</a>)은 위임되지 않는다”, <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서는 “위험을 전가해도 법적 책임과 평판은 남는다”, <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서는 “클라우드로 옮겨도 데이터 백업은 대체로 고객 몫”으로 나왔습니다. 네 문장은 같은 말입니다. 그래서 공급자는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 위험 평가 범위에 들어가야 하고, 공급자가 운영하는 통제도 평가 대상이 됩니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>업무와의 연결입니다. 완제품 제조사는 공급망에서 두 자리에 동시에 섭니다. 부품과 오픈소스를 들여오는 <b>구매자</b>이면서, 병원 같은 고객에게는 <b>공급자</b>입니다. 이 단원의 통제를 읽을 때 “내가 공급자에게 요구할 것”과 “고객이 나에게 요구할 것”을 함께 떠올리면 양쪽이 같은 목록이라는 것이 보입니다. 고객이 SBOM과 취약점 통지를 요구하는 이유가 이 단원의 내용입니다.</p></div>
 <div class="src">원문 위치: D1.11.md §2, §4 SCRM · 암기노트 K01 · 기존 문제 Q02, Q11 주제</div>
 <h2 id="s2"><span class="n">2</span>공급망 위험의 세 유형: 변조 · 위조품 · 임플란트</h2>
@@ -411,7 +420,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p><b>위조품의 위험은 성능 문제에 그치지 않습니다.</b> 품질 검증을 거치지 않아 조기 고장으로 가용성을 해치고, 펌웨어에 악성 코드가 들어 있을 수 있으며, 보증과 지원을 받지 못합니다.</p>
 <p><b>임플란트는 탐지가 가장 어렵습니다.</b> 소프트웨어 계층 아래에 있어 운영체제의 보안 통제가 닿지 않습니다. 그래서 <b>신뢰할 수 있는 조달 경로</b> 자체가 통제가 됩니다(8절).</p>
-<div class="box link"><p><span class="tag">연결</span>세 유형을 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 속성으로 읽으면 구분이 쉬워집니다. 변조와 임플란트는 받은 물건의 <b>무결성</b>이 깨진 것이고, 위조품은 “이것이 그 제조사의 물건이 맞는가”라는 <b>진정성</b>이 깨진 것입니다. <a class="xr" href="D1.10.html">D1.10 위협 모델링</a>의 STRIDE로는 Tampering과 Spoofing에 해당합니다. 대응도 같은 짝입니다. 무결성에는 해시와 서명 검증, 진정성에는 출처 확인과 복제가 어려운 장치 식별자(5절의 PUF).</p></div>
+<div class="box link"><p><span class="tag">연결</span>세 유형을 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 속성으로 읽으면 구분이 쉬워집니다. 변조와 임플란트는 받은 물건의 <b>무결성</b>이 깨진 것이고, 위조품은 “이것이 그 제조사의 물건이 맞는가”라는 <b>진정성</b>이 깨진 것입니다. <a class="xr" href="D1.10.html">D1.10 위협 모델링</a>의 <a class="gt" href="../glossary.html#t-stride" title="전체 용어집 — STRIDE · 위협 분류 체계">STRIDE</a>로는 Tampering과 Spoofing에 해당합니다. 대응도 같은 짝입니다. 무결성에는 해시와 서명 검증, 진정성에는 출처 확인과 복제가 어려운 장치 식별자(5절의 PUF).</p></div>
 <div class="src">원문 위치: D1.11.md §3 공급망 위험의 유형, §4 Tampering·Counterfeit·Implant, §5 첫 표 · 암기노트 K02 · 공식 개요 1.11 첫 항목</div>
 <h2 id="s3"><span class="n">3</span>소프트웨어 공급망 공격 경로</h2>
 <div class="tw"><table>
@@ -419,7 +428,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>업데이트 채널 변조</td><td>정상 업데이트에 악성코드 삽입</td></tr>
 <tr><td>빌드 시스템 침해</td><td>CI/CD 파이프라인을 장악해 산출물을 오염</td></tr>
 <tr><td>코드 서명 키 탈취</td><td>악성 산출물에 정당한 서명을 붙임</td></tr>
-<tr><td><b>의존성 혼동</b> Dependency Confusion</td><td>내부 패키지와 같은 이름의 공개 패키지를 올려 빌드 시 우선 설치되게 유도 (암기노트: 더 높은 버전으로 올림)</td></tr>
+<tr><td><b>의존성 혼동</b> <a class="gt" href="../glossary.html#t-dependency-confusion" title="전체 용어집 — Dependency Confusion · 의존성 혼동">Dependency Confusion</a></td><td>내부 패키지와 같은 이름의 공개 패키지를 올려 빌드 시 우선 설치되게 유도 (암기노트: 더 높은 버전으로 올림)</td></tr>
 <tr><td><b>타이포스쿼팅</b> Typosquatting</td><td>유명 패키지와 비슷한 이름으로 잘못 설치하게 유도</td></tr>
 <tr><td>오픈소스 유지보수자 탈취</td><td>계정 탈취 또는 권한 양도를 통한 악성 커밋</td></tr>
 </table></div>
@@ -466,7 +475,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>목록에 없는 것이 몰래 들어가지는 않았는가</td><td>답할 수 없다</td><td>빌드 과정의 무결성(3절)</td></tr>
 </table></div>
 <p>셋째 줄이 실무에서 자주 문제가 됩니다. 구성요소에 취약점이 있어도 제품이 그 기능을 쓰지 않으면 영향이 없을 수 있습니다. 그 판단을 정해진 형식으로 알리는 방법으로 VEX(Vulnerability Exploitability eXchange)가 있습니다. SBOM에서 라이브러리 이름과 버전을 확인했다면, VEX에서는 해당 라이브러리의 특정 취약점이 제품의 해당 버전에 영향을 주는지와 판단 근거를 확인합니다. <b>조사 중</b>과 <b>영향 없음</b>은 서로 다른 상태입니다. <a href="https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf">CISA VEX 최소 요건 §2.7</a></p></div>
-<div class="box link"><p><span class="tag">연결</span>SBOM은 네 단원에 걸쳐 나옵니다. 이 단원은 공급망 위험의 완화 수단으로, <a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a>은 취약점 관리에서 영향 범위를 찾는 도구로(소프트웨어 구성 분석 SCA와 함께), <a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>는 개발 파이프라인에서 만들어 내는 산출물로, <a class="xr" href="D8.4.html">D8.4 도입 소프트웨어 평가</a>는 소프트웨어를 들여올 때 공급자에게 요구하는 자료로 다룹니다. <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 본 것처럼 같은 목록이 라이선스 추적에도 쓰입니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 용어로는, SBOM이 알려 주는 것은 <b>취약점의 존재 가능성</b>이지 <b>위험</b>이 아닙니다. 위험이 되려면 위협이 닿을 수 있는지와 자산의 가치가 더해져야 합니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>SBOM은 네 단원에 걸쳐 나옵니다. 이 단원은 공급망 위험의 완화 수단으로, <a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a>은 취약점 관리에서 영향 범위를 찾는 도구로(소프트웨어 구성 분석 <a class="gt" href="../glossary.html#t-sca" title="전체 용어집 — SCA · 소프트웨어 구성 분석">SCA</a>와 함께), <a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>는 개발 파이프라인에서 만들어 내는 산출물로, <a class="xr" href="D8.4.html">D8.4 도입 소프트웨어 평가</a>는 소프트웨어를 들여올 때 공급자에게 요구하는 자료로 다룹니다. <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 본 것처럼 같은 목록이 라이선스 추적에도 쓰입니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 용어로는, SBOM이 알려 주는 것은 <b>취약점의 존재 가능성</b>이지 <b>위험</b>이 아닙니다. 위험이 되려면 위협이 닿을 수 있는지와 자산의 가치가 더해져야 합니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>업무와의 연결입니다. 의료기기의 시판 전 제출 문서에 기계가 읽을 수 있는 SBOM이 요구된다는 점은 이전에 확인한 해설 자료에 있었습니다. 규제가 요구하는 이유도 이 절과 같습니다. 취약점이 공개되었을 때 제조사와 사용 기관이 영향 범위를 빨리 알 수 있어야 하기 때문입니다. 원본의 포함 요소 목록은 NTIA가 정리한 SBOM 최소 요소에 근거한 것입니다.</p></div>
 <div class="quiz" id="question-2">
 <div class="qh">이해 확인 2 · 자작 상황 문제</div>
@@ -498,9 +507,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <h3 id="s5-puf">PUF — Physically Unclonable Function (물리적 복제 방지 함수)</h3>
 <p>제조 과정의 미세한 물리적 편차를 이용해 <b>칩마다 고유한 값</b>을 만들어 냅니다. 키를 저장하지 않고 <b>필요할 때 물리 특성에서 생성</b>하므로 저장 장치를 읽는 것만으로는 저장된 키를 가져갈 수 없습니다. <b>복제가 어려운 장치 식별자</b>로 쓰여 위조품 판별에 활용됩니다.</p>
-<p><b>TPM(Trusted Platform Module)</b>도 같은 계열의 하드웨어 신뢰 루트입니다.</p>
+<p><b>TPM(<a class="gt" href="../glossary.html#t-tpm" title="전체 용어집 — Trusted Platform Module · 신뢰 플랫폼 모듈">Trusted Platform Module</a>)</b>도 같은 계열의 하드웨어 신뢰 루트입니다.</p>
 <div class="box add"><p><span class="tag">보충</span>PUF를 비유하면 칩의 지문입니다. 같은 설계로 같은 공장에서 만든 칩이라도 미세한 차이가 생기고, 그 차이는 제조사 자신도 똑같이 다시 만들 수 없습니다. 보통의 키는 어딘가에 적혀 있어야 하고, 적혀 있는 것은 읽어 낼 수 있습니다. PUF에서 필요할 때 키를 생성하면 키 자체를 장기 저장할 필요가 줄어듭니다. 생성된 비밀 값은 사용하는 동안에도 보호해야 합니다. 2절과 이으면 PUF는 위조품(진정성)에 대한 대응이고, 신뢰 사슬은 변조(무결성)에 대한 대응입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>신뢰 사슬이 실제로 어떻게 동작하는지, 보안 부팅(Secure Boot)과 측정 부팅(Measured Boot)의 차이, TPM의 봉인과 증명은 <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>에서 다룹니다(이 교재는 Root of Trust를 원본 D3.4의 표현대로 ‘신뢰 루트’로 통일합니다. 원본 D1.11의 ‘실리콘 신뢰 기반’과 같은 말이며, TCB를 뜻하는 ‘신뢰 컴퓨팅 기반’과는 다른 개념입니다). 신뢰 사슬의 각 고리는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 서명 검증입니다. 앞 단계가 다음 단계의 서명을 확인합니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>신뢰 사슬이 실제로 어떻게 동작하는지, 보안 부팅(Secure Boot)과 측정 부팅(<a class="gt" href="../glossary.html#t-measured-boot" title="전체 용어집 — Measured Boot · 측정 부팅">Measured Boot</a>)의 차이, TPM의 봉인과 증명은 <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>에서 다룹니다(이 교재는 Root of Trust를 원본 D3.4의 표현대로 ‘신뢰 루트’로 통일합니다. 원본 D1.11의 ‘실리콘 신뢰 기반’과 같은 말이며, TCB를 뜻하는 ‘신뢰 컴퓨팅 기반’과는 다른 개념입니다). 신뢰 사슬의 각 고리는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 서명 검증입니다. 앞 단계가 다음 단계의 서명을 확인합니다.</p></div>
 <div class="quiz" id="question-3">
 <div class="qh">이해 확인 3 · 자작 상황 문제</div>
 <p>한 제조사가 자사 장비의 정품 여부를 원격으로 확인하려고, 장비마다 고유한 비밀 값을 사용하려 한다. 공격자가 장비를 분해해 저장 장치의 내용을 읽어 낼 수 있다고 가정할 때, 이 목적에 PUF가 적합한 이유는?</p>
@@ -522,7 +531,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s6-how">네 단계</h3>
 <div class="tw"><table>
 <tr><th>단계</th><th>활동</th></tr>
-<tr><td><b>1. 공급자 선정 전</b></td><td>보안 요구사항을 <b>RFP(제안요청서) 단계부터</b> 포함. 공급자 보안 실사(due diligence): 인증 보유, 침해 이력, 재무 건전성. 중요도에 따른 <b>공급자 등급화(tiering)</b></td></tr>
+<tr><td><b>1. 공급자 선정 전</b></td><td>보안 요구사항을 <b>RFP(제안요청서) 단계부터</b> 포함. 공급자 보안 실사(<a class="gt" href="../glossary.html#t-due-diligence" title="전체 용어집 — Due Diligence · 상당한 실사">due diligence</a>): 인증 보유, 침해 이력, 재무 건전성. 중요도에 따른 <b>공급자 등급화(tiering)</b></td></tr>
 <tr><td><b>2. 계약</b></td><td><b>최소 보안 요구사항</b>, <b>서비스 수준 요구사항(SLA)</b>(가용성과 복구 시간), <b>감사 권한</b>, 사고 통지 의무와 시한, <b>재하도급 제한과 통지 의무</b>, 데이터 소재지와 국경 간 이전 조건, 종료 시 데이터 반환·파기와 접근 회수, 인원 변동 통지 의무</td></tr>
 <tr><td><b>3. 운영 중</b></td><td><b>지속적 모니터링</b>. 정기 재평가, 보안 설문, 외부 보안 등급 서비스 활용. 접근 권한 최소화와 주기적 검토</td></tr>
 <tr><td><b>4. 종료</b></td><td>데이터 반환 또는 <b>파기 증명서</b> 수령, 모든 접근 권한 회수, 공유 자격증명 변경, 전환(transition) 계획</td></tr>
@@ -581,8 +590,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>원문 사례 — 재하도급을 몰랐던 경우.</b> 콜센터 업무를 위탁했는데 위탁사가 일부 업무를 다시 해외 업체에 재하도급했습니다. 고객 개인정보가 계약서에 명시되지 않은 국가로 이전되어 <b>국경 간 이전 규제 위반</b>이 되었습니다. 계약에 재하도급 사전 통지와 승인 조항이 없었던 것이 원인입니다.</p>
 <div class="box link"><p><span class="tag">연결</span>이 사례는 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 국경 간 이전과 만납니다. 그 단원의 판단 순서(무슨 데이터인가, 어떤 활동과 관련된 처리인가, 어디로 옮기는가)에서 “어디로”가 공급자의 결정으로 조직 모르게 바뀐 것입니다. 위반의 책임은 위탁한 조직에 남습니다. <a class="xr" href="D1.8.html">D1.8 인적 보안</a>의 계약 조항 목록에 있던 ‘재하도급 제한’의 이유가 이것입니다.</p></div>
 <h3 id="s7-conc">집중 위험</h3>
-<p><b>집중 위험(Concentration Risk)</b>은 여러 공급자가 <b>같은 상위 인프라에 의존</b>해 이중화가 실질적으로 작동하지 않는 위험입니다. 클라우드 리전, CDN, 인증서 발급기관처럼 소수 사업자에 집중된 영역에서 특히 중요합니다.</p>
-<div class="box link"><p><span class="tag">연결</span>원본이 직접 밝히듯 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 다룬 것과 같은 개념입니다(두 통신사로 이중화했는데 한쪽이 다른 쪽의 회선을 임대해 쓰던 사례). 그 단원의 판단 순서대로 공급자의 공급자까지 의존 경로를 그려 겹치는 지점을 찾습니다. 제4자 위험과 집중 위험은 같은 그림에서 드러납니다. 제4자를 알아야 겹침이 보입니다. (원본 D8.4는 Fourth-party Risk를 ‘4차 위험’으로 적습니다. 같은 말이며 이 교재는 ‘제4자 위험’으로 통일합니다.)</p></div>
+<p><b>집중 위험(<a class="gt" href="../glossary.html#t-concentration-risk" title="전체 용어집 — Concentration Risk · 집중 위험">Concentration Risk</a>)</b>은 여러 공급자가 <b>같은 상위 인프라에 의존</b>해 이중화가 실질적으로 작동하지 않는 위험입니다. 클라우드 리전, <a class="gt" href="../glossary.html#t-cdn" title="전체 용어집 — CDN · 콘텐츠 전송 네트워크">CDN</a>, 인증서 발급기관처럼 소수 사업자에 집중된 영역에서 특히 중요합니다.</p>
+<div class="box link"><p><span class="tag">연결</span>원본이 직접 밝히듯 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 다룬 것과 같은 개념입니다(두 통신사로 이중화했는데 한쪽이 다른 쪽의 회선을 임대해 쓰던 사례). 그 단원의 판단 순서대로 공급자의 공급자까지 의존 경로를 그려 겹치는 지점을 찾습니다. 제4자 위험과 집중 위험은 같은 그림에서 드러납니다. 제4자를 알아야 겹침이 보입니다. (원본 D8.4는 <a class="gt" href="../glossary.html#t-fourth-party-risk" title="전체 용어집 — Fourth-Party Risk · 제4자 위험">Fourth-party Risk</a>를 ‘4차 위험’으로 적습니다. 같은 말이며 이 교재는 ‘제4자 위험’으로 통일합니다.)</p></div>
 <div class="src">원문 위치: D1.11.md §3 제4자 위험과 집중 위험, §4 Fourth-Party Risk, §5 둘째 표, §7 사례 4 · 암기노트 K09, K11 · 기존 문제 Q06 주제</div>
 <h2 id="s8"><span class="n">8</span>신뢰할 수 있는 조달 경로</h2>
 <p>원본이 하드웨어 위험에 대한 가장 실효성 있는 통제로 꼽는 것입니다.</p>
@@ -600,7 +609,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p><b>원문 사례 — 저가 네트워크 장비의 대가.</b> 예산을 줄이려고 비공인 유통 경로에서 네트워크 장비를 구매했습니다. 1년 뒤 그 장비에 승인되지 않은 펌웨어가 설치되어 있고 외부로 주기적 통신을 시도한다는 사실이 발견되었습니다. 제조사 지원도 받을 수 없었습니다. <b>조달 경로 자체가 보안 통제입니다.</b></p>
 <div class="box add"><p><span class="tag">보충</span>변조 흔적 봉인은 변조를 <b>막는</b> 장치가 아니라 변조가 있었음을 <b>알게 하는</b> 장치입니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 분류로는 탐지 통제이고, 뜯으면 들킨다는 점에서 억제 효과도 있습니다. 그래서 수령할 때 봉인 상태를 실제로 확인하는 절차가 없으면 아무 효과가 없습니다. 탐지 통제는 누군가 들여다봐야 작동합니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>출처에서 수령까지 물건이 누구 손을 거쳤는지 끊김 없이 기록한다는 생각은 <a class="xr" href="D1.5.html">D1.5 조사 유형</a>의 관리 연속성(Chain of Custody)과 같은 구조입니다. 그 단원에서는 증거의 신뢰성을, 여기서는 제품의 신뢰성을 보여 주려는 것입니다. 수령 시 펌웨어 해시 확인은 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 무결성 검증이고, 해시값 자체를 신뢰할 수 있는 경로(제조사)에서 따로 받아야 한다는 조건도 그 단원에서 본 것입니다. 소프트웨어 쪽의 출처 증명은 <a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>출처에서 수령까지 물건이 누구 손을 거쳤는지 끊김 없이 기록한다는 생각은 <a class="xr" href="D1.5.html">D1.5 조사 유형</a>의 관리 연속성(<a class="gt" href="../glossary.html#t-chain-of-custody" title="전체 용어집 — Chain of Custody · 관리 연속성">Chain of Custody</a>)과 같은 구조입니다. 그 단원에서는 증거의 신뢰성을, 여기서는 제품의 신뢰성을 보여 주려는 것입니다. 수령 시 펌웨어 해시 확인은 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 무결성 검증이고, 해시값 자체를 신뢰할 수 있는 경로(제조사)에서 따로 받아야 한다는 조건도 그 단원에서 본 것입니다. 소프트웨어 쪽의 출처 증명은 <a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a>에서 다룹니다.</p></div>
 <div class="box exam"><p><span class="tag">CISSP 관점</span>하드웨어 조달 상황에서는 ① 설치한 뒤에 탐지할 수 있는 위험인지(임플란트와 위조품은 어렵다) ② 그래서 들이기 전의 통제가 무엇인지(공인 경로, 봉인, 수령 검증, 출처 증명)를 봅니다. 원본은 실무에서 가격과 납기가 우선되기 쉽지만 신뢰할 수 있는 조달 경로와 사전 실사가 요구된다고 정리합니다. 판단 기준으로 바꾸면, 비용을 줄이는 선택지가 조달 경로의 신뢰를 포기하는 것인지 확인하라는 뜻입니다.</p></div>
 <div class="src">원문 위치: D1.11.md §3 신뢰할 수 있는 조달 경로, §4 Provenance·Tamper-Evident Seal, §5 셋째 표, §7 사례 3 · 암기노트 K10 · 기존 문제 Q08 주제</div>
 <h2 id="s9"><span class="n">9</span>종합 이해 확인</h2>
@@ -634,7 +643,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>소프트웨어 공급망 공격: 업데이트 변조, <b>빌드 시스템 침해</b>, 서명 키 탈취, <b>의존성 혼동</b>, 타이포스쿼팅, 유지보수자 탈취. 공통점은 신뢰된 경로의 악용.</li>
 <li>빌드 시스템 침해는 소스 검토로 잡지 못한다. 빌드 환경 무결성, 서명 키 보호, 재현 가능한 빌드, 산출물 검증이 함께 필요하다.</li>
 <li><b>SBOM = 구성요소와 의존성의 목록.</b> 취약점 공개 시 영향 범위를 빨리 파악하게 한다. 안전성 보증은 아니다. 형식은 SPDX, CycloneDX.</li>
-<li><b>Silicon Root of Trust</b> = 칩 수준의 변경 불가능한 신뢰 기점, 신뢰 사슬의 출발점.</li>
+<li><b><a class="gt" href="../glossary.html#t-silicon-root-of-trust" title="전체 용어집 — Silicon Root of Trust · 실리콘 신뢰 기반">Silicon Root of Trust</a></b> = 칩 수준의 변경 불가능한 신뢰 기점, 신뢰 사슬의 출발점.</li>
 <li><b>PUF</b> = 물리적 편차에서 장치별 값을 얻는다. 키를 필요할 때 생성하면 저장 장치에서 키를 읽어 가는 위험을 줄일 수 있다. 위조품 판별에 쓴다.</li>
 <li>보안 요구사항은 <b>RFP·계약 단계부터</b>. 계약 조항: 최소 보안 요구사항, SLA, <b>감사 권한</b>, 사고 통지, <b>재하도급 제한</b>, 데이터 소재지, 종료 시 반환·파기, 인원 변동 통지.</li>
 <li>공급자는 중요도에 따라 <b>등급화</b>하고, 한 번이 아니라 <b>지속적으로 모니터링</b>한다.</li>
@@ -645,7 +654,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.11.md §8 CISSP 시험 관점, §9 핵심 암기 요약(13항목). 원본 §6의 NIST SP 800-161 Rev.1(사이버 공급망 위험 관리 실무), ISO/IEC 27036(공급자 관계 정보보안), ISO 28000(공급망 보안 경영시스템), SLSA(소프트웨어 산출물의 공급망 무결성 수준 프레임워크), NIST SP 800-53 SR 통제군은 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div>
-<h3 id="glossary-1"><span lang="en">SCRM — Supply Chain Risk Management</span> <span class="term-ko">· 공급망 위험 관리</span></h3>
+<h3 id="glossary-1"><span lang="en">SCRM — Supply Chain Risk Management</span> <span class="term-ko">· 공급망 위험 관리</span> <a class="gt-more" href="../glossary.html#t-scrm">용어집 ↗</a></h3>
 <p>공급자와 그 산출물로부터 오는 위험을 식별·평가·완화하는 관리 체계.</p>
 <h3 id="glossary-2"><span lang="en">Tampering</span> <span class="term-ko">· 제품 변조</span></h3>
 <p>정품에 악성 기능이 삽입된 상태로 전달되는 것.</p>
@@ -653,21 +662,21 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>정품을 사칭한 가짜 부품·장비. 품질, 보안, 지원 모두에서 위험하다.</p>
 <h3 id="glossary-4"><span lang="en">Implant</span> <span class="term-ko">· 임플란트</span></h3>
 <p>하드웨어에 은닉된 악성 회로나 칩. 소프트웨어 계층 아래에 있어 탐지가 매우 어렵다.</p>
-<h3 id="glossary-5"><span lang="en">SBOM — Software Bill of Materials</span> <span class="term-ko">· 소프트웨어 구성 명세서</span></h3>
+<h3 id="glossary-5"><span lang="en">SBOM — Software Bill of Materials</span> <span class="term-ko">· 소프트웨어 구성 명세서</span> <a class="gt-more" href="../glossary.html#t-sbom">용어집 ↗</a></h3>
 <p>소프트웨어 구성요소와 의존성의 목록. 취약점 공개 시 영향 범위를 즉시 파악하게 한다. SPDX, CycloneDX 형식이 쓰인다.</p>
-<h3 id="glossary-6"><span lang="en">Dependency Confusion</span> <span class="term-ko">· 의존성 혼동</span></h3>
+<h3 id="glossary-6"><span lang="en">Dependency Confusion</span> <span class="term-ko">· 의존성 혼동</span> <a class="gt-more" href="../glossary.html#t-dependency-confusion">용어집 ↗</a></h3>
 <p>내부 패키지와 같은 이름의 공개 패키지를 업로드해 빌드 시 우선 설치되게 유도하는 공격.</p>
 <h3 id="glossary-7"><span lang="en">Typosquatting</span> <span class="term-ko">· 타이포스쿼팅</span></h3>
 <p>유명 패키지와 유사한 이름을 등록해 오설치를 유도하는 공격.</p>
-<h3 id="glossary-8"><span lang="en">Silicon Root of Trust</span> <span class="term-ko">· 실리콘 신뢰 루트</span></h3>
+<h3 id="glossary-8"><span lang="en">Silicon Root of Trust</span> <span class="term-ko">· 실리콘 신뢰 루트</span> <a class="gt-more" href="../glossary.html#t-silicon-root-of-trust">용어집 ↗</a></h3>
 <p>칩 수준의 변경 불가능한 신뢰 기점. 부팅 시 신뢰 사슬의 출발점이 된다.</p>
-<h3 id="glossary-9"><span lang="en">PUF — Physically Unclonable Function</span> <span class="term-ko">· 물리적 복제 방지 함수</span></h3>
+<h3 id="glossary-9"><span lang="en">PUF — Physically Unclonable Function</span> <span class="term-ko">· 물리적 복제 방지 함수</span> <a class="gt-more" href="../glossary.html#t-puf">용어집 ↗</a></h3>
 <p>칩의 제조 편차로부터 장치별 특성을 얻는 기능입니다. 필요할 때 물리적 특성에서 비밀을 도출하도록 설계하면 키를 영구 저장할 필요를 줄일 수 있으며, 구체적인 보안은 구현과 사용 조건에 따라 확인합니다.</p>
-<h3 id="glossary-10"><span lang="en">Right to Audit</span> <span class="term-ko">· 감사 권한</span></h3>
+<h3 id="glossary-10"><span lang="en">Right to Audit</span> <span class="term-ko">· 감사 권한</span> <a class="gt-more" href="../glossary.html#t-right-to-audit">용어집 ↗</a></h3>
 <p>공급자의 보안 통제를 검증할 수 있도록 계약에 명시하는 권리.</p>
-<h3 id="glossary-11"><span lang="en">Fourth-Party Risk</span> <span class="term-ko">· 제4자 위험</span></h3>
+<h3 id="glossary-11"><span lang="en">Fourth-Party Risk</span> <span class="term-ko">· 제4자 위험</span> <a class="gt-more" href="../glossary.html#t-fourth-party-risk">용어집 ↗</a></h3>
 <p>공급자의 공급자로부터 오는 위험. 계약 관계가 없어 간접 통제만 가능하다.</p>
-<h3 id="glossary-12"><span lang="en">Provenance</span> <span class="term-ko">· 출처 증명</span></h3>
+<h3 id="glossary-12"><span lang="en">Provenance</span> <span class="term-ko">· 출처 증명</span> <a class="gt-more" href="../glossary.html#t-provenance">용어집 ↗</a></h3>
 <p>제품이 어디서 만들어져 어떤 경로로 왔는지에 대한 검증 가능한 기록.</p>
 <h3 id="glossary-13"><span lang="en">Tamper-Evident Seal</span> <span class="term-ko">· 변조 흔적 봉인</span></h3>
 <p>개봉 시 흔적이 남아 배송 중 변조를 식별하게 하는 봉인.</p>

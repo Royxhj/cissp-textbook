@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.8">
@@ -396,7 +405,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>CVE</b></td><td>개별 취약점의 공개 식별자</td></tr>
 <tr><td><b>CWE</b></td><td>결함 유형 분류(예: 입력 검증 미비). 근본 원인 분석에 유용</td></tr>
 <tr><td><b>CVSS</b></td><td>심각도 점수. 기본·위협·환경 지표</td></tr>
-<tr><td><b>알려진 악용 취약점 목록</b>(KEV 류)</td><td>실제 악용이 확인된 취약점. <b>우선순위에 가장 강력한 신호</b></td></tr>
+<tr><td><b>알려진 악용 취약점 목록</b>(<a class="gt" href="../glossary.html#t-kev" title="전체 용어집 — KEV · 알려진 악용 취약점 목록">KEV</a> 류)</td><td>실제 악용이 확인된 취약점. <b>우선순위에 가장 강력한 신호</b></td></tr>
 </table></div>
 <div class="box add"><p><span class="tag">보충</span>CVE는 “어떤 취약점인가”, CWE는 “어떤 종류의 실수인가”, CVSS는 “얼마나 심각할 수 있는가”, KEV 목록은 “실제로 쓰이고 있는가”에 답합니다. 같은 CWE가 여러 제품에서 반복되면 개발 과정의 문제를, 같은 CVE가 여러 서버에서 반복되면 배포 과정의 문제를 의심합니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D7.8-Q01</div>
@@ -426,7 +435,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s3"><span class="n">3</span>식별과 검증</h2>
 <ul>
 <li><b>인증 스캔·에이전트 기반</b>: 운영 자산의 정확한 패치 수준, 오프라인·원격 단말 포괄.</li>
-<li><b>SCA</b>: 애플리케이션 의존성의 알려진 취약점.</li>
+<li><b><a class="gt" href="../glossary.html#t-sca" title="전체 용어집 — SCA · 소프트웨어 구성 분석">SCA</a></b>: 애플리케이션 의존성의 알려진 취약점.</li>
 <li><b>컨테이너 이미지 스캔</b>: 빌드 시점과 레지스트리에서.</li>
 <li><b>클라우드 설정 평가</b>: 취약점보다 오설정이 주된 위험.</li>
 <li><b>공급자 공지와 위협 인텔리전스</b>: 스캐너가 아직 모르는 신규 취약점.</li>
@@ -443,7 +452,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>노출 경로</b></td><td>인터넷 노출 / 내부 / 격리</td></tr>
 <tr><td>인증 요구</td><td>인증 없이 악용 가능한가</td></tr>
 <tr><td><b>자산 중요도</b></td><td>업무 영향, 데이터 분류</td></tr>
-<tr><td>보완 통제</td><td>WAF, 분할, 탐지가 이미 있는가</td></tr>
+<tr><td>보완 통제</td><td><a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a>, 분할, 탐지가 이미 있는가</td></tr>
 <tr><td>연쇄 가능성</td><td>다른 결함과 조합되는가</td></tr>
 </table></div>
 <p>원본의 예: <b>점수 7.5지만 인터넷 노출 결제 시스템에서 실제 악용 중인 취약점이, 점수 9.8지만 격리망 내부의 인증 필요 취약점보다 먼저입니다.</b> 실무에서는 조치 기한을 <b>위험 등급별 SLA</b>로 정하며(“실제 악용 + 인터넷 노출”은 긴급 경로), 구체적 숫자는 조직의 위험 수용 수준과 규제가 정합니다.</p>
@@ -513,7 +522,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p><b>원문 사례 — OT 환경 스캔이 유발한 공정 중단.</b> IT 취약점 스캐너를 생산 네트워크에 적용하자 일부 제어 장비가 비정상 패킷에 반응해 재시작되어 공정이 멈췄습니다. 패시브 식별과 수동 인벤토리로 전환하고, 분할과 단방향 게이트웨이를 주된 통제로 삼고, 패치는 공급자 승인과 유지보수 창구에 맞추는 별도 절차를 세웠습니다.</p>
 <p><b>원문 사례 — 원격 단말 패치 공백.</b> 원격 근무 전환 뒤 사내망에 연결되지 않는 단말의 패치율이 급락했습니다. 클라우드 기반 배포로 전환하고 조건부 접근으로 패치 수준 미달 단말의 접근을 제한했습니다.</p>
-<div class="box link"><p><span class="tag">연결</span>불변 인프라는 <a class="xr" href="D7.3.html">D7.3 구성 관리</a>의 6절, 책임 공유 모델은 <a class="xr" href="D6.1.html">D6.1 평가·테스트·감사 전략</a>의 4절, 기기 상태 기반 접근은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 5절(NAC)에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>불변 인프라는 <a class="xr" href="D7.3.html">D7.3 구성 관리</a>의 6절, 책임 공유 모델은 <a class="xr" href="D6.1.html">D6.1 평가·테스트·감사 전략</a>의 4절, 기기 상태 기반 접근은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 5절(<a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>)에서 다룹니다.</p></div>
 <div class="quiz" id="question-4"><div class="qh">원본 연습문제 · D7.8-Q08</div>
 <p>IT 취약점 스캐너를 생산 제어 네트워크에 적용했고 일부 제어기가 비정상 패킷에 반응해 재시작되어 공정이 중단되었다. 대신 무엇을 해야 하는가?</p><ol type="A"><li>생산 시간 중에 더 낮은 강도로 스캔을 반복한다.</li><li>공급자 개입 없이 사용 가능한 모든 패치를 즉시 적용한다.</li><li>패시브 식별과 수동 인벤토리를 사용하고 분할과 단방향 게이트웨이를 주된 통제로 삼으며 공급자가 승인한 유지보수 창구에 맞춰 패치한다.</li><li>제어 네트워크를 취약점 관리 범위에서 영구적으로 제외한다.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 C.</b> OT 환경은 가용성과 안전이 최우선이고 스캔 자체가 장애를 유발할 수 있다. 패시브 식별과 수동 인벤토리로 자산을 파악하고 분할과 단방향 게이트웨이로 도달 가능성을 줄이며 패치는 공급자 승인과 드문 유지보수 창구에 맞춰 별도 절차로 수행한다.</p><ul><li>A · 강도를 낮춰도 능동 스캔은 위험이 남는다.</li><li>B · 공급자 승인 없는 패치는 보증과 인증을 무효화할 수 있다.</li><li>D · 범위 제외는 통제 공백을 영구화한다.</li></ul><div class="src">원문 위치 · D7.8-Q08</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -544,7 +553,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>사고 대응</td><td>미조치 취약점이 침입 경로</td></tr>
 <tr><td>공급망</td><td>공급자 구성요소의 취약점. <b>SBOM</b>이 영향 범위 산정을 가능하게 함</td></tr>
 </table></div>
-<p><b>SBOM</b>(Software Bill of Materials)이 중요한 이유: 널리 쓰이는 라이브러리의 치명적 취약점이 공개될 때 <b>“우리가 그것을 쓰는지”를 몇 시간 안에 답할 수 있는가</b>가 대응 속도를 결정합니다.</p>
+<p><b>SBOM</b>(<a class="gt" href="../glossary.html#t-sbom" title="전체 용어집 — Software Bill of Materials · 소프트웨어 자재 명세서">Software Bill of Materials</a>)이 중요한 이유: 널리 쓰이는 라이브러리의 치명적 취약점이 공개될 때 <b>“우리가 그것을 쓰는지”를 몇 시간 안에 답할 수 있는가</b>가 대응 속도를 결정합니다.</p>
 <p><b>원문 사례 — SBOM 없이 맞은 라이브러리 취약점.</b> 조직이 “우리가 그것을 쓰는지” 확인하는 데 3주가 걸렸고 그 사이 일부 시스템이 악용되었습니다. 모든 앱의 빌드 파이프라인에 SBOM 생성을 넣고 중앙 저장소에서 구성요소 단위로 조회할 수 있게 했습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>의료기기 분야에서는 제조사가 제품의 SBOM을 제공하는 것이 규제 기관 제출 요구와 연결되어 논의되고 있습니다. 병원 쪽에서는 제조사 SBOM을 받아 자체 자산 인벤토리와 연결해 두면 신규 취약점 공개 때 영향 장비를 빠르게 찾을 수 있습니다. 구체적 제출 요건은 관할 규제를 직접 확인해야 하며 이 교재는 확인하지 않았습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>공급망 위험은 <a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a>, 외부 소프트웨어 구성요소의 보안 영향은 <a class="xr" href="D8.4.html">D8.4 도입 소프트웨어 평가</a>에서 다룹니다.</p></div>
@@ -588,17 +597,17 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>공급자 수정 사항의 획득·검증·배포·확인. 취약점 관리의 한 수단이다.</p>
 <h3 id="glossary-3"><span lang="en">CVE / CWE / CVSS — Common Vulnerabilities and Exposures / Common Weakness Enumeration / Common Vulnerability Scoring System</span> <span class="term-ko">· 공개 취약점 식별 / 약점 유형 분류 / 취약점 심각도 점수 체계</span></h3>
 <p>개별 취약점 식별자 / 결함 유형 분류 / 심각도 점수 체계.</p>
-<h3 id="glossary-4"><span lang="en">KEV (Known Exploited Vulnerabilities)</span> <span class="term-ko">· 실제 악용이 알려진 취약점</span></h3>
+<h3 id="glossary-4"><span lang="en">KEV (Known Exploited Vulnerabilities)</span> <span class="term-ko">· 실제 악용이 알려진 취약점</span> <a class="gt-more" href="../glossary.html#t-kev">용어집 ↗</a></h3>
 <p>실제 악용이 확인된 취약점 목록. 우선순위의 강력한 신호다.</p>
-<h3 id="glossary-5"><span lang="en">SCA (Software Composition Analysis)</span> <span class="term-ko">· 소프트웨어 구성 분석</span></h3>
+<h3 id="glossary-5"><span lang="en">SCA (Software Composition Analysis)</span> <span class="term-ko">· 소프트웨어 구성 분석</span> <a class="gt-more" href="../glossary.html#t-sca">용어집 ↗</a></h3>
 <p>애플리케이션 의존성의 알려진 취약점을 식별하는 분석.</p>
 <h3 id="glossary-6"><span lang="en">SBOM (Software Bill of Materials)</span> <span class="term-ko">· 소프트웨어 구성 명세서</span></h3>
 <p>소프트웨어 구성요소 목록. 영향 범위 산정 속도를 결정한다.</p>
-<h3 id="glossary-7"><span lang="en">Virtual Patching</span> <span class="term-ko">· 가상 패치</span></h3>
+<h3 id="glossary-7"><span lang="en">Virtual Patching</span> <span class="term-ko">· 가상 패치</span> <a class="gt-more" href="../glossary.html#t-virtual-patching">용어집 ↗</a></h3>
 <p>WAF 나 IPS 로 악용 트래픽을 차단해 패치 전까지 보호하는 방식.</p>
 <h3 id="glossary-8"><span lang="en">Out-of-band Patch</span> <span class="term-ko">· 긴급 패치</span></h3>
 <p>정규 주기 외에 긴급 배포하는 패치.</p>
-<h3 id="glossary-9"><span lang="en">Effective Patch Rate</span> <span class="term-ko">· 유효 적용률</span></h3>
+<h3 id="glossary-9"><span lang="en">Effective Patch Rate</span> <span class="term-ko">· 유효 적용률</span> <a class="gt-more" href="../glossary.html#t-effective-patch-rate">용어집 ↗</a></h3>
 <p>재부팅까지 완료되어 실제로 활성화된 적용 비율.</p>
 <h3 id="glossary-10"><span lang="en">EOL (End of Life)</span> <span class="term-ko">· 수명 종료</span></h3>
 <p>지원 종료. 패치가 더 이상 제공되지 않는 상태.</p>

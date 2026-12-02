@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D8.5">
@@ -379,9 +388,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D8.2.html">D8.2 개발 생태계 보안 통제</a> · <a class="xr" href="D8.3.html">D8.3 소프트웨어 보안 효과성</a></td><td>도구가 찾는 결함과 놓치는 결함, CWE 분류와 안전한 기본값 (1절, 3절)</td></tr>
-<tr><td><a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a> · <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a></td><td>참조 모니터와 완전한 중재, 객체 수준 인가(IDOR) (3절)</td></tr>
+<tr><td><a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a> · <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a></td><td>참조 모니터와 완전한 중재, 객체 수준 인가(<a class="gt" href="../glossary.html#t-idor" title="전체 용어집 — IDOR · 안전하지 않은 직접 객체 참조">IDOR</a>) (3절)</td></tr>
 <tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>세션 관리, 자격증명 저장, 사용자 열거 (4절)</td></tr>
-<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a> · <a class="xr" href="D7.5.html">D7.5 자원 보호</a></td><td>암호 선택과 교체 가능성, 서비스 간 mTLS (4절, 6절)</td></tr>
+<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a> · <a class="xr" href="D7.5.html">D7.5 자원 보호</a></td><td>암호 선택과 교체 가능성, 서비스 간 <a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a> (4절, 6절)</td></tr>
 <tr><td><a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a></td><td>오용 사례 테스트, 클라이언트 측 통제의 한계 (3절, 5절)</td></tr>
 <tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a> · <a class="xr" href="D7.3.html">D7.3 구성 관리</a> · <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a></td><td>PDP/PEP, 정책 코드와 자동 교정, 소프트웨어 정의 네트워킹 (9절)</td></tr>
 </table></div>
@@ -435,7 +444,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>수평·수직 권한 상승</li>
 <li><b>클라이언트 측 통제 의존</b>: UI에서 버튼을 숨기는 것은 통제가 아님</li>
 <li>다단계 흐름의 중간 단계 우회: 결제 확인을 건너뛰고 완료 단계를 직접 호출</li>
-<li><b>대량 할당</b>(mass assignment): 요청 본문 필드가 객체에 그대로 매핑되어 역할 필드까지 설정 가능</li>
+<li><b>대량 할당</b>(<a class="gt" href="../glossary.html#t-mass-assignment" title="전체 용어집 — Mass Assignment · 대량 할당">mass assignment</a>): 요청 본문 필드가 객체에 그대로 매핑되어 역할 필드까지 설정 가능</li>
 </ul>
 <p>대응: 모든 요청마다 <b>서버 측 인가 검증</b>(완전한 중재), <b>중앙 인가 계층</b>(엔드포인트마다 직접 구현하면 누락), <b>기본 거부</b>, <b>입력 바인딩 허용 목록</b>, 오용 사례 테스트와 수동 검토.</p>
 <div class="box add"><p><span class="tag">보충</span>화면에서 관리자 버튼을 숨기면 일반 사용자가 보는 인터페이스만 달라집니다. 요청은 여전히 서버로 직접 보낼 수 있으므로, 해당 작업을 처리하는 서버에서 주체·객체·동작을 근거로 허용 여부를 판단해야 접근 통제가 성립합니다.</p></div>
@@ -457,7 +466,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>오류</th><th>실천</th></tr>
 <tr><td>알고리즘·프로토콜 직접 구현</td><td><b>검증된 라이브러리</b>, 알고리즘과 모드를 직접 고르지 않아도 되는 고수준 API</td></tr>
-<tr><td>폐기된 알고리즘과 모드</td><td><b>교체 가능성(crypto agility)</b>을 고려한 설계</td></tr>
+<tr><td>폐기된 알고리즘과 모드</td><td><b>교체 가능성(<a class="gt" href="../glossary.html#t-crypto-agility" title="전체 용어집 — Crypto Agility · 알고리즘 교체 가능성">crypto agility</a>)</b>을 고려한 설계</td></tr>
 <tr><td>비암호학적 난수로 토큰·키 생성</td><td>암호학적 난수 생성기</td></tr>
 <tr><td>하드코딩된 키와 비밀</td><td>비밀은 금고에서</td></tr>
 <tr><td>초기화 벡터 재사용, 무결성 없는 암호화</td><td>인증 암호화(AEAD) 사용</td></tr>
@@ -469,8 +478,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>범주</th><th>원리</th><th>대응</th></tr>
 <tr><td><b>안전하지 않은 역직렬화</b></td><td>직렬화된 페이로드가 <b>생성될 타입과 상태를 지정</b>할 수 있어 코드 실행으로 이어짐</td><td>신뢰할 수 없는 입력은 역직렬화하지 않음, 데이터 전용 형식, 타입 허용 목록</td></tr>
-<tr><td><b>SSRF</b></td><td>앱이 사용자가 지정한 주소로 요청을 보냄. 클라우드에서 <b>메타데이터 서비스</b>로 자격증명 탈취</td><td>목적지 허용 목록, 내부 주소 범위 차단, 리다이렉트 추적 제한, 메타데이터 접근 통제</td></tr>
-<tr><td><b>경쟁 조건·TOCTOU</b></td><td>검사 시점과 사용 시점의 간격 — 동시 요청으로 중복 사용</td><td><b>원자적 연산</b>, 잠금, 트랜잭션 격리 수준, 멱등성 키</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-ssrf" title="전체 용어집 — SSRF · 서버 측 요청 위조">SSRF</a></b></td><td>앱이 사용자가 지정한 주소로 요청을 보냄. 클라우드에서 <b>메타데이터 서비스</b>로 자격증명 탈취</td><td>목적지 허용 목록, 내부 주소 범위 차단, 리다이렉트 추적 제한, 메타데이터 접근 통제</td></tr>
+<tr><td><b>경쟁 조건·<a class="gt" href="../glossary.html#t-toctou" title="전체 용어집 — TOCTOU · 검사 시점과 사용 시점">TOCTOU</a></b></td><td>검사 시점과 사용 시점의 간격 — 동시 요청으로 중복 사용</td><td><b>원자적 연산</b>, 잠금, 트랜잭션 격리 수준, 멱등성 키</td></tr>
 <tr><td>메모리 안전 결함</td><td>버퍼 오버플로, 해제 후 사용, 이중 해제, 정수 오버플로</td><td>메모리 안전 언어에서 대부분 제거</td></tr>
 <tr><td>오류 처리·정보 노출</td><td>상세 오류, <b>예외 시 인가 검사를 건너뛰는 경로</b>, 민감 정보 노출</td><td>사용자에게 일반 메시지·내부에 상세 기록, <b>fail-secure</b>, 예외 삼키기 금지</td></tr>
 <tr><td>비즈니스 논리 결함</td><td>할인 중복, 음수 수량, 금액 정합성, 단계 우회, 재시도 악용 — <b>명세를 알아야 찾음</b></td><td>오용 사례 테스트</td></tr>
@@ -541,7 +550,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>공식 개요에 명시된 항목입니다. <b>보안 정책과 통제를 소프트웨어로 정의하고 자동으로 집행</b>하는 접근입니다.</p>
 <div class="tw"><table>
 <tr><th>구성</th><th>설명</th></tr>
-<tr><td>정책 코드(policy as code)</td><td>정책을 코드로 표현해 자동 평가, 배포 전 차단</td></tr>
+<tr><td>정책 코드(<a class="gt" href="../glossary.html#t-policy-as-code" title="전체 용어집 — Policy as Code · 정책 코드">policy as code</a>)</td><td>정책을 코드로 표현해 자동 평가, 배포 전 차단</td></tr>
 <tr><td>코드형 인프라</td><td>보안 설정이 검토·버전 관리 대상</td></tr>
 <tr><td>소프트웨어 정의 네트워킹, 마이크로세그먼테이션</td><td>네트워크 정책을 소프트웨어로 정의</td></tr>
 <tr><td>중앙 정책 결정·분산 집행</td><td>PDP/PEP 구조</td></tr>
@@ -566,7 +575,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>㉠ 클라이언트에서 다른 사용자 주문 숨김 / ㉡ 로그만 추가 / ㉢ 문서에 폐기 표시 / ㉣ 개발자 교육 1회</li>
 <li>㉠ 중앙 인가 계층에서 객체 수준 인가 / ㉡ fail-secure로 바꾸고 린트 규칙으로 강제 / ㉢ API 인벤토리와 실제 비활성화 확인 / ㉣ 문맥 인식 자동 인코딩 기본값과 원시 출력 린트 경고</li>
 <li>㉠ 식별자를 난수로 변경 / ㉡ 예외를 삼켜 서비스 유지 / ㉢ 게이트웨이에서만 차단 / ㉣ 블랙리스트 필터 추가</li>
-<li>㉠ WAF 규칙 / ㉡ 재시도 횟수 증가 / ㉢ v1 속도 제한 / ㉣ 표준 문서 분량 확대</li>
+<li>㉠ <a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a> 규칙 / ㉡ 재시도 횟수 증가 / ㉢ v1 속도 제한 / ㉣ 표준 문서 분량 확대</li>
 </ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div>
 <p><b>정답 B.</b> ㉠ 객체 수준 인가는 서버의 중앙 계층에서 모든 요청마다(3절·6절). 식별자 난수화(C)는 추측만 어렵게 할 뿐 인가가 아닙니다. ㉡ 예외 시 허용은 심각한 결함 — fail-secure(5절). ㉢ 문서화되지 않은·구버전 엔드포인트가 공격 표면 — 인벤토리와 실제 비활성화(6절). 게이트웨이만 막으면 우회 경로가 남을 수 있습니다. ㉣ 문서로 존재하는 표준은 지켜지지 않음 — 안전한 기본값과 자동 강제(8절).</p>
@@ -585,7 +594,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>역직렬화(타입·상태를 공격자가 지정), SSRF(메타데이터 자격증명), <b>TOCTOU(원자적 연산·멱등성 키)</b>, 메모리 안전, <b>fail-secure</b>, 비즈니스 논리(명세 필요).</li>
 <li>API: 객체 수준 인가가 가장 흔함, <b>응답 최소화</b>, 바인딩 허용 목록, 속도 제한, <b>인벤토리·폐기</b>, 내부 API도 mTLS·토큰, 게이트웨이 우회 금지.</li>
 <li>입력 검증은 서버 측·허용 목록·<b>정규화 후</b>. 오류는 사용자에게 일반, 내부에 상세.</li>
-<li>소프트웨어 정의 보안: 정책 코드, IaC, SDN·마이크로세그먼테이션, PDP/PEP, 자동 교정. 가치는 일관성·확장성·검토·증거·사전 차단, <b>정책 코드 자체가 통제 대상</b>.</li>
+<li>소프트웨어 정의 보안: 정책 코드, IaC, <a class="gt" href="../glossary.html#t-sdn" title="전체 용어집 — SDN · 소프트웨어 정의 네트워킹">SDN</a>·마이크로세그먼테이션, PDP/PEP, 자동 교정. 가치는 일관성·확장성·검토·증거·사전 차단, <b>정책 코드 자체가 통제 대상</b>.</li>
 </ol>
 </div>
 <div class="src">원문 위치: D8.5.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
@@ -594,33 +603,33 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>소프트웨어 결함 유형 분류 체계. 근본 원인 분석과 패턴 식별에 쓰인다.</p>
 <h3 id="glossary-2"><span lang="en">Injection</span> <span class="term-ko">· 주입</span></h3>
 <p>데이터가 코드나 명령으로 해석되는 결함 범주.</p>
-<h3 id="glossary-3"><span lang="en">Parameterized Query</span> <span class="term-ko">· 파라미터화 질의</span></h3>
+<h3 id="glossary-3"><span lang="en">Parameterized Query</span> <span class="term-ko">· 파라미터화 질의</span> <a class="gt-more" href="../glossary.html#t-parameterized-query">용어집 ↗</a></h3>
 <p>질의 구조와 데이터를 분리해 주입을 근본적으로 막는 방식.</p>
-<h3 id="glossary-4"><span lang="en">Context-aware Encoding</span> <span class="term-ko">· 문맥 인식 인코딩</span></h3>
+<h3 id="glossary-4"><span lang="en">Context-aware Encoding</span> <span class="term-ko">· 문맥 인식 인코딩</span> <a class="gt-more" href="../glossary.html#t-context-aware-encoding">용어집 ↗</a></h3>
 <p>출력 위치에 맞는 인코딩을 자동 적용하는 방식.</p>
-<h3 id="glossary-5"><span lang="en">IDOR (Insecure Direct Object Reference)</span> <span class="term-ko">· 안전하지 않은 직접 객체 참조</span></h3>
+<h3 id="glossary-5"><span lang="en">IDOR (Insecure Direct Object Reference)</span> <span class="term-ko">· 안전하지 않은 직접 객체 참조</span> <a class="gt-more" href="../glossary.html#t-idor">용어집 ↗</a></h3>
 <p>객체 수준 인가 검증 누락으로 식별자 변경만으로 남의 자원에 접근하는 결함.</p>
-<h3 id="glossary-6"><span lang="en">Mass Assignment</span> <span class="term-ko">· 대량 할당</span></h3>
+<h3 id="glossary-6"><span lang="en">Mass Assignment</span> <span class="term-ko">· 대량 할당</span> <a class="gt-more" href="../glossary.html#t-mass-assignment">용어집 ↗</a></h3>
 <p>요청 필드가 객체에 그대로 바인딩되어 의도하지 않은 속성이 설정되는 결함.</p>
-<h3 id="glossary-7"><span lang="en">Session Fixation</span> <span class="term-ko">· 세션 고정</span></h3>
+<h3 id="glossary-7"><span lang="en">Session Fixation</span> <span class="term-ko">· 세션 고정</span> <a class="gt-more" href="../glossary.html#t-session-fixation">용어집 ↗</a></h3>
 <p>인증 후 세션 식별자를 재발급하지 않아 가로채기가 가능한 결함(D5.2 참조).</p>
-<h3 id="glossary-8"><span lang="en">Insecure Deserialization</span> <span class="term-ko">· 안전하지 않은 역직렬화</span></h3>
+<h3 id="glossary-8"><span lang="en">Insecure Deserialization</span> <span class="term-ko">· 안전하지 않은 역직렬화</span> <a class="gt-more" href="../glossary.html#t-insecure-deserialization">용어집 ↗</a></h3>
 <p>신뢰할 수 없는 직렬화 데이터 처리가 코드 실행으로 이어지는 결함.</p>
-<h3 id="glossary-9"><span lang="en">SSRF (Server-Side Request Forgery)</span> <span class="term-ko">· 서버 측 요청 위조</span></h3>
+<h3 id="glossary-9"><span lang="en">SSRF (Server-Side Request Forgery)</span> <span class="term-ko">· 서버 측 요청 위조</span> <a class="gt-more" href="../glossary.html#t-ssrf">용어집 ↗</a></h3>
 <p>애플리케이션이 사용자가 지정한 주소로 요청을 보내게 만드는 결함.</p>
-<h3 id="glossary-10"><span lang="en">TOCTOU (Time-of-Check to Time-of-Use)</span> <span class="term-ko">· 검사 시점과 사용 시점 사이의 경쟁 상태</span></h3>
+<h3 id="glossary-10"><span lang="en">TOCTOU (Time-of-Check to Time-of-Use)</span> <span class="term-ko">· 검사 시점과 사용 시점 사이의 경쟁 상태</span> <a class="gt-more" href="../glossary.html#t-toctou">용어집 ↗</a></h3>
 <p>검사 시점과 사용 시점의 간격을 악용하는 경쟁 조건.</p>
-<h3 id="glossary-11"><span lang="en">Excessive Data Exposure</span> <span class="term-ko">· 과도한 데이터 노출</span></h3>
+<h3 id="glossary-11"><span lang="en">Excessive Data Exposure</span> <span class="term-ko">· 과도한 데이터 노출</span> <a class="gt-more" href="../glossary.html#t-excessive-data-exposure">용어집 ↗</a></h3>
 <p>응답에 필요 이상의 필드를 담아 클라이언트가 걸러낼 것으로 가정하는 API 결함.</p>
 <h3 id="glossary-12"><span lang="en">Rate Limiting</span> <span class="term-ko">· 속도 제한</span></h3>
 <p>요청 빈도를 제한해 열거와 대입, 자원 소진을 막는 통제.</p>
-<h3 id="glossary-13"><span lang="en">Crypto Agility</span> <span class="term-ko">· 알고리즘 교체 가능성</span></h3>
+<h3 id="glossary-13"><span lang="en">Crypto Agility</span> <span class="term-ko">· 알고리즘 교체 가능성</span> <a class="gt-more" href="../glossary.html#t-crypto-agility">용어집 ↗</a></h3>
 <p>암호 알고리즘을 교체할 수 있게 설계하는 성질.</p>
-<h3 id="glossary-14"><span lang="en">Secure Defaults</span> <span class="term-ko">· 안전한 기본값</span></h3>
+<h3 id="glossary-14"><span lang="en">Secure Defaults</span> <span class="term-ko">· 안전한 기본값</span> <a class="gt-more" href="../glossary.html#t-secure-defaults">용어집 ↗</a></h3>
 <p>설정하지 않았을 때 안전한 쪽으로 동작하는 설계.</p>
-<h3 id="glossary-15"><span lang="en">Policy as Code</span> <span class="term-ko">· 정책 코드</span></h3>
+<h3 id="glossary-15"><span lang="en">Policy as Code</span> <span class="term-ko">· 정책 코드</span> <a class="gt-more" href="../glossary.html#t-policy-as-code">용어집 ↗</a></h3>
 <p>보안 정책을 코드로 표현해 자동 평가·집행하는 방식.</p>
-<h3 id="glossary-16"><span lang="en">Software-defined Security</span> <span class="term-ko">· 소프트웨어 정의 보안</span></h3>
+<h3 id="glossary-16"><span lang="en">Software-defined Security</span> <span class="term-ko">· 소프트웨어 정의 보안</span> <a class="gt-more" href="../glossary.html#t-software-defined-security">용어집 ↗</a></h3>
 <p>보안 정책과 통제를 소프트웨어로 정의하고 자동 집행하는 접근.</p>
 <div class="src">원문 위치 · D8.5.md §4 주요 용어 정리</div>
 </div></details>

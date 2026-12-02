@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.10">
@@ -461,7 +470,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>모바일 사이트</td><td>컨테이너·차량형 설비</td><td>가변</td></tr>
 <tr><td><b>상호 지원</b></td><td>다른 조직과 서로 수용 합의</td><td>가변 / 낮음 — <b>신뢰성 낮음</b></td></tr>
 </table></div>
-<p>상호 지원 협약의 한계: 상대 조직의 용량 부족, <b>동시 재해</b>, 기밀 유지, 구속력 약함. <b>구독형 복구 서비스</b>는 <b>용량 보장 계약(resource capacity agreement)</b>이 없으면 대규모 재해 시 선착순으로 설비가 소진됩니다.</p>
+<p>상호 지원 협약의 한계: 상대 조직의 용량 부족, <b>동시 재해</b>, 기밀 유지, 구속력 약함. <b>구독형 복구 서비스</b>는 <b>용량 보장 계약(<a class="gt" href="../glossary.html#t-resource-capacity-agreement" title="전체 용어집 — Resource Capacity Agreement · 용량 보장 계약">resource capacity agreement</a>)</b>이 없으면 대규모 재해 시 선착순으로 설비가 소진됩니다.</p>
 <p>원본의 경고: <b>“핫 사이트 계약이 있다”는 것이 “전환할 수 있다”를 의미하지 않는다.</b> 전환 절차가 시험되지 않았거나, 데이터 동기화 지연이 RPO를 초과하거나, 용량이 부족하면 작동하지 않습니다.</p>
 <p><b>원문 사례 — 상호 지원 협약의 실패.</b> 두 조직이 상호 지원 협약을 맺었지만 지역 재해로 양쪽이 동시에 영향받았고, 구속력도 없어 어느 쪽도 상대를 수용할 수 없었습니다.</p>
 <p><b>원문 사례 — 용량 보장 없는 복구 서비스.</b> 광역 재해 때 공급자 설비가 선착순으로 소진되어 설비를 확보하지 못했습니다. 보장 용량, 우선순위, 동시 발동 고객 수 상한을 계약에 명시했습니다.</p>
@@ -490,14 +499,14 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>용어</th><th>의미</th></tr>
 <tr><td><b>내결함성</b> Fault Tolerance</td><td>구성요소 고장에도 <b>중단 없이</b> 계속 동작(이중 전원, RAID)</td></tr>
-<tr><td><b>고가용성</b> High Availability</td><td>중단 시간 최소화. <b>짧은 전환은 허용</b>(클러스터 전환)</td></tr>
+<tr><td><b>고가용성</b> High <a class="gt" href="../glossary.html#t-availability" title="전체 용어집 — Availability · 가용성">Availability</a></td><td>중단 시간 최소화. <b>짧은 전환은 허용</b>(클러스터 전환)</td></tr>
 <tr><td><b>복원력</b> Resilience</td><td>장애·공격·부하 변동에 적응하고 회복. 우아한 성능 저하, 자동 복구, 부하 차단, 회로 차단기</td></tr>
 <tr><td>중복성 Redundancy</td><td>동일 기능의 여분 구성요소</td></tr>
 </table></div>
 <p>구현 수단: RAID(<b>백업이 아님</b>), 클러스터링, 로드밸런서와 상태 점검, 이중 전원·UPS·발전기, 서로 다른 통신사·물리 경로의 이중 회선, 무공유 설계와 상태 외부화, 자동 확장·복구, <b>저하 모드</b>(핵심 기능만 유지).</p>
 <p>원본은 <b>단일 실패점 식별이 복원력 설계의 출발점</b>이라고 말하며, 흔히 놓치는 지점으로 <b>인증 체계, DNS, 인증서 발급, 공유 스토리지, 관리 평면, 단일 담당자</b>를 듭니다.</p>
 <h3 id="s6-qos">QoS (Quality of Service)</h3>
-<p><b>제한된 자원을 중요도에 따라 배분</b>합니다. 대역폭 보장과 우선순위, 실시간 트래픽의 지연·지터 관리, 혼잡 시 무엇을 먼저 버리는가. 보안 관점에서 QoS는 <b>가용성 통제</b>이며, 서비스 거부나 재해 복구 때 제한된 회선으로 핵심 업무를 먼저 통과시킵니다. 트래픽 분류를 조작해 우선권을 얻을 수 있으면 통제가 무력화되므로 QoS 정책 자체도 보호 대상입니다.</p>
+<p><b>제한된 자원을 중요도에 따라 배분</b>합니다. 대역폭 보장과 우선순위, 실시간 트래픽의 지연·지터 관리, 혼잡 시 무엇을 먼저 버리는가. 보안 관점에서 <a class="gt" href="../glossary.html#t-qos" title="전체 용어집 — QoS · 서비스 품질">QoS</a>는 <b>가용성 통제</b>이며, 서비스 거부나 재해 복구 때 제한된 회선으로 핵심 업무를 먼저 통과시킵니다. 트래픽 분류를 조작해 우선권을 얻을 수 있으면 통제가 무력화되므로 QoS 정책 자체도 보호 대상입니다.</p>
 <h3 id="s6-ha">고가용성은 백업을 대체하지 않는다</h3>
 <div class="tw"><table>
 <tr><th>위협</th><th>고가용성·복제</th><th>백업</th></tr>
@@ -560,15 +569,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D7.10.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">MTD / MAD — Maximum Tolerable Downtime / Maximum Acceptable Downtime</span> <span class="term-ko">· 최대 허용 중단 시간</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">MTD / MAD — Maximum Tolerable Downtime / Maximum Acceptable Downtime</span> <span class="term-ko">· 최대 허용 중단 시간</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗ RTO / RPO / WRT / MTD</a> <a class="gt-more" href="../glossary.html#t-mtd">용어집 ↗ Maximum Tolerable Downtime</a></h3>
 <p>업무가 견딜 수 있는 최대 허용 중단 시간.</p>
-<h3 id="glossary-2"><span lang="en">RTO (Recovery Time Objective)</span> <span class="term-ko">· 목표 복구 시간</span></h3>
+<h3 id="glossary-2"><span lang="en">RTO (Recovery Time Objective)</span> <span class="term-ko">· 목표 복구 시간</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗</a></h3>
 <p>시스템을 복구해야 하는 목표 시간.</p>
-<h3 id="glossary-3"><span lang="en">WRT (Work Recovery Time)</span> <span class="term-ko">· 업무 정상화 시간</span></h3>
+<h3 id="glossary-3"><span lang="en">WRT (Work Recovery Time)</span> <span class="term-ko">· 업무 정상화 시간</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗</a></h3>
 <p>복구 후 업무를 정상화하는 데 필요한 시간. RTO + WRT ≤ MTD.</p>
-<h3 id="glossary-4"><span lang="en">RPO (Recovery Point Objective)</span> <span class="term-ko">· 목표 복구 시점</span></h3>
+<h3 id="glossary-4"><span lang="en">RPO (Recovery Point Objective)</span> <span class="term-ko">· 목표 복구 시점</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗</a></h3>
 <p>허용 가능한 데이터 손실 범위. 백업 주기가 결정한다.</p>
-<h3 id="glossary-5"><span lang="en">MTBF / MTTR — Mean Time Between Failures / Mean Time to Repair</span> <span class="term-ko">· 평균 고장 간격 / 평균 수리 시간</span></h3>
+<h3 id="glossary-5"><span lang="en">MTBF / MTTR — Mean Time Between Failures / Mean Time to Repair</span> <span class="term-ko">· 평균 고장 간격 / 평균 수리 시간</span> <a class="gt-more" href="../glossary.html#t-mttd-mttr">용어집 ↗ MTTD / MTTR</a> <a class="gt-more" href="../glossary.html#t-mtbf">용어집 ↗ Mean Time Between Failures</a></h3>
 <p>평균 고장 간격과 평균 수리 시간.</p>
 <h3 id="glossary-6"><span lang="en">Full / Incremental / Differential Backup</span> <span class="term-ko">· 전체 / 증분 / 차등 백업</span></h3>
 <p>전체 / 마지막 백업 이후 변경분 / 마지막 전체 이후 변경분 백업.</p>
@@ -578,31 +587,31 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>변경을 지속 기록해 RPO 를 0 에 가깝게 만드는 방식.</p>
 <h3 id="glossary-9"><span lang="en">Replication</span> <span class="term-ko">· 복제</span></h3>
 <p>데이터를 다른 위치에 동기 또는 비동기로 복사하는 것. 백업이 아니다.</p>
-<h3 id="glossary-10"><span lang="en">3-2-1 Rule</span> <span class="term-ko">· 3-2-1 백업 원칙</span></h3>
+<h3 id="glossary-10"><span lang="en">3-2-1 Rule</span> <span class="term-ko">· 3-2-1 백업 원칙</span> <a class="gt-more" href="../glossary.html#t-three-two-one-rule">용어집 ↗</a></h3>
 <p>사본 3개, 매체 2종, 그중 1개 오프사이트. 확장형은 3-2-1-1-0.</p>
-<h3 id="glossary-11"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span></h3>
+<h3 id="glossary-11"><span lang="en">Immutable Backup</span> <span class="term-ko">· 불변 백업</span> <a class="gt-more" href="../glossary.html#t-immutable-backup">용어집 ↗</a></h3>
 <p>일정 기간 수정·삭제가 불가능한 백업.</p>
 <h3 id="glossary-12"><span lang="en">Air-gapped Backup</span> <span class="term-ko">· 오프라인 백업</span></h3>
 <p>네트워크에서 분리된 백업 사본.</p>
-<h3 id="glossary-13"><span lang="en">Hot / Warm / Cold Site</span> <span class="term-ko">· 핫 / 웜 / 콜드 복구 사이트</span></h3>
+<h3 id="glossary-13"><span lang="en">Hot / Warm / Cold Site</span> <span class="term-ko">· 핫 / 웜 / 콜드 복구 사이트</span> <a class="gt-more" href="../glossary.html#t-hot-warm-cold-site">용어집 ↗</a></h3>
 <p>즉시 전환 가능 / 장비는 있고 데이터 복원 필요 / 공간과 전원만 있는 복구 사이트.</p>
-<h3 id="glossary-14"><span lang="en">Reciprocal Agreement</span> <span class="term-ko">· 상호 지원 협약</span></h3>
+<h3 id="glossary-14"><span lang="en">Reciprocal Agreement</span> <span class="term-ko">· 상호 지원 협약</span> <a class="gt-more" href="../glossary.html#t-reciprocal-agreement">용어집 ↗</a></h3>
 <p>다른 조직과 서로 수용하기로 한 합의. 저렴하나 신뢰성이 낮다.</p>
-<h3 id="glossary-15"><span lang="en">Resource Capacity Agreement</span> <span class="term-ko">· 용량 보장 계약</span></h3>
+<h3 id="glossary-15"><span lang="en">Resource Capacity Agreement</span> <span class="term-ko">· 용량 보장 계약</span> <a class="gt-more" href="../glossary.html#t-resource-capacity-agreement">용어집 ↗</a></h3>
 <p>복구 서비스 공급자가 설비 용량을 보장하는 약정.</p>
 <h3 id="glossary-16"><span lang="en">Active-Active / Active-Passive</span> <span class="term-ko">· 동시 가동 / 주 시스템과 대기 시스템</span></h3>
 <p>모든 사이트가 서비스하는 구성과 하나가 대기하는 구성.</p>
-<h3 id="glossary-17"><span lang="en">Fault Tolerance</span> <span class="term-ko">· 내결함성</span></h3>
+<h3 id="glossary-17"><span lang="en">Fault Tolerance</span> <span class="term-ko">· 내결함성</span> <a class="gt-more" href="../glossary.html#t-fault-tolerance-ha">용어집 ↗</a></h3>
 <p>구성요소 고장에도 중단 없이 동작하는 성질.</p>
-<h3 id="glossary-18"><span lang="en">High Availability</span> <span class="term-ko">· 고가용성</span></h3>
+<h3 id="glossary-18"><span lang="en">High Availability</span> <span class="term-ko">· 고가용성</span> <a class="gt-more" href="../glossary.html#t-fault-tolerance-ha">용어집 ↗</a></h3>
 <p>중단 시간을 최소화하는 설계. 짧은 전환을 허용한다.</p>
 <h3 id="glossary-19"><span lang="en">Resilience</span> <span class="term-ko">· 복원력</span></h3>
 <p>장애와 공격, 부하 변동에 적응하고 회복하는 능력.</p>
 <h3 id="glossary-20"><span lang="en">Graceful Degradation</span> <span class="term-ko">· 우아한 성능 저하</span></h3>
 <p>전면 중단 대신 핵심 기능만 유지하는 동작.</p>
-<h3 id="glossary-21"><span lang="en">QoS (Quality of Service)</span> <span class="term-ko">· 서비스 품질</span></h3>
+<h3 id="glossary-21"><span lang="en">QoS (Quality of Service)</span> <span class="term-ko">· 서비스 품질</span> <a class="gt-more" href="../glossary.html#t-qos">용어집 ↗</a></h3>
 <p>제한된 자원을 중요도에 따라 배분하는 통제.</p>
-<h3 id="glossary-22"><span lang="en">Single Point of Failure</span> <span class="term-ko">· 단일 실패점</span></h3>
+<h3 id="glossary-22"><span lang="en">Single Point of Failure</span> <span class="term-ko">· 단일 실패점</span> <a class="gt-more" href="../glossary.html#t-spof">용어집 ↗</a></h3>
 <p>하나가 멈추면 전체가 멈추는 지점.</p>
 <div class="src">원문 위치 · D7.10.md §4 주요 용어 정리</div>
 </div></details>

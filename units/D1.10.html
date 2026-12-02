@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.10">
@@ -378,7 +387,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td>STRIDE의 여섯 범주는 그 단원의 보안 속성을 뒤집은 것이다 (3절)</td></tr>
+<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td><a class="gt" href="../glossary.html#t-stride" title="전체 용어집 — STRIDE · 위협 분류 체계">STRIDE</a>의 여섯 범주는 그 단원의 보안 속성을 뒤집은 것이다 (3절)</td></tr>
 <tr><td><a class="xr" href="D1.9.html">D1.9 위험 관리</a></td><td>위협 모델링의 결과가 위험 평가의 ‘위협 식별’에 들어간다. 등급화는 위험 분석의 축소판이다 (1·4절)</td></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>위협 모델링을 안전한 설계 원칙의 첫 번째로 다룬다. 신뢰 경계와 제로 트러스트 (2절)</td></tr>
 <tr><td><a class="xr" href="D8.1.html">D8.1 SDLC 보안</a></td><td>개발 생애주기 안에서 위협 모델링이 놓이는 자리 (1절)</td></tr>
@@ -389,7 +398,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s1-why">왜 필요한가</h3>
 <p>구축이 끝난 뒤 발견한 설계 결함은 고치는 비용이 크게 뜁니다. 코드 한 줄의 실수는 그 줄을 고치면 되지만, “서버가 클라이언트가 보낸 값을 믿는다” 같은 구조의 문제는 여러 구성요소를 함께 바꿔야 합니다. 그런 문제를 도면 단계에서 찾으려는 것이 위협 모델링입니다.</p>
 <h3 id="s1-easy">쉬운 설명</h3>
-<p><b>위협 모델링(Threat Modeling)</b>은 시스템을 공격자의 관점에서 분석해 <b>무엇이 잘못될 수 있는지를 체계적으로 찾아내는</b> 활동입니다. 가장 중요한 원칙은 <b>설계 단계에서 수행한다</b>는 것입니다. 보안을 앞 단계로 옮기는 <b>shift left</b>의 대표적인 활동입니다.</p>
+<p><b>위협 모델링(<a class="gt" href="../glossary.html#t-threat-modeling" title="전체 용어집 — Threat Modeling · 위협 모델링">Threat Modeling</a>)</b>은 시스템을 공격자의 관점에서 분석해 <b>무엇이 잘못될 수 있는지를 체계적으로 찾아내는</b> 활동입니다. 가장 중요한 원칙은 <b>설계 단계에서 수행한다</b>는 것입니다. 보안을 앞 단계로 옮기는 <b><a class="gt" href="../glossary.html#t-shift-left" title="전체 용어집 — Shift Left · 왼쪽으로 이동">shift left</a></b>의 대표적인 활동입니다.</p>
 <p>위협 모델링은 네 가지 질문에 답합니다.</p>
 <ol class="steps">
 <li><b>무엇을 만들고 있는가</b> — 시스템 이해</li>
@@ -425,11 +434,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>프로세스 Process</td><td>데이터를 처리하는 구성요소</td><td>웹 서버, 인증 서비스</td></tr>
 <tr><td>데이터 저장소 Data Store</td><td>데이터가 머무는 곳</td><td>DB, 파일</td></tr>
 <tr><td>데이터 흐름 Data Flow</td><td>구성요소 사이의 이동</td><td>API 호출, 파일 전송</td></tr>
-<tr><td><b>신뢰 경계</b> Trust Boundary</td><td><b>신뢰 수준이 바뀌는 선</b></td><td>인터넷과 DMZ 사이, 애플리케이션과 DB 사이, 사용자 공간과 커널 공간 사이</td></tr>
+<tr><td><b>신뢰 경계</b> <a class="gt" href="../glossary.html#t-trust-boundary" title="전체 용어집 — Trust Boundary · 신뢰 경계">Trust Boundary</a></td><td><b>신뢰 수준이 바뀌는 선</b></td><td>인터넷과 <a class="gt" href="../glossary.html#t-dmz" title="전체 용어집 — DMZ · 비무장지대, 완충 구역">DMZ</a> 사이, 애플리케이션과 DB 사이, 사용자 공간과 커널 공간 사이</td></tr>
 </table></div>
 <p><b>위협은 신뢰 경계에서 집중적으로 발생합니다.</b> 원본은 경계를 정확히 그리는 것이 위협 식별의 절반이라고 말합니다.</p>
 <div class="box add"><p><span class="tag">보충</span>신뢰 경계를 쉽게 말하면 <b>“이 선을 넘어온 데이터는 그대로 믿으면 안 된다”</b>는 표시입니다. 경계 안쪽의 구성요소는 서로를 어느 정도 믿고 동작하지만, 경계를 넘어 들어오는 것은 누가 보냈는지(인증), 그럴 권한이 있는지(인가), 내용이 정상인지(입력 검증)를 확인해야 합니다. 1절 원문 사례가 이 경우입니다. 클라이언트와 서버 사이는 신뢰 경계인데, 서버가 경계를 넘어온 가맹점 식별자를 확인 없이 믿었습니다.</p></div>
-<p><b>원문 사례 — 신뢰 경계를 잘못 그린 경우.</b> 마이크로서비스 아키텍처에서 “내부망이니 안전하다”며 서비스 간 통신에 신뢰 경계를 긋지 않았습니다. 한 서비스가 침해되자 내부 서비스 전체를 인증 없이 호출할 수 있었습니다. <b>내부망 안에서도 신뢰 수준이 달라지는 서비스 간 접점은 신뢰 경계입니다.</b> 제로 트러스트가 요구하는 것이 이 지점이며, 서비스 간 상호 인증(mTLS)과 권한 검증이 필요합니다.</p>
+<p><b>원문 사례 — 신뢰 경계를 잘못 그린 경우.</b> 마이크로서비스 아키텍처에서 “내부망이니 안전하다”며 서비스 간 통신에 신뢰 경계를 긋지 않았습니다. 한 서비스가 침해되자 내부 서비스 전체를 인증 없이 호출할 수 있었습니다. <b>내부망 안에서도 신뢰 수준이 달라지는 서비스 간 접점은 신뢰 경계입니다.</b> 제로 트러스트가 요구하는 것이 이 지점이며, 서비스 간 상호 인증(<a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a>)과 권한 검증이 필요합니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>현장 장비의 원격 유지보수 기능을 DFD로 그려 봅니다. 서비스 엔지니어(외부 엔티티) → 원격 접속 게이트웨이(프로세스) → 장비의 유지보수 에이전트(프로세스) → 장비 설정 파일과 로그(데이터 저장소). 신뢰 경계는 적어도 세 곳에 있습니다. 엔지니어의 PC와 게이트웨이 사이(인터넷), 게이트웨이와 병원 네트워크 사이, 그리고 유지보수 에이전트와 장비의 측정 기능 사이입니다. 세 번째 경계는 빠뜨리기 쉽습니다. “같은 장비 안이니 한 덩어리”로 그리면, 유지보수 기능이 장악되었을 때 측정 기능까지 그대로 넘어가는 위협이 그림에 나타나지 않습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>신뢰 경계는 이름을 바꿔 여러 단원에 나옵니다. <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 제로 트러스트는 “네트워크 위치만으로 믿지 않는다”는 원칙으로 내부망에도 경계를 긋게 하고, 침해된 구성요소에서 옆으로 번지는 횡적 이동(lateral movement)을 줄이는 것이 목적입니다. <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>의 세그멘테이션은 경계를 네트워크에 실제로 만드는 방법이고, <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a>의 보호 링은 사용자 공간과 커널 공간의 경계를 운영체제가 강제하는 방식입니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서 평가 범위의 경계에 걸친 것(인터페이스, 공급자)이 빠지기 쉽다고 한 것과 같은 현상입니다.</p></div>
 <h3 id="s2-worked">데이터 흐름도에서 통제 시험으로 이어가기</h3>
@@ -457,14 +466,14 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>Microsoft가 만든 위협 <b>분류</b> 체계입니다. 여섯 범주의 머리글자를 딴 이름입니다.</p>
 <div class="tw"><table>
 <tr><th>위협</th><th>뜻</th><th>위반되는 속성</th><th>대응</th></tr>
-<tr><td><b>S</b>poofing</td><td>신원 위장</td><td>진정성</td><td>인증, MFA</td></tr>
+<tr><td><b>S</b>poofing</td><td>신원 위장</td><td>진정성</td><td>인증, <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a></td></tr>
 <tr><td><b>T</b>ampering</td><td>데이터 변조</td><td>무결성</td><td>해시, 서명</td></tr>
 <tr><td><b>R</b>epudiation</td><td>행위 부인</td><td>부인방지</td><td>로그, 디지털 서명</td></tr>
 <tr><td><b>I</b>nformation Disclosure</td><td>정보 노출</td><td>기밀성</td><td>암호화, 접근통제</td></tr>
 <tr><td><b>D</b>enial of Service</td><td>서비스 거부</td><td>가용성</td><td>이중화, 속도 제한</td></tr>
-<tr><td><b>E</b>levation of Privilege</td><td>권한 상승</td><td>인가</td><td>최소권한, 입력 검증</td></tr>
+<tr><td><b>E</b>levation of <a class="gt" href="../glossary.html#t-privilege-certification" title="전체 용어집 — Privilege · 특권">Privilege</a></td><td>권한 상승</td><td>인가</td><td>최소권한, 입력 검증</td></tr>
 </table></div>
-<div class="box link"><p><span class="tag">연결</span>이 표는 새로 외울 것이 아니라 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>를 뒤집은 것입니다. 그 단원의 5대 기둥(기밀성·무결성·가용성·진정성·부인방지)에 IAAA의 인가를 더한 여섯 속성이 있고, 각각을 깨는 위협에 이름을 붙이면 STRIDE가 됩니다. 대응 열도 그 단원의 대표 통제와 같습니다. 진정성에는 인증, 무결성에는 해시와 서명, 부인방지에는 로그와 디지털 서명. 그 단원의 DAD(노출·변조·파괴)가 CIA 세 개만 다루던 것을 여섯으로 넓힌 셈입니다. 권한 상승의 수직·수평 구분은 <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 표는 새로 외울 것이 아니라 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>를 뒤집은 것입니다. 그 단원의 5대 기둥(기밀성·무결성·가용성·진정성·부인방지)에 <a class="gt" href="../glossary.html#t-iaaa" title="전체 용어집 — IAAA · 식별·인증·인가·책임추적성">IAAA</a>의 인가를 더한 여섯 속성이 있고, 각각을 깨는 위협에 이름을 붙이면 STRIDE가 됩니다. 대응 열도 그 단원의 대표 통제와 같습니다. 진정성에는 인증, 무결성에는 해시와 서명, 부인방지에는 로그와 디지털 서명. 그 단원의 <a class="gt" href="../glossary.html#t-dad-model" title="전체 용어집 — DAD · 노출·변조·파괴">DAD</a>(노출·변조·파괴)가 CIA 세 개만 다루던 것을 여섯으로 넓힌 셈입니다. 권한 상승의 수직·수평 구분은 <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a>에서 다룹니다.</p></div>
 <h3 id="s3-how">작동 방식: 요소마다 대입한다</h3>
 <p>적용 방법은 <b>DFD의 각 요소에 STRIDE를 대입</b>하는 것입니다. 원본의 예: 데이터 흐름에는 Tampering·Information Disclosure·Denial of Service가, 프로세스에는 여섯 가지 모두가 적용될 수 있습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>요소별 대입(STRIDE-per-element)에서 흔히 쓰는 대응입니다. 원본에는 데이터 흐름과 프로세스만 있고, 나머지 두 줄은 일반적으로 알려진 내용을 더한 것입니다.</p>
@@ -492,7 +501,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>장비가 서버로 보내는 측정 데이터 전송 구간을 위협 모델링하고 있다. 다음 중 Tampering에 해당하는 위협과 그에 맞는 대응을 짝지은 것은?</p>
 <ol type="A">
 <li>공격자가 전송 중인 측정값을 가로채 읽는다 — 암호화</li>
-<li>공격자가 전송 중인 측정값을 다른 값으로 바꾼다 — 메시지 무결성 검증(서명 또는 MAC)</li>
+<li>공격자가 전송 중인 측정값을 다른 값으로 바꾼다 — 메시지 무결성 검증(서명 또는 <a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>)</li>
 <li>공격자가 가짜 장비로 서버에 데이터를 보낸다 — 장비 인증</li>
 <li>공격자가 대량의 요청으로 서버를 마비시킨다 — 속도 제한</li>
 </ol>
@@ -507,7 +516,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.10.md §3 STRIDE, §4 STRIDE, §7 사례 1 · 암기노트 K02 · 기존 문제 Q01 주제 · 연결: D1.2 전문</div>
 <h2 id="s4"><span class="n">4</span>DREAD: 위협에 등급을 매긴다</h2>
 <h3 id="s4-easy">쉬운 설명</h3>
-<p>STRIDE로 위협을 수십 개 찾았다면 무엇부터 막을지 정해야 합니다. DREAD는 식별된 위협의 <b>심각도를 점수화</b>하는 기법입니다.</p>
+<p>STRIDE로 위협을 수십 개 찾았다면 무엇부터 막을지 정해야 합니다. <a class="gt" href="../glossary.html#t-dread" title="전체 용어집 — DREAD · 위협 등급화 기법">DREAD</a>는 식별된 위협의 <b>심각도를 점수화</b>하는 기법입니다.</p>
 <div class="tw"><table>
 <tr><th>항목</th><th>묻는 것</th></tr>
 <tr><td><b>D</b>amage</td><td>피해 규모는</td></tr>
@@ -523,7 +532,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.10.md §3 DREAD, §4 DREAD, §5 첫 표 · 암기노트 K03 · 기존 문제 Q03 주제</div>
 <h2 id="s5"><span class="n">5</span>PASTA와 그 밖의 방법론</h2>
 <h3 id="s5-pasta">PASTA: 비즈니스 목표에서 출발하는 7단계</h3>
-<p><b>PASTA(Process for Attack Simulation and Threat Analysis)</b>는 비즈니스 목표에서 출발해 기술 위험으로 연결하는 <b>위험 중심(risk-centric)</b> 방법론입니다.</p>
+<p><b><a class="gt" href="../glossary.html#t-pasta" title="전체 용어집 — PASTA · 공격 시뮬레이션 및 위협 분석 프로세스">PASTA</a>(Process for Attack Simulation and Threat Analysis)</b>는 비즈니스 목표에서 출발해 기술 위험으로 연결하는 <b>위험 중심(risk-centric)</b> 방법론입니다.</p>
 <ol class="steps">
 <li>비즈니스 목표 정의</li>
 <li>기술 범위 정의</li>
@@ -538,7 +547,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>방법론</th><th>초점</th><th>한마디 (보충)</th></tr>
 <tr><td><b>Trike</b></td><td>위험 관리와 감사 관점. 요구사항 모델에서 출발해 <b>허용 가능한 위험 수준</b>을 명시한다</td><td>“어디까지 괜찮은가”를 먼저 정한다</td></tr>
-<tr><td><b>VAST</b> Visual, Agile, and Simple Threat modeling</td><td><b>확장성</b>. 애자일·데브옵스 환경에서 전사 적용을 목표로 한다</td><td>많은 팀이 빠르게 반복한다</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-vast" title="전체 용어집 — VAST · 시각적·애자일·단순 위협 모델링">VAST</a></b> Visual, Agile, and Simple Threat modeling</td><td><b>확장성</b>. 애자일·데브옵스 환경에서 전사 적용을 목표로 한다</td><td>많은 팀이 빠르게 반복한다</td></tr>
 <tr><td><b>OCTAVE</b></td><td>조직의 <b>운영 위험</b> 중심. 기술보다 조직·프로세스 관점</td><td>시스템이 아니라 조직을 본다</td></tr>
 <tr><td><b>공격 트리</b> Attack Tree</td><td>목표를 루트에 두고 달성 경로를 가지로 분해. AND/OR 노드로 표현</td><td>한 목표에 이르는 길을 모두 그린다</td></tr>
 <tr><td><b>NIST SP 800-154</b></td><td>데이터 중심 시스템 위협 모델링 지침</td><td>데이터를 따라간다</td></tr>
@@ -561,7 +570,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>이사회 보고 — DREAD / 개발 조직 — STRIDE</li>
 <li>이사회 보고 — PASTA / 개발 조직 — VAST</li>
 <li>이사회 보고 — VAST / 개발 조직 — PASTA</li>
-<li>이사회 보고 — Cyber Kill Chain / 개발 조직 — OCTAVE</li>
+<li>이사회 보고 — <a class="gt" href="../glossary.html#t-kill-chain" title="전체 용어집 — Cyber Kill Chain · 사이버 킬 체인">Cyber Kill Chain</a> / 개발 조직 — OCTAVE</li>
 </ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div>
 <p><b>정답 B.</b> PASTA는 비즈니스 목표에서 출발해 결과가 사업 영향으로 나오고, VAST는 애자일·데브옵스 환경에서의 확장성에 초점을 둡니다.</p>
@@ -607,13 +616,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box add"><p><span class="tag">보충</span>전술·기법·절차를 쉬운 말로 풀면 전술은 <b>왜</b>(공격자가 그 순간 이루려는 것, 예: 권한 유지), 기법은 <b>어떻게</b>(그 목적을 이루는 방법, 예: 예약 작업 등록), 절차는 <b>구체적으로 누가 어떤 도구와 명령으로</b>(특정 공격 그룹의 실제 수행 방식)입니다. 매트릭스의 열이 전술, 칸이 기법입니다. Kill Chain이 지도 위의 큰 길이라면 ATT&amp;CK는 골목까지 적힌 상세 지도에 가깝지만, 이 비유는 한계가 있습니다. ATT&amp;CK의 전술은 순서대로 일어나지 않을 수 있고, 한 공격이 같은 전술을 여러 번 오갑니다.</p></div>
 <h3 id="s6-dia">Diamond Model</h3>
 <p>침해를 <b>적대자(Adversary), 역량(Capability), 인프라(Infrastructure), 피해자(Victim)</b> 네 꼭짓점의 관계로 분석합니다. 위협 인텔리전스 분석에 쓰입니다.</p>
-<div class="box link"><p><span class="tag">연결</span>세 모델은 운영 단원에서 실제로 쓰입니다. <a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a>의 침해 공격 시뮬레이션(BAS)은 ATT&amp;CK의 기법을 실제로 실행해 탐지되는지 확인하고, <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>의 탐지 규칙과 위협 헌팅이 ATT&amp;CK를 기준으로 삼습니다. 위 사례 표의 통제(메일 필터링, 샌드박스, EDR, 아웃바운드 필터링)는 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>의 탐지·예방 수단입니다. Kill Chain이 다루지 못하는 내부자는 <a class="xr" href="D1.8.html">D1.8 인적 보안</a>, 횡적 이동을 줄이는 설계는 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>세 모델은 운영 단원에서 실제로 쓰입니다. <a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a>의 침해 공격 시뮬레이션(<a class="gt" href="../glossary.html#t-bas" title="전체 용어집 — BAS · 침해 공격 시뮬레이션">BAS</a>)은 ATT&amp;CK의 기법을 실제로 실행해 탐지되는지 확인하고, <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>의 탐지 규칙과 위협 헌팅이 ATT&amp;CK를 기준으로 삼습니다. 위 사례 표의 통제(메일 필터링, 샌드박스, EDR, 아웃바운드 필터링)는 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>의 탐지·예방 수단입니다. Kill Chain이 다루지 못하는 내부자는 <a class="xr" href="D1.8.html">D1.8 인적 보안</a>, 횡적 이동을 줄이는 설계는 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-4">
 <div class="qh">이해 확인 4 · 자작 상황 문제</div>
 <p>보안 운영팀이 “현재의 탐지 규칙이 공격자가 실제로 쓰는 방법 중 무엇을 놓치고 있는지”를 체계적으로 점검하려 한다. 가장 적합한 도구와 그 이유는?</p>
 <ol type="A">
 <li>Cyber Kill Chain — 공격을 7단계로 나누므로 가장 상세하다.</li>
-<li>MITRE ATT&amp;CK — 실제 관측된 기법의 매트릭스이므로 탐지되는 기법과 안 되는 기법을 칸별로 대조할 수 있다.</li>
+<li><a class="gt" href="../glossary.html#t-mitre-attack" title="전체 용어집 — MITRE ATT&amp;CK · 공격 전술·기법 지식 베이스">MITRE ATT&amp;CK</a> — 실제 관측된 기법의 매트릭스이므로 탐지되는 기법과 안 되는 기법을 칸별로 대조할 수 있다.</li>
 <li>DREAD — 위협에 점수를 매기므로 놓친 것을 찾을 수 있다.</li>
 <li>STRIDE — 여섯 범주로 나누므로 빠짐없이 점검할 수 있다.</li>
 </ol>
@@ -628,12 +637,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s7"><span class="n">7</span>위협 정보의 활용: IoC와 TTP</h2>
 <ul>
 <li><b>위협 인텔리전스(Threat Intelligence)</b> — 외부 피드로 현재 활동 중인 위협을 파악한다</li>
-<li><b>위협 헌팅(Threat Hunting)</b> — 알림을 기다리지 않고 가설을 세워 능동적으로 찾는다</li>
+<li><b>위협 헌팅(<a class="gt" href="../glossary.html#t-threat-hunting" title="전체 용어집 — Threat Hunting · 위협 헌팅">Threat Hunting</a>)</b> — 알림을 기다리지 않고 가설을 세워 능동적으로 찾는다</li>
 </ul>
 <div class="tw"><table>
 <tr><th>지표</th><th>뜻</th><th>공격자가 바꾸기</th><th>탐지 수명</th></tr>
-<tr><td><b>IoC</b> Indicator of Compromise 침해 지표</td><td>IP, 도메인, 파일 해시 등 침해를 나타내는 구체적 흔적</td><td>쉬움</td><td>짧음</td></tr>
-<tr><td><b>TTP</b> Tactics, Techniques, and Procedures</td><td>공격자의 전술·기법·절차</td><td>어려움</td><td><b>김</b></td></tr>
+<tr><td><b>IoC</b> <a class="gt" href="../glossary.html#t-ioc" title="전체 용어집 — Indicator of Compromise · 침해 지표">Indicator of Compromise</a> 침해 지표</td><td>IP, 도메인, 파일 해시 등 침해를 나타내는 구체적 흔적</td><td>쉬움</td><td>짧음</td></tr>
+<tr><td><b>TTP</b> <a class="gt" href="../glossary.html#t-ttp" title="전체 용어집 — Tactics, Techniques, and Procedures · 전술·기법·절차">Tactics, Techniques, and Procedures</a></td><td>공격자의 전술·기법·절차</td><td>어려움</td><td><b>김</b></td></tr>
 </table></div>
 <p><b>원문 사례 — IoC만 차단하다 재감염.</b> 침해 대응에서 악성 IP와 파일 해시를 차단했으나 2주 뒤 같은 공격자에게 다시 침해되었습니다. 공격자는 인프라만 바꾸고 같은 기법을 썼습니다. ATT&amp;CK 기준으로 사용된 기법을 탐지 규칙으로 만들자 재시도가 즉시 탐지되었습니다. 원본의 요약: <b>IoC는 소모품, TTP는 자산</b>입니다.</p>
 <div class="box add"><p><span class="tag">보충</span>왜 그런지는 공격자의 비용으로 이해하면 됩니다. 서버 주소를 바꾸거나 파일을 다시 컴파일해 해시를 바꾸는 것은 몇 분이면 됩니다. 하지만 일하는 방식, 즉 어떤 경로로 들어와 어떤 도구로 권한을 올리고 어떻게 자료를 빼내는지를 바꾸려면 새로 배우고 도구를 새로 만들어야 합니다. 방어자는 공격자가 바꾸기 비싼 것을 탐지 기준으로 삼아야 오래 씁니다. 그렇다고 IoC가 쓸모없는 것은 아닙니다. 지금 진행 중인 침해를 빠르게 확인하고 차단하는 데는 IoC가 가장 빠릅니다.</p></div>
@@ -702,33 +711,33 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.10.md §8 CISSP 시험 관점, §9 핵심 암기 요약(12항목). 원본의 “가장 자주 나온다 / 반드시 외운다 / 오답”류의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 OWASP Threat Modeling(애플리케이션 보안 관점의 실무 지침)은 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div>
-<h3 id="glossary-1"><span lang="en">Threat Modeling</span> <span class="term-ko">· 위협 모델링</span></h3>
+<h3 id="glossary-1"><span lang="en">Threat Modeling</span> <span class="term-ko">· 위협 모델링</span> <a class="gt-more" href="../glossary.html#t-threat-modeling">용어집 ↗</a></h3>
 <p>시스템을 공격자 관점에서 분석해 위협을 체계적으로 도출하는 활동. 설계 단계에 수행한다.</p>
 <h3 id="glossary-2"><span lang="en">DFD — Data Flow Diagram</span> <span class="term-ko">· 데이터 흐름도</span></h3>
 <p>외부 엔티티, 프로세스, 데이터 저장소, 데이터 흐름, 신뢰 경계로 시스템을 표현한 도식.</p>
-<h3 id="glossary-3"><span lang="en">Trust Boundary</span> <span class="term-ko">· 신뢰 경계</span></h3>
+<h3 id="glossary-3"><span lang="en">Trust Boundary</span> <span class="term-ko">· 신뢰 경계</span> <a class="gt-more" href="../glossary.html#t-trust-boundary">용어집 ↗</a></h3>
 <p>신뢰 수준이 바뀌는 선. 위협이 집중적으로 발생하는 지점이다.</p>
-<h3 id="glossary-4"><span lang="en">STRIDE</span> <span class="term-ko">· 위협을 여섯 범주로 분류하는 모델</span></h3>
+<h3 id="glossary-4"><span lang="en">STRIDE</span> <span class="term-ko">· 위협을 여섯 범주로 분류하는 모델</span> <a class="gt-more" href="../glossary.html#t-stride">용어집 ↗</a></h3>
 <p>Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege. 위협을 6개 범주로 분류한다.</p>
-<h3 id="glossary-5"><span lang="en">DREAD</span> <span class="term-ko">· 위협의 상대적 심각도를 평가하는 모델</span></h3>
+<h3 id="glossary-5"><span lang="en">DREAD</span> <span class="term-ko">· 위협의 상대적 심각도를 평가하는 모델</span> <a class="gt-more" href="../glossary.html#t-dread">용어집 ↗</a></h3>
 <p>Damage, Reproducibility, Exploitability, Affected users, Discoverability. 위협의 심각도를 점수화한다.</p>
-<h3 id="glossary-6"><span lang="en">PASTA — Process for Attack Simulation and Threat Analysis</span> <span class="term-ko">· 위험 중심 위협 모델링 방법론</span></h3>
+<h3 id="glossary-6"><span lang="en">PASTA — Process for Attack Simulation and Threat Analysis</span> <span class="term-ko">· 위험 중심 위협 모델링 방법론</span> <a class="gt-more" href="../glossary.html#t-pasta">용어집 ↗</a></h3>
 <p>비즈니스 목표에서 출발하는 7단계 위험 중심 위협 모델링 방법론.</p>
 <h3 id="glossary-7"><span lang="en">Trike</span> <span class="term-ko">· 위험과 허용 작업 중심의 위협 모델링 방법론</span></h3>
 <p>허용 가능한 위험 수준을 명시하는 위험 관리·감사 관점의 방법론.</p>
-<h3 id="glossary-8"><span lang="en">VAST — Visual, Agile, and Simple Threat Modeling</span> <span class="term-ko">· 시각화·자동화·확장형 위협 모델링</span></h3>
+<h3 id="glossary-8"><span lang="en">VAST — Visual, Agile, and Simple Threat Modeling</span> <span class="term-ko">· 시각화·자동화·확장형 위협 모델링</span> <a class="gt-more" href="../glossary.html#t-vast">용어집 ↗</a></h3>
 <p>확장성에 초점을 둔 방법론. 애자일·데브옵스 환경의 전사 적용을 목표로 한다.</p>
 <h3 id="glossary-9"><span lang="en">Attack Tree</span> <span class="term-ko">· 공격 트리</span></h3>
 <p>공격 목표를 루트에 두고 달성 경로를 AND/OR 노드로 분해한 트리.</p>
-<h3 id="glossary-10"><span lang="en">Cyber Kill Chain</span> <span class="term-ko">· 사이버 공격 단계 모델</span></h3>
+<h3 id="glossary-10"><span lang="en">Cyber Kill Chain</span> <span class="term-ko">· 사이버 공격 단계 모델</span> <a class="gt-more" href="../glossary.html#t-kill-chain">용어집 ↗</a></h3>
 <p>정찰-무기화-전달-악용-설치-C2-목표실행 7단계 공격 수명주기 모델.</p>
-<h3 id="glossary-11"><span lang="en">MITRE ATT&amp;CK</span> <span class="term-ko">· 공격 전술·기법 지식 기반</span></h3>
+<h3 id="glossary-11"><span lang="en">MITRE ATT&amp;CK</span> <span class="term-ko">· 공격 전술·기법 지식 기반</span> <a class="gt-more" href="../glossary.html#t-mitre-attack">용어집 ↗</a></h3>
 <p>실제 관측된 공격자의 전술·기법·절차를 정리한 지식 베이스. 탐지 갭 분석에 쓰인다.</p>
 <h3 id="glossary-12"><span lang="en">Diamond Model</span> <span class="term-ko">· 다이아몬드 침해 분석 모델</span></h3>
 <p>적대자·역량·인프라·피해자 네 요소의 관계로 침해를 분석하는 모델.</p>
-<h3 id="glossary-13"><span lang="en">IoC — Indicator of Compromise</span> <span class="term-ko">· 침해 지표</span></h3>
+<h3 id="glossary-13"><span lang="en">IoC — Indicator of Compromise</span> <span class="term-ko">· 침해 지표</span> <a class="gt-more" href="../glossary.html#t-ioc-ttp">용어집 ↗ IOC / TTP</a> <a class="gt-more" href="../glossary.html#t-ioc">용어집 ↗ Indicator of Compromise</a></h3>
 <p>IP, 도메인, 파일 해시 등 침해를 나타내는 구체적 흔적. 쉽게 변경된다.</p>
-<h3 id="glossary-14"><span lang="en">TTP — Tactics, Techniques, and Procedures</span> <span class="term-ko">· 전술·기법·절차</span></h3>
+<h3 id="glossary-14"><span lang="en">TTP — Tactics, Techniques, and Procedures</span> <span class="term-ko">· 전술·기법·절차</span> <a class="gt-more" href="../glossary.html#t-ioc-ttp">용어집 ↗ IOC / TTP</a> <a class="gt-more" href="../glossary.html#t-ttp">용어집 ↗ Tactics, Techniques, and Procedures</a></h3>
 <p>공격자의 전술·기법·절차. 변경이 어려워 탐지 가치가 오래 유지된다.</p>
 <div class="src">원문 위치 · D1.10.md §4 주요 용어 정리</div></div></details>
 <section class="question-list" aria-labelledby="questions"><h2 id="questions">연습문제 6개</h2><p>문항을 선택하면 본문의 지문과 해설로 이동합니다.</p><ol><li><a href="#question-1">한 팀이 새 서비스의 위협 모델링을 시작하려 한다. 팀원 한 명이 “바로 위협 목록부터 브레인스토밍하자”고 제안했다. 그보다 먼저 해야 할 작업으로 가장 적절한 것은?</a></li>

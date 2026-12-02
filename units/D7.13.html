@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.13">
@@ -413,7 +422,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>업무 프로세스 목록과 중요도</td><td>무엇이 중요한가</td></tr>
 <tr><td>중단 영향</td><td>시간 경과에 따른 재무·운영·법적·평판 영향</td></tr>
 <tr><td><b>MTD</b>, <b>RTO / RPO</b></td><td>허용 중단 시간과 복구 목표</td></tr>
-<tr><td><b>MBCO</b></td><td>중단 중 유지해야 하는 <b>최소 업무 수준</b></td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-mbco" title="전체 용어집 — MBCO · 최소 업무 연속성 목표">MBCO</a></b></td><td>중단 중 유지해야 하는 <b>최소 업무 수준</b></td></tr>
 <tr><td><b>의존성 지도</b></td><td>IT 시스템, 공급자, 인력, 설비, 데이터, 다른 내부 프로세스</td></tr>
 <tr><td><b>피크 시점</b></td><td>결산, 성수기, 급여일</td></tr>
 <tr><td>수동 대체 가능성</td><td>IT 없이 일정 기간 수행 가능한가</td></tr>
@@ -457,7 +466,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>보험은 <b>재무 영향을 이전하지만 업무를 재개시키지는 않습니다.</b> 사이버 보험은 보장 범위, 면책 사유, 통지 기한, 사전 승인 요구를 확인해야 하며, <b>보안 통제 미비가 면책 사유가 되는 조항</b>이 흔합니다. <b>보험은 통제를 대체하지 않습니다.</b></p>
 <p><b>원문 사례 — 수동 대체 절차 없이 설계된 BC.</b> IT 복구만 연속성 수단으로 삼아, RTO 8시간 동안 업무가 전면 정지하고 고객 주문을 받을 방법이 없었습니다. 핵심 업무에 종이 양식과 오프라인 처리 절차를 준비하고, 훈련에서 처리량(평시 대비 약 25%)을 측정해 현실적 기대치를 세웠습니다.</p>
 <p><b>원문 사례 — 공급자 BC를 확인하지 않은 경우.</b> 지역 재해에서 핵심 물류 공급자가 함께 영향받아 조직의 복구와 무관하게 출하가 불가능했습니다. 공급자 BC 확인을 계약 요건으로 넣고, 복수 공급자와 대체 조달 경로를 확보하고, 공급자를 훈련에 참여시켰습니다.</p>
-<p><b>원문 사례 — 사이버 보험 면책 조항.</b> 랜섬웨어 피해 후 청구했지만, 약관상 요구된 통제(MFA 전면 적용, 백업 분리)가 미비해 상당 부분이 면책 처리되었고 72시간 통지 기한을 넘긴 항목도 있었습니다.</p>
+<p><b>원문 사례 — 사이버 보험 면책 조항.</b> 랜섬웨어 피해 후 청구했지만, 약관상 요구된 통제(<a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 전면 적용, 백업 분리)가 미비해 상당 부분이 면책 처리되었고 72시간 통지 기한을 넘긴 항목도 있었습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>한 장소를 쓸 수 없는 상황에서 시스템 자체는 정상일 수 있습니다. 정산 앱을 대체 사이트에서 살릴 수 있어도 주문 증빙이 접근 불가 건물에 있고 승인 담당자도 같은 곳에 모여 있다면 RTO를 맞춰도 업무는 계속되지 않습니다. 기술 장애와 장소·인력 장애를 가정한 절차를 각각 만들어 두면 상황에 맞는 문서를 찾기 쉽습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>위험 이전은 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>, 공급자 관리는 <a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a>, 인력 계획은 <a class="xr" href="D7.11.html">D7.11 재해 복구 프로세스</a>의 3절에서 다룹니다.</p></div>
 <div class="quiz" id="question-3"><div class="qh">원본 연습문제 · D7.13-Q08</div>
@@ -566,15 +575,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>업무 지속 전반을 다루는 계획. DRP 를 포함한다.</p>
 <h3 id="glossary-3"><span lang="en">BIA (Business Impact Analysis)</span> <span class="term-ko">· 업무영향분석</span></h3>
 <p>업무 중단의 영향을 분석해 우선순위와 복구 목표를 도출하는 활동.</p>
-<h3 id="glossary-4"><span lang="en">MTD (Maximum Tolerable Downtime)</span> <span class="term-ko">· 최대 허용 중단 시간</span></h3>
+<h3 id="glossary-4"><span lang="en">MTD (Maximum Tolerable Downtime)</span> <span class="term-ko">· 최대 허용 중단 시간</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗</a></h3>
 <p>업무가 견딜 수 있는 최대 허용 중단 시간.</p>
-<h3 id="glossary-5"><span lang="en">MBCO (Minimum Business Continuity Objective)</span> <span class="term-ko">· 최소 업무연속성 목표</span></h3>
+<h3 id="glossary-5"><span lang="en">MBCO (Minimum Business Continuity Objective)</span> <span class="term-ko">· 최소 업무연속성 목표</span> <a class="gt-more" href="../glossary.html#t-mbco">용어집 ↗</a></h3>
 <p>중단 중 유지해야 하는 최소 업무 수준.</p>
-<h3 id="glossary-6"><span lang="en">RTO / RPO / WRT — Recovery Time Objective / Recovery Point Objective / Work Recovery Time</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점 / 업무 정상화 시간</span></h3>
+<h3 id="glossary-6"><span lang="en">RTO / RPO / WRT — Recovery Time Objective / Recovery Point Objective / Work Recovery Time</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점 / 업무 정상화 시간</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗ RTO / RPO / WRT / MTD</a> <a class="gt-more" href="../glossary.html#t-rto">용어집 ↗ Recovery Time Objective</a> <a class="gt-more" href="../glossary.html#t-rpo">용어집 ↗ Recovery Point Objective</a></h3>
 <p>복구 목표 시간 / 복구 목표 시점 / 업무 정상화 시간(D7.10 참조).</p>
 <h3 id="glossary-7"><span lang="en">Dependency Map</span> <span class="term-ko">· 의존성 지도</span></h3>
 <p>업무가 의존하는 시스템, 공급자, 인력, 설비, 데이터의 관계도.</p>
-<h3 id="glossary-8"><span lang="en">Manual Workaround</span> <span class="term-ko">· 수동 대체 절차</span></h3>
+<h3 id="glossary-8"><span lang="en">Manual Workaround</span> <span class="term-ko">· 수동 대체 절차</span> <a class="gt-more" href="../glossary.html#t-manual-workaround">용어집 ↗</a></h3>
 <p>IT 없이 일정 기간 업무를 수행하는 대체 방법.</p>
 <h3 id="glossary-9"><span lang="en">Cross-training</span> <span class="term-ko">· 교차 훈련</span></h3>
 <p>한 사람이 여러 업무를 수행할 수 있게 하는 인력 대비 수단.</p>

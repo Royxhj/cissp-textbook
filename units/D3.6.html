@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.6">
@@ -384,7 +393,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>이 단원의 알고리즘과 모드를 노리는 공격 (4절, 7절)</td></tr>
 <tr><td><a class="xr" href="D1.8.html">D1.8 인적 보안</a></td><td>지식 분할·이중 통제는 D1.8의 직무 분리·이중 통제와 같은 원리 (9절)</td></tr>
 <tr><td><a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a> · <a class="xr" href="D2.5.html">D2.5 자산 보존 (EOL·EOS)</a></td><td>암호 소거(키 파기), 장기 보존 데이터의 키 보존 (9절)</td></tr>
-<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>TLS·VPN의 하이브리드 구조, 인증서 기반 인증 (6절, 10절)</td></tr>
+<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td><a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a>·VPN의 하이브리드 구조, 인증서 기반 인증 (6절, 10절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>암호가 주는 것과 주지 않는 것</h2>
 <p>암호는 <b>기밀성·무결성·진정성·부인방지</b>를 제공하는 수단이며, <b>가용성은 제공하지 않습니다.</b> 오히려 키를 잃으면 데이터를 쓸 수 없게 되므로 가용성을 해칠 수도 있습니다.</p>
@@ -415,7 +424,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>특징</th><th>내용</th></tr>
 <tr><td>속도</td><td><b>빠름</b> — 대량 데이터 암호화에 적합</td></tr>
-<tr><td>제공</td><td>기밀성, (MAC와 결합하면) 무결성·진정성</td></tr>
+<tr><td>제공</td><td>기밀성, (<a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>와 결합하면) 무결성·진정성</td></tr>
 <tr><td><b>제공하지 않음</b></td><td><b>부인방지</b> — 같은 키를 둘이 가지므로 누가 만들었는지 제3자에게 증명할 수 없다</td></tr>
 <tr><td>과제</td><td><b>키 분배와 키 개수</b></td></tr>
 </table></div>
@@ -514,10 +523,10 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <p>TLS가 바로 이 구조입니다. 비대칭의 키 분배 해결과 대칭의 속도를 함께 취합니다.</p>
 <h3 id="s6-pfs">완전 순방향 비밀성 (PFS)</h3>
-<p><b>PFS(Perfect Forward Secrecy)</b>는 세션마다 <b>임시(ephemeral) 키 쌍</b>을 써서, 장기 개인키가 나중에 유출되어도 <b>과거 세션을 복호화할 수 없게</b> 합니다. <b>DHE, ECDHE</b>가 이를 제공합니다. 정적 RSA 키 교환은 PFS를 제공하지 않아, 개인키가 유출되면 저장해 둔 과거 트래픽이 모두 복호화됩니다. 원본은 이것이 <b>“지금 수집하고 나중에 복호화한다(harvest now, decrypt later)”</b> 공격에 대한 방어이기도 하다고 설명합니다.</p>
+<p><b>PFS(<a class="gt" href="../glossary.html#t-pfs" title="전체 용어집 — Perfect Forward Secrecy · 완전 순방향 비밀성">Perfect Forward Secrecy</a>)</b>는 세션마다 <b>임시(ephemeral) 키 쌍</b>을 써서, 장기 개인키가 나중에 유출되어도 <b>과거 세션을 복호화할 수 없게</b> 합니다. <b>DHE, ECDHE</b>가 이를 제공합니다. 정적 RSA 키 교환은 PFS를 제공하지 않아, 개인키가 유출되면 저장해 둔 과거 트래픽이 모두 복호화됩니다. 원본은 이것이 <b>“지금 수집하고 나중에 복호화한다(harvest now, decrypt later)”</b> 공격에 대한 방어이기도 하다고 설명합니다.</p>
 <p><b>원문 사례 — PFS가 없어 과거 트래픽이 복호화된 경우.</b> 서버 개인키가 유출되자 공격자는 수년간 모아 둔 암호화 트래픽을 모두 복호화했습니다. 정적 RSA 키 교환이라 세션키가 서버 개인키로 보호되고 있었기 때문입니다. ECDHE 기반 PFS를 적용한 뒤로는 장기 키가 유출되어도 과거 세션을 풀 수 없게 되었습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>차이는 “세션키를 무엇으로 감쌌는가”입니다. 정적 RSA에서는 세션키를 서버의 장기 공개키로 암호화해 보내므로, 그 장기 개인키가 모든 과거 세션키의 열쇠가 됩니다. ECDHE에서는 양쪽이 세션마다 새 임시 키로 세션키를 합의하고 끝나면 버리므로, 장기 키는 “상대가 진짜 서버인가”를 확인하는 서명에만 쓰입니다. 장기 키가 털려도 과거의 임시 키는 이미 사라졌습니다. 그래서 설계 검토에서는 데이터 보호(대칭), 세션키 합의(임시 키), 상대 인증(장기 키 서명)을 각각 따로 확인합니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>TLS·IPSec·VPN의 실제 구성은 <a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>TLS·<a class="gt" href="../glossary.html#t-ipsec" title="전체 용어집 — IPsec · IP 보안">IPSec</a>·VPN의 실제 구성은 <a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D3.6-Q05</div>
 <p>서버의 장기 개인키가 유출된 후 공격자가 수년간 수집해 둔 TLS 트래픽을 복호화했다. 이를 막았을 성질은?</p><ol type="A"><li>서버에서 OCSP 스테이플링 활성화.</li><li>ECDHE 같은 임시 키 교환을 사용하는 완전 순방향 비밀성.</li><li>클라이언트 측 인증서 고정.</li><li>서버 인증서의 더 긴 RSA 키 길이.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 B.</b> 정적 RSA 키 교환에서는 세션키가 서버 개인키로 보호되어 개인키가 유출되면 저장된 과거 트래픽을 모두 복호화할 수 있다. DHE/ECDHE 는 세션마다 임시 키 쌍을 사용해 장기 키가 유출되어도 과거 세션을 복호화할 수 없게 한다.</p><ul><li>A · OCSP 스테이플링은 폐기 상태 확인 방식이다.</li><li>C · 인증서 고정은 중간자 공격 대응이며 과거 트래픽 보호와 무관하다.</li><li>D · 키를 늘려도 유출되면 같은 문제가 발생한다.</li></ul><div class="src">원문 위치 · D3.6-Q05</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -566,8 +575,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s8-pqc">PQC와 QKD</h3>
 <div class="tw"><table>
 <tr><th>기술</th><th>성격</th><th>인프라</th></tr>
-<tr><td><b>PQC</b> Post-Quantum Cryptography 양자 내성 암호</td><td>양자 컴퓨터로도 풀기 어려운 <b>수학 문제</b>에 기반한 알고리즘. 고전 컴퓨터에서 동작</td><td>기존 인프라</td></tr>
-<tr><td><b>QKD</b> Quantum Key Distribution 양자 키 분배</td><td><b>양자 물리</b>로 키를 분배. 도청하면 양자 상태가 교란되어 <b>도청 사실이 탐지된다</b></td><td>전용 광 인프라, 거리 제약</td></tr>
+<tr><td><b>PQC</b> <a class="gt" href="../glossary.html#t-pqc" title="전체 용어집 — Post-Quantum Cryptography · 양자 내성 암호">Post-Quantum Cryptography</a> 양자 내성 암호</td><td>양자 컴퓨터로도 풀기 어려운 <b>수학 문제</b>에 기반한 알고리즘. 고전 컴퓨터에서 동작</td><td>기존 인프라</td></tr>
+<tr><td><b>QKD</b> <a class="gt" href="../glossary.html#t-qkd" title="전체 용어집 — Quantum Key Distribution · 양자 키 분배">Quantum Key Distribution</a> 양자 키 분배</td><td><b>양자 물리</b>로 키를 분배. 도청하면 양자 상태가 교란되어 <b>도청 사실이 탐지된다</b></td><td>전용 광 인프라, 거리 제약</td></tr>
 </table></div>
 <p>원본은 <b>QKD는 암호화 알고리즘이 아니라 키 분배 방식</b>이며 PQC와도 다르다고 주의시킵니다. 공식 개요는 QKD를 PKI 항목의 예로 듭니다.</p>
 <p><b>원문 사례 — 양자 대비 전환 계획.</b> 보호 기간이 20년인 의료 기록을 다루는 조직이 대칭은 AES-128 → AES-256, 비대칭은 RSA-2048 → NIST 표준 PQC 알고리즘으로 전환하는 로드맵을 세우고, 알고리즘을 설정으로 분리하고 인증서 인벤토리를 만들어 암호 민첩성을 확보했습니다. 원본은 “지금 수집하고 나중에 복호화” 위협 때문에 <b>보호 기간이 긴 데이터일수록 전환이 시급하다</b>고 정리합니다.</p>
@@ -583,7 +592,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>주기적 교체</b></td><td>노출 시 피해 범위 제한</td></tr>
 <tr><td><b>안전한 보관</b></td><td>HSM, KMS. 소스코드·설정 파일 금지</td></tr>
 <tr><td><b>지식 분할</b> Split knowledge</td><td>키를 나눠 여러 사람이 보관</td></tr>
-<tr><td><b>이중 통제</b> Dual control</td><td>두 명이 동시에 참여해야 사용</td></tr>
+<tr><td><b>이중 통제</b> <a class="gt" href="../glossary.html#t-dual-control" title="전체 용어집 — Dual Control · 2인 통제">Dual control</a></td><td>두 명이 동시에 참여해야 사용</td></tr>
 <tr><td><b>키 에스크로</b></td><td>복구를 위한 제3자 보관</td></tr>
 <tr><td><b>소멸</b> Zeroization</td><td>사용 후 메모리에서 제거</td></tr>
 </table></div>
@@ -673,7 +682,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>같은 키를 공유하는 방식과 공개키·개인키 쌍을 쓰는 방식.</p>
 <h3 id="glossary-4"><span lang="en">ECB / CBC / CTR / GCM — Electronic Codebook / Cipher Block Chaining / Counter / Galois/Counter Mode</span> <span class="term-ko">· 전자 코드북 / 암호 블록 연쇄 / 카운터 / 갈루아 카운터 모드</span></h3>
 <p>블록 암호 운영 모드. ECB 는 패턴이 드러나 사용 금지, GCM 은 기밀성과 무결성을 함께 제공한다.</p>
-<h3 id="glossary-5"><span lang="en">AEAD — Authenticated Encryption with Associated Data</span> <span class="term-ko">· 연관 데이터가 있는 인증 암호</span></h3>
+<h3 id="glossary-5"><span lang="en">AEAD — Authenticated Encryption with Associated Data</span> <span class="term-ko">· 연관 데이터가 있는 인증 암호</span> <a class="gt-more" href="../glossary.html#t-aead">용어집 ↗</a></h3>
 <p>암호화와 무결성 검증을 함께 수행하는 방식. GCM 이 대표적이다.</p>
 <h3 id="glossary-6"><span lang="en">IV / Nonce</span> <span class="term-ko">· 초기화 벡터 / 논스</span></h3>
 <p>같은 키로 같은 평문을 암호화해도 다른 결과가 나오게 하는 값. 재사용하면 안 된다.</p>
@@ -683,23 +692,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>짧은 키로 동등한 보안 강도를 제공하는 비대칭 암호. 모바일·IoT 에 적합하다.</p>
 <h3 id="glossary-9"><span lang="en">Hybrid Cryptosystem</span> <span class="term-ko">· 하이브리드 암호 시스템</span></h3>
 <p>비대칭으로 세션키를 교환하고 대칭으로 데이터를 암호화하는 구조. TLS 가 대표적이다.</p>
-<h3 id="glossary-10"><span lang="en">PFS — Perfect Forward Secrecy</span> <span class="term-ko">· 완전 순방향 비밀성</span></h3>
+<h3 id="glossary-10"><span lang="en">PFS — Perfect Forward Secrecy</span> <span class="term-ko">· 완전 순방향 비밀성</span> <a class="gt-more" href="../glossary.html#t-pfs">용어집 ↗</a></h3>
 <p>세션마다 임시 키를 사용해 장기 키가 유출되어도 과거 세션이 복호화되지 않게 하는 성질. DHE/ECDHE 가 제공한다.</p>
 <h3 id="glossary-11"><span lang="en">Birthday Attack</span> <span class="term-ko">· 생일 공격</span></h3>
 <p>해시 충돌을 찾는 공격. n비트 해시의 충돌 저항성은 n/2 비트다.</p>
-<h3 id="glossary-12"><span lang="en">Split Knowledge / Dual Control</span> <span class="term-ko">· 지식 분할 / 이중 통제</span></h3>
+<h3 id="glossary-12"><span lang="en">Split Knowledge / Dual Control</span> <span class="term-ko">· 지식 분할 / 이중 통제</span> <a class="gt-more" href="../glossary.html#t-dual-control">용어집 ↗</a></h3>
 <p>키를 나눠 보관하고 사용 시 여러 명이 동시에 참여하게 하는 통제.</p>
 <h3 id="glossary-13"><span lang="en">Key Escrow</span> <span class="term-ko">· 키 에스크로</span></h3>
 <p>키 손실에 대비해 제3자가 키를 보관하는 체계.</p>
 <h3 id="glossary-14"><span lang="en">Zeroization</span> <span class="term-ko">· 소멸</span></h3>
 <p>사용 후 메모리나 저장소에서 키를 안전하게 제거하는 것.</p>
-<h3 id="glossary-15"><span lang="en">Shor's Algorithm</span> <span class="term-ko">· 쇼어 알고리즘</span></h3>
+<h3 id="glossary-15"><span lang="en">Shor's Algorithm</span> <span class="term-ko">· 쇼어 알고리즘</span> <a class="gt-more" href="../glossary.html#t-shors-algorithm">용어집 ↗</a></h3>
 <p>양자 컴퓨터에서 소인수분해와 이산대수를 효율적으로 푸는 알고리즘. RSA·DH·ECC 를 무력화한다.</p>
-<h3 id="glossary-16"><span lang="en">Grover's Algorithm</span> <span class="term-ko">· 그로버 알고리즘</span></h3>
+<h3 id="glossary-16"><span lang="en">Grover's Algorithm</span> <span class="term-ko">· 그로버 알고리즘</span> <a class="gt-more" href="../glossary.html#t-grovers-algorithm">용어집 ↗</a></h3>
 <p>양자 탐색 알고리즘. 대칭키의 유효 강도를 절반으로 줄인다.</p>
-<h3 id="glossary-17"><span lang="en">PQC — Post-Quantum Cryptography</span> <span class="term-ko">· 양자 내성 암호</span></h3>
+<h3 id="glossary-17"><span lang="en">PQC — Post-Quantum Cryptography</span> <span class="term-ko">· 양자 내성 암호</span> <a class="gt-more" href="../glossary.html#t-pqc">용어집 ↗</a></h3>
 <p>양자 컴퓨터로도 풀기 어려운 문제에 기반한 알고리즘. 고전 컴퓨터에서 동작한다.</p>
-<h3 id="glossary-18"><span lang="en">QKD — Quantum Key Distribution</span> <span class="term-ko">· 양자 키 분배</span></h3>
+<h3 id="glossary-18"><span lang="en">QKD — Quantum Key Distribution</span> <span class="term-ko">· 양자 키 분배</span> <a class="gt-more" href="../glossary.html#t-qkd">용어집 ↗</a></h3>
 <p>양자역학 원리로 키를 분배하는 방식. 도청 시도가 탐지된다. 암호 알고리즘이 아니다.</p>
 <h3 id="glossary-19"><span lang="en">CA / RA — Certification Authority / Registration Authority</span> <span class="term-ko">· 인증 기관 / 등록 기관</span></h3>
 <p>인증기관과 등록기관. CA 는 인증서를 발급·서명하고 RA 는 신원 확인을 담당한다.</p>

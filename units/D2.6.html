@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D2.6">
@@ -382,7 +391,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a></td><td>NIST SP 800-53, ISO 27001, CSF 같은 통제 프레임워크의 개요 (2절)</td></tr>
 <tr><td><a class="xr" href="D1.9.html">D1.9 위험 관리</a></td><td>위험 기반으로 통제를 고르고 조정하는 근거. RMF의 Select 단계 (3~4절)</td></tr>
 <tr><td><a class="xr" href="D2.5.html">D2.5 자산 보존 (EOL·EOS)</a></td><td>교체할 수 없는 시스템의 보완 통제. 테일러링의 ‘보완’과 같은 개념 (4절)</td></tr>
-<tr><td><a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a></td><td>GDPR의 개인정보 정의, 가명화·익명화의 법적 취급 (6절)</td></tr>
+<tr><td><a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a></td><td><a class="gt" href="../glossary.html#t-gdpr" title="전체 용어집 — GDPR · EU 일반 개인정보보호법">GDPR</a>의 개인정보 정의, 가명화·익명화의 법적 취급 (6절)</td></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>암호화와 해시의 기술적 원리 (5절)</td></tr>
 <tr><td><a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a> · <a class="xr" href="D8.4.html">D8.4 도입 소프트웨어 평가</a></td><td>CASB가 찾아내는 섀도 IT, 도입 SaaS 평가 (9절)</td></tr>
 </table></div>
@@ -401,19 +410,19 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>상태</th><th>주요 통제</th></tr>
 <tr><td><b>저장 중</b> At rest</td><td>저장 암호화(디스크·DB·파일), 접근 통제, 백업 암호화</td></tr>
-<tr><td><b>전송 중</b> In transit</td><td>TLS, IPSec/VPN, 안전한 파일 전송, 인증서 검증</td></tr>
+<tr><td><b>전송 중</b> In transit</td><td>TLS, <a class="gt" href="../glossary.html#t-ipsec" title="전체 용어집 — IPsec · IP 보안">IPSec</a>/VPN, 안전한 파일 전송, 인증서 검증</td></tr>
 <tr><td><b>사용 중</b> In use</td><td>메모리 보호, 기밀 컴퓨팅, 화면 마스킹, 세션 통제</td></tr>
 </table></div>
 <p>세 상태를 모두 덮어야 한다는 점은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>에서 다뤘습니다. 이 단원의 초점은 <b>어떻게 고르는가</b>이고, 원본이 드는 선택 기준은 <b>데이터 분류 등급 + 위협 모델 + 규제 요구 + 비용</b>입니다. 분류가 낮은 데이터에 고비용 통제를 걸면 낭비이고, 반대면 보호 공백입니다.</p>
-<div class="box add"><p><span class="tag">보충</span>세 상태는 순서대로 한 번씩 지나가는 단계가 아니라 <b>동시에</b> 존재할 수 있습니다. 사용자가 브라우저로 문서를 열면 서버의 저장본, 네트워크로 가는 사본, 화면에 표시되는 값이 한꺼번에 있습니다. 디스크 암호화는 저장본을, TLS는 전송 구간을 지키지만, 화면에 뜬 내용을 복사할 수 있는지는 애플리케이션 권한과 DRM 같은 다른 통제의 몫입니다. 통제를 고를 때 “이 통제는 어느 상태를 지키는가”를 꼭 붙여 생각하면 빈 곳이 보입니다.</p></div>
+<div class="box add"><p><span class="tag">보충</span>세 상태는 순서대로 한 번씩 지나가는 단계가 아니라 <b>동시에</b> 존재할 수 있습니다. 사용자가 브라우저로 문서를 열면 서버의 저장본, 네트워크로 가는 사본, 화면에 표시되는 값이 한꺼번에 있습니다. 디스크 암호화는 저장본을, <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a>는 전송 구간을 지키지만, 화면에 뜬 내용을 복사할 수 있는지는 애플리케이션 권한과 DRM 같은 다른 통제의 몫입니다. 통제를 고를 때 “이 통제는 어느 상태를 지키는가”를 꼭 붙여 생각하면 빈 곳이 보입니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>등급은 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>, 등급별 취급 규칙은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>에서 정했습니다. 위협 모델은 <a class="xr" href="D1.10.html">D1.10 위협 모델링</a>, 비용 대비 효과 판단은 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 통제 가치 계산에서 다뤘습니다.</p></div>
 <div class="src">원문 위치: D2.6.md §2, §3 데이터 상태별 통제 선택 · 공식 개요 2.6 “Data states (e.g., in use, in transit, at rest)”</div>
 <h2 id="s2"><span class="n">2</span>표준 선정</h2>
 <h3 id="s2-how">무엇을 보고 고르는가</h3>
 <p>공식 개요의 Standards selection은 어떤 통제 집합을 기준으로 삼을지 정하는 단계입니다. 원본이 드는 고려 요소입니다.</p>
 <ol>
-<li><b>법적·규제 요구</b> — 선택이 아니라 의무인 것부터(HIPAA, GDPR 등)</li>
-<li><b>계약상 요구</b> — PCI DSS처럼 계약으로 강제되는 것</li>
+<li><b>법적·규제 요구</b> — 선택이 아니라 의무인 것부터(<a class="gt" href="../glossary.html#t-hipaa" title="전체 용어집 — HIPAA · 미국 의료정보 보호법">HIPAA</a>, GDPR 등)</li>
+<li><b>계약상 요구</b> — <a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a>처럼 계약으로 강제되는 것</li>
 <li><b>산업 관행</b> — 동종 업계의 기대 수준</li>
 <li><b>조직의 위험 프로파일</b> — 위협 환경과 자산 특성</li>
 <li><b>인증 필요성</b> — 대외 신뢰를 입증해야 하면 ISO 27001처럼 인증 가능한 표준</li>
@@ -421,7 +430,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>표준</th><th>성격</th></tr>
 <tr><td>NIST SP 800-53</td><td>상세한 통제 카탈로그</td></tr>
-<tr><td>ISO/IEC 27001 / 27002</td><td>ISMS 요구사항과 실행 지침, 인증 가능</td></tr>
+<tr><td><a class="gt" href="../glossary.html#t-iso-27001" title="전체 용어집 — ISO/IEC 27001 · 정보보안 경영시스템 요구사항">ISO/IEC 27001</a> / 27002</td><td>ISMS 요구사항과 실행 지침, 인증 가능</td></tr>
 <tr><td>CIS Controls</td><td>우선순위가 매겨진 실무 통제</td></tr>
 <tr><td>PCI DSS</td><td>카드 산업, 계약 의무</td></tr>
 <tr><td>NIST CSF</td><td>결과 중심 프레임워크</td></tr>
@@ -432,7 +441,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.6.md §3 표준 선정 · 공식 개요 2.6 “Standards selection” · 기존 문제 주제(표준 선정 순서)</div>
 <h2 id="s3"><span class="n">3</span>스코핑</h2>
 <h3 id="s3-easy">쉬운 설명</h3>
-<p><b>스코핑(Scoping)</b>은 통제 집합 중 <b>우리에게 해당되는 것만 추리는</b> 작업입니다. 무선 네트워크가 없으면 무선 관련 통제는 범위 밖이고, 클라우드를 쓰지 않으면 클라우드 통제는 적용되지 않습니다.</p>
+<p><b>스코핑(<a class="gt" href="../glossary.html#t-scoping" title="전체 용어집 — Scoping · 스코핑">Scoping</a>)</b>은 통제 집합 중 <b>우리에게 해당되는 것만 추리는</b> 작업입니다. 무선 네트워크가 없으면 무선 관련 통제는 범위 밖이고, 클라우드를 쓰지 않으면 클라우드 통제는 적용되지 않습니다.</p>
 <p>원본은 <b>제외는 근거와 함께 문서화</b>해야 한다고 강조합니다. “해당 없음”을 기록 없이 남기면 감사에서 통제 누락과 구분되지 않습니다.</p>
 <h3 id="s3-design">범위는 설계할 수 있다</h3>
 <p>원본이 드는 좋은 예가 <b>PCI DSS의 범위 축소</b>입니다. 카드 데이터를 처리하는 시스템만 범위에 들어가므로, <b>네트워크 분할로 범위를 줄이면</b> 비용과 노력이 크게 줄어듭니다.</p>
@@ -447,7 +456,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.6.md §3 스코핑, §4 Scoping, §7 사례 1 · 공식 개요 2.6 “Scoping and tailoring” · 기존 문제 Q01, Q07 주제</div>
 <h2 id="s4"><span class="n">4</span>테일러링</h2>
 <h3 id="s4-easy">쉬운 설명</h3>
-<p><b>테일러링(Tailoring)</b>은 스코핑으로 추린 통제를 <b>조직 환경에 맞게 조정하는</b> 작업입니다.</p>
+<p><b>테일러링(<a class="gt" href="../glossary.html#t-tailoring" title="전체 용어집 — Tailoring · 테일러링">Tailoring</a>)</b>은 스코핑으로 추린 통제를 <b>조직 환경에 맞게 조정하는</b> 작업입니다.</p>
 <div class="tw"><table>
 <tr><th>조정 유형</th><th>내용</th></tr>
 <tr><td>강화 strengthen</td><td>기준보다 높은 수준 적용</td></tr>
@@ -474,7 +483,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>기법</th><th>무엇을 하나</th><th>복원</th></tr>
 <tr><td><b>암호화</b> Encryption</td><td>키 없이 읽을 수 없게 변환</td><td>키로 완전 복원</td></tr>
-<tr><td><b>토큰화</b> Tokenization</td><td>민감 값을 <b>의미 없는 토큰으로 대체</b>하고 대응 관계를 별도 <b>토큰 금고(vault)</b>에 보관. 토큰과 원본 사이에 <b>수학적 관계가 없다</b></td><td>금고 조회로만 복원</td></tr>
+<tr><td><b>토큰화</b> <a class="gt" href="../glossary.html#t-tokenization" title="전체 용어집 — Tokenization · 토큰화">Tokenization</a></td><td>민감 값을 <b>의미 없는 토큰으로 대체</b>하고 대응 관계를 별도 <b>토큰 금고(vault)</b>에 보관. 토큰과 원본 사이에 <b>수학적 관계가 없다</b></td><td>금고 조회로만 복원</td></tr>
 <tr><td><b>마스킹</b> Masking</td><td>표시할 때 일부를 가림(****-****-****-1234). 저장된 원본은 그대로일 수 있다</td><td>표시 수준 통제</td></tr>
 <tr><td><b>해싱</b> Hashing</td><td>입력을 고정 길이 값으로 단방향 변환</td><td><b>복원 불가</b></td></tr>
 </table></div>
@@ -489,8 +498,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s6-easy">쉬운 설명</h3>
 <div class="tw"><table>
 <tr><th>처리</th><th>재식별</th><th>규제상 취급</th></tr>
-<tr><td><b>가명화</b> Pseudonymization</td><td>식별자를 대체하되 <b>추가 정보를 이용하면 재식별 가능</b></td><td>보호 조치로 인정되지만 <b>여전히 개인정보</b></td></tr>
-<tr><td><b>익명화</b> Anonymization</td><td><b>재식별 불가능</b>하도록 처리</td><td>성공하면 GDPR 적용 범위 밖</td></tr>
+<tr><td><b>가명화</b> <a class="gt" href="../glossary.html#t-pseudonymization" title="전체 용어집 — Pseudonymization · 가명화">Pseudonymization</a></td><td>식별자를 대체하되 <b>추가 정보를 이용하면 재식별 가능</b></td><td>보호 조치로 인정되지만 <b>여전히 개인정보</b></td></tr>
+<tr><td><b>익명화</b> <a class="gt" href="../glossary.html#t-anonymization" title="전체 용어집 — Anonymization · 익명화">Anonymization</a></td><td><b>재식별 불가능</b>하도록 처리</td><td>성공하면 GDPR 적용 범위 밖</td></tr>
 </table></div>
 <p>원본은 <b>완전한 익명화는 생각보다 어렵고</b>, 집계·추론으로 재식별되는 사례가 많다고 경고합니다.</p>
 <p><b>원문 사례 — 익명화가 아니었던 익명화.</b> 연구 목적으로 이름과 연락처를 지운 데이터셋을 외부에 제공했는데, 생년월일·성별·우편번호 조합으로 상당수 개인이 재식별되었습니다. 식별자를 지운 것만으로는 익명화가 완성되지 않습니다. 이 데이터는 가명화에 가까우며 여전히 개인정보로 다뤄야 했습니다.</p>
@@ -515,7 +524,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.6.md §3 데이터 보호 기법 비교(가명화·익명화), §4 Pseudonymization·Anonymization, §5 셋째 표, §6 GDPR, §7 사례 5 · 외부 확인: GDPR 제4조 제5호, 전문 26 · 기존 문제 주제(가명화와 익명화)</div>
 <h2 id="s7"><span class="n">7</span>DLP — 데이터 유출 방지</h2>
 <h3 id="s7-easy">쉬운 설명</h3>
-<p><b>DLP(Data Loss Prevention)</b>는 정책에 어긋나는 데이터의 <b>이동·저장·사용을 탐지하고 차단</b>합니다. 공식 개요 2.6이 데이터 보호 방법의 예로 DRM·DLP·CASB를 듭니다.</p>
+<p><b>DLP(<a class="gt" href="../glossary.html#t-dlp" title="전체 용어집 — Data Loss Prevention · 데이터 유출 방지">Data Loss Prevention</a>)</b>는 정책에 어긋나는 데이터의 <b>이동·저장·사용을 탐지하고 차단</b>합니다. 공식 개요 2.6이 데이터 보호 방법의 예로 DRM·DLP·CASB를 듭니다.</p>
 <div class="tw"><table>
 <tr><th>배치 위치</th><th>보는 것</th></tr>
 <tr><td>네트워크 DLP</td><td>전송 중 데이터(메일, 웹 업로드)</td></tr>
@@ -537,7 +546,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.6.md §3 DLP, §4 DLP·Data Fingerprinting, §7 사례 2 · 공식 개요 2.6 “Data protection methods (e.g., DRM, DLP, CASB)” · 기존 문제 주제(DLP 도입 순서, 분류 전제)</div>
 <h2 id="s8"><span class="n">8</span>DRM / IRM — 데이터에 붙는 권한</h2>
 <h3 id="s8-easy">쉬운 설명</h3>
-<p><b>DRM(Digital Rights Management)</b>은 <b>데이터 자체에 사용 권한을 붙여</b> 조직 경계를 벗어난 뒤에도 통제를 유지하는 기술입니다. 기업 문서에 적용할 때는 <b>IRM(Information Rights Management)</b>이라고도 부릅니다.</p>
+<p><b>DRM(<a class="gt" href="../glossary.html#t-drm" title="전체 용어집 — Digital Rights Management · 디지털 권한 관리">Digital Rights Management</a>)</b>은 <b>데이터 자체에 사용 권한을 붙여</b> 조직 경계를 벗어난 뒤에도 통제를 유지하는 기술입니다. 기업 문서에 적용할 때는 <b>IRM(Information Rights Management)</b>이라고도 부릅니다.</p>
 <p>통제할 수 있는 것은 열람·편집·인쇄·복사·전달 권한, 사용 기한과 <b>원격 권한 취소(revocation)</b>, 사용 이력 추적, 워터마크 삽입입니다. 원본은 <b>핵심 가치를 “유출 이후에도 통제가 남는다”</b>로 요약합니다. 파일이 외부로 나가도 권한 서버가 허락하지 않으면 열리지 않습니다.</p>
 <p>한계도 있습니다. 화면 촬영이나 손으로 옮겨 적는 <b>아날로그 갭(Analog Hole)</b>은 막을 수 없고, 전용 뷰어·플러그인이 필요해 외부 협업에서 마찰이 생깁니다.</p>
 <p><b>원문 사례 — 유출 후에도 살아 있던 통제.</b> 퇴사 예정자가 전략 기획 문서를 개인 메일로 보냈습니다. 문서에 IRM이 적용되어 있어 외부에서 열자 권한 서버가 인증을 요구했고, 권한 취소로 열람이 막혔습니다. 다만 사내에서 이미 화면을 촬영했다면 막을 수 없었을 것입니다.</p>
@@ -545,7 +554,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D2.6.md §3 DRM, §4 DRM / IRM·Analog Hole, §7 사례 3 · 기존 문제 주제(DRM 원격 취소, 아날로그 갭)</div>
 <h2 id="s9"><span class="n">9</span>CASB — 클라우드로 가는 길목의 통제</h2>
 <h3 id="s9-easy">쉬운 설명</h3>
-<p><b>CASB(Cloud Access Security Broker)</b>는 <b>조직과 클라우드 서비스 사이에서 보안 정책을 집행</b>하는 통제 지점입니다.</p>
+<p><b>CASB(<a class="gt" href="../glossary.html#t-casb" title="전체 용어집 — Cloud Access Security Broker · 클라우드 접근 보안 중개">Cloud Access Security Broker</a>)</b>는 <b>조직과 클라우드 서비스 사이에서 보안 정책을 집행</b>하는 통제 지점입니다.</p>
 <div class="tw"><table>
 <tr><th>기능 축</th><th>역할</th></tr>
 <tr><td><b>가시성</b> Visibility</td><td>어떤 클라우드 서비스가 쓰이는지 파악. <b>섀도 IT 발견</b></td></tr>
@@ -633,29 +642,29 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D2.6.md §8 CISSP 시험 관점, §9 핵심 암기 요약(14항목). 원본의 “자주 나온다”, “오답 방향” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 CIS Controls, ISO/IEC 27001/27002는 2절 표에 반영했습니다.</div>
 <h2 id="glossary"><span class="n">14</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Scoping</span> <span class="term-ko">· 스코핑</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Scoping</span> <span class="term-ko">· 스코핑</span> <a class="gt-more" href="../glossary.html#t-scoping">용어집 ↗</a></h3>
 <p>통제 집합 중 조직에 적용되는 것만 추리는 작업. 제외 근거를 문서화해야 한다.</p>
-<h3 id="glossary-2"><span lang="en">Tailoring</span> <span class="term-ko">· 테일러링</span></h3>
+<h3 id="glossary-2"><span lang="en">Tailoring</span> <span class="term-ko">· 테일러링</span> <a class="gt-more" href="../glossary.html#t-tailoring">용어집 ↗</a></h3>
 <p>적용 대상 통제를 조직 환경에 맞게 강화·완화·보완·구체화하는 작업.</p>
 <h3 id="glossary-3"><span lang="en">Compensating Control</span> <span class="term-ko">· 보완 통제</span></h3>
 <p>요구된 통제를 적용할 수 없을 때 동등한 보호를 제공하는 대체 통제.</p>
-<h3 id="glossary-4"><span lang="en">Tokenization</span> <span class="term-ko">· 토큰화</span></h3>
+<h3 id="glossary-4"><span lang="en">Tokenization</span> <span class="term-ko">· 토큰화</span> <a class="gt-more" href="../glossary.html#t-tokenization">용어집 ↗</a></h3>
 <p>민감 값을 의미 없는 토큰으로 대체하고 대응 관계를 별도 금고에 보관하는 기법. 토큰과 원본 사이에 수학적 관계가 없다.</p>
 <h3 id="glossary-5"><span lang="en">Masking</span> <span class="term-ko">· 마스킹</span></h3>
 <p>표시 시점에 데이터의 일부를 가리는 기법. 저장된 원본은 유지될 수 있다.</p>
-<h3 id="glossary-6"><span lang="en">Pseudonymization</span> <span class="term-ko">· 가명화</span></h3>
+<h3 id="glossary-6"><span lang="en">Pseudonymization</span> <span class="term-ko">· 가명화</span> <a class="gt-more" href="../glossary.html#t-pseudonymization">용어집 ↗</a></h3>
 <p>개인에게 연결하려면 별도 보호된 추가 정보가 필요하도록 처리합니다. 식별 가능성이 남으면 개인정보 보호 요건을 검토합니다.</p>
-<h3 id="glossary-7"><span lang="en">Anonymization</span> <span class="term-ko">· 익명화</span></h3>
+<h3 id="glossary-7"><span lang="en">Anonymization</span> <span class="term-ko">· 익명화</span> <a class="gt-more" href="../glossary.html#t-anonymization">용어집 ↗</a></h3>
 <p>합리적으로 사용될 수 있는 수단으로도 개인을 식별할 수 없게 처리하는 것입니다. 적용 범위는 규정의 식별 가능성 기준으로 판단합니다.</p>
-<h3 id="glossary-8"><span lang="en">DRM / IRM — Digital Rights Management / Information Rights Management</span> <span class="term-ko">· 디지털 권리 관리 / 정보 권리 관리</span></h3>
+<h3 id="glossary-8"><span lang="en">DRM / IRM — Digital Rights Management / Information Rights Management</span> <span class="term-ko">· 디지털 권리 관리 / 정보 권리 관리</span> <a class="gt-more" href="../glossary.html#t-drm">용어집 ↗</a></h3>
 <p>데이터 자체에 사용 권한을 부착해 조직 경계 밖에서도 통제를 유지하는 기술. 원격 권한 취소가 가능하다.</p>
 <h3 id="glossary-9"><span lang="en">Analog Hole</span> <span class="term-ko">· 아날로그 갭</span></h3>
 <p>화면 촬영이나 수기 전사처럼 디지털 통제로 막을 수 없는 유출 경로.</p>
-<h3 id="glossary-10"><span lang="en">DLP — Data Loss Prevention</span> <span class="term-ko">· 데이터 유출 방지</span></h3>
+<h3 id="glossary-10"><span lang="en">DLP — Data Loss Prevention</span> <span class="term-ko">· 데이터 유출 방지</span> <a class="gt-more" href="../glossary.html#t-dlp">용어집 ↗</a></h3>
 <p>정책 위반 데이터의 이동·저장·사용을 탐지하고 차단하는 기술. 네트워크·엔드포인트·스토리지 유형이 있다.</p>
 <h3 id="glossary-11"><span lang="en">Data Fingerprinting</span> <span class="term-ko">· 데이터 지문</span></h3>
 <p>특정 문서의 고유 특징을 추출해 대조하는 DLP 탐지 방식. 패턴 매칭보다 정확도가 높다.</p>
-<h3 id="glossary-12"><span lang="en">CASB — Cloud Access Security Broker</span> <span class="term-ko">· 클라우드 접근 보안 중개</span></h3>
+<h3 id="glossary-12"><span lang="en">CASB — Cloud Access Security Broker</span> <span class="term-ko">· 클라우드 접근 보안 중개</span> <a class="gt-more" href="../glossary.html#t-casb">용어집 ↗</a></h3>
 <p>조직과 클라우드 서비스 사이에서 정책을 집행하는 통제 지점. 가시성·컴플라이언스·데이터 보안·위협 방어의 네 축을 갖는다.</p>
 <h3 id="glossary-13"><span lang="en">API Mode / Proxy Mode</span> <span class="term-ko">· API 방식 / 프록시 방식</span></h3>
 <p>CASB 배치 방식. API 모드는 사후 점검으로 성능 영향이 없고, 프록시 모드는 실시간 차단이 가능하다.</p>

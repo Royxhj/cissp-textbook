@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D2.1">
@@ -380,8 +389,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D1.9.html">D1.9 위험 관리</a></td><td>위험 관리의 첫 단계 ‘자산 식별과 가치 평가’가 이 단원이다. 분류 등급이 자산 가치의 판단 근거가 된다 (1절)</td></tr>
-<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td>FIPS 199·200의 ‘가장 높은 값을 따른다’는 원칙이 자산 분류의 최고 등급 원칙과 같은 발상이다 (3절)</td></tr>
-<tr><td><a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a></td><td>Data Owner와 Custodian의 역할 구분이 분류 결정에 적용된다 (6절)</td></tr>
+<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td><a class="gt" href="../glossary.html#t-fips-199" title="전체 용어집 — FIPS 199 · 보안 범주화 기준">FIPS 199</a>·200의 ‘가장 높은 값을 따른다’는 원칙이 자산 분류의 최고 등급 원칙과 같은 발상이다 (3절)</td></tr>
+<tr><td><a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a></td><td><a class="gt" href="../glossary.html#t-data-owner" title="전체 용어집 — Data Owner · 데이터 소유자">Data Owner</a>와 Custodian의 역할 구분이 분류 결정에 적용된다 (6절)</td></tr>
 <tr><td><a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a></td><td>분류 등급마다 어떻게 다룰지를 정한다. 분류는 그 자체로는 아무것도 보호하지 않는다 (1절)</td></tr>
 <tr><td><a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a></td><td>자산 인벤토리를 만들고 유지하는 방법 (8절)</td></tr>
 <tr><td><a class="xr" href="D3.2.html">D3.2 보안 모델</a> · <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>등급과 구획을 접근 통제 모델로 강제하는 방법(Bell-LaPadula, 강제적 접근 통제) (4절)</td></tr>
@@ -416,14 +425,14 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>구분</th><th>대상</th><th>기준</th></tr>
 <tr><td><b>데이터 분류</b> Data Classification</td><td>정보 자체</td><td>노출·변조·손실 시 영향</td></tr>
-<tr><td><b>자산 분류</b> Asset Classification</td><td>시스템·매체·장비</td><td>담고 있는 데이터의 <b>최고 등급</b></td></tr>
+<tr><td><b>자산 분류</b> <a class="gt" href="../glossary.html#t-asset-classification" title="전체 용어집 — Asset Classification · 자산 분류">Asset Classification</a></td><td>시스템·매체·장비</td><td>담고 있는 데이터의 <b>최고 등급</b></td></tr>
 </table></div>
 <p><b>자산의 등급은 그 안에 담긴 데이터의 가장 높은 등급을 따릅니다.</b> 1급 기밀 하나가 들어 있는 서버는 1급으로 취급합니다.</p>
 <h3 id="s3-how">작동 방식: 분리가 비용을 줄인다</h3>
 <p>이 원칙이 실무에 주는 결과가 큽니다. 민감 데이터를 따로 저장하지 않으면 <b>시스템 전체가 최고 등급 통제를 요구</b>하게 되어 비용이 급증합니다. 그래서 <b>데이터 분리(segmentation)</b>가 비용 통제 수단이 됩니다.</p>
 <p><b>원문 사례 — 하나의 민감 데이터가 올린 등급.</b> 범용 분석 서버에 마케팅 데이터와 함께 주민등록번호가 포함된 원본 테이블 하나가 적재되어 있었습니다. 자산 등급이 최고 수준으로 올라가 서버 전체에 고강도 통제와 감사가 요구되었습니다. 그 테이블을 따로 분리하자 분석 서버는 중간 등급으로 내려갔습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>현장 장비가 보내는 서비스 로그를 모으는 서버가 있습니다. 로그의 대부분은 오류 코드와 부품 상태이지만, 일부 로그에 검사 대상자의 식별번호가 섞여 들어옵니다. 이 서버는 식별번호 때문에 개인정보를 다루는 시스템이 되고, 접근 통제·암호화·감사·보존 기간 모두 그 수준에 맞춰야 합니다. 선택지는 둘입니다. 식별번호가 든 부분을 별도 저장소로 분리해 그곳만 높은 등급으로 관리하거나, 더 근본적으로 장비가 보내기 전에 식별번호를 빼는 것입니다. 후자는 분류 대상 자체를 없애는 방법입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>원본은 이 원칙을 FIPS 199의 최고값(high water mark) 적용과 연결합니다. 정확히는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>에서 정리했듯 FIPS 199는 시스템의 기밀성·무결성·가용성 각각에 대해 정보 유형들 중 최고값을 기록하고, FIPS 200이 최소 통제 수준을 정할 때 세 값 중 최고값을 시스템 전체 영향 수준으로 씁니다(<a class="xr" href="D1.9.html">D1.9 위험 관리</a>도 같은 원리를 언급). 어느 쪽이든 “가장 민감한 것에 맞춘다”는 발상이 같으므로, 민감한 정보 하나가 시스템 전체의 통제 비용을 올리고, 그래서 분리 설계가 비용 통제 수단이 됩니다. 위 예시의 두 번째 방법은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 Privacy by Design과 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 데이터 최소화입니다. 네트워크에서 구역을 나누는 방법은 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>의 세그멘테이션에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>원본은 이 원칙을 FIPS 199의 최고값(<a class="gt" href="../glossary.html#t-high-water-mark" title="전체 용어집 — High Water Mark · 최고 수위 원칙">high water mark</a>) 적용과 연결합니다. 정확히는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>에서 정리했듯 FIPS 199는 시스템의 기밀성·무결성·가용성 각각에 대해 정보 유형들 중 최고값을 기록하고, FIPS 200이 최소 통제 수준을 정할 때 세 값 중 최고값을 시스템 전체 영향 수준으로 씁니다(<a class="xr" href="D1.9.html">D1.9 위험 관리</a>도 같은 원리를 언급). 어느 쪽이든 “가장 민감한 것에 맞춘다”는 발상이 같으므로, 민감한 정보 하나가 시스템 전체의 통제 비용을 올리고, 그래서 분리 설계가 비용 통제 수단이 됩니다. 위 예시의 두 번째 방법은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 Privacy by Design과 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 데이터 최소화입니다. 네트워크에서 구역을 나누는 방법은 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>의 세그멘테이션에서 다룹니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D2.1-Q01</div>
 <p>공용 분석 서버에 대부분 공개 마케팅 데이터가 저장되어 있으나 한 테이블에 주민등록번호가 포함되어 있다. 이 서버 자체는 어떻게 분류되어야 하는가?</p><ol type="A"><li>담고 있는 데이터 중 가장 높은 분류 등급으로.</li><li>시스템에 존재하는 가장 낮은 분류 등급으로.</li><li>서버는 인프라이므로 분류 대상이 아니다.</li><li>저장된 모든 데이터의 평균 분류 등급으로.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 자산의 등급은 그 안에 담긴 데이터의 가장 높은 등급을 따른다. 민감 데이터를 분리 저장하지 않으면 시스템 전체가 최고 등급 통제를 요구하게 되므로 데이터 분리가 비용 통제 수단이 된다.</p><ul><li>B · 최저 등급을 적용하면 민감 데이터가 보호되지 않는다.</li><li>C · 시스템과 매체도 자산 분류 대상이다.</li><li>D · 평균을 쓰면 저장 중인 더 높은 등급 자료에 필요한 보호가 누락될 수 있습니다.</li></ul><div class="src">원문 위치 · D2.1-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -449,7 +458,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>그 밖에 <b>SBU(Sensitive But Unclassified)</b>, <b>CUI(Controlled Unclassified Information)</b>처럼 분류 등급은 아니지만 통제가 필요한 정보 범주가 있습니다.</p>
 <h3 id="s4-comp">구획화</h3>
-<p>군 체계에서는 등급과 함께 <b>구획화(Compartmentalization)</b>가 쓰입니다. 등급이 충분해도 그 구획에 대한 <b>알 필요성(need-to-know)</b>이 없으면 접근할 수 없습니다. 이것이 강제적 접근 통제(MAC, Mandatory Access Control)의 기반이 됩니다.</p>
+<p>군 체계에서는 등급과 함께 <b>구획화(<a class="gt" href="../glossary.html#t-compartmentalization" title="전체 용어집 — Compartmentalization · 구획화">Compartmentalization</a>)</b>가 쓰입니다. 등급이 충분해도 그 구획에 대한 <b>알 필요성(<a class="gt" href="../glossary.html#t-need-to-know" title="전체 용어집 — Need-to-know · 알 필요성">need-to-know</a>)</b>이 없으면 접근할 수 없습니다. 이것이 강제적 접근 통제(<a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>, Mandatory Access Control)의 기반이 됩니다.</p>
 <div class="box add"><p><span class="tag">보충</span>등급과 구획은 방향이 다른 두 개의 자물쇠입니다. 등급은 <b>위아래</b>(얼마나 민감한가), 구획은 <b>옆</b>(어느 주제인가)을 나눕니다. Top Secret 인가를 받은 사람이라도 자기와 무관한 작전의 Top Secret 자료는 볼 수 없습니다. 두 자물쇠가 모두 열려야 접근이 허용됩니다. 한 가지 주의할 점은 ‘Confidential’이라는 단어입니다. 민간 체계에서는 위에서 두 번째의 높은 등급이지만, 정부 체계에서는 분류 등급 중 가장 낮습니다. 같은 단어라도 어느 체계인지에 따라 무게가 다릅니다. 민간 조직끼리도 마찬가지입니다. 두 회사가 모두 Confidential을 써도 한 곳은 사내 전체 열람, 다른 곳은 특정 역할만 열람을 뜻할 수 있으므로, 협업할 때는 등급 이름이 아니라 그 등급에 붙은 취급 규칙(열람 범위, 반출, 보존)을 맞춰 봐야 합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>알 필요성은 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>에서 최소권한과 함께 소개했습니다(최소권한은 무엇을 할 수 있는가, 알 필요성은 무엇을 볼 수 있는가). 등급과 구획을 시스템이 강제하는 방식은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>의 강제적 접근 통제에서, 등급 사이의 정보 흐름을 수학적으로 정의한 모델은 <a class="xr" href="D3.2.html">D3.2 보안 모델</a>의 Bell-LaPadula와 격자 기반 접근 통제에서 다룹니다. 약어 주의: 여기의 MAC은 Mandatory Access Control이며 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 메시지 인증 코드와 다릅니다. CUI 보호 요구사항은 원본이 관련 표준으로 드는 NIST SP 800-171에 있습니다.</p></div>
 <div class="box exam"><p><span class="tag">CISSP 관점</span>분류 체계 상황에서는 ① 지문이 정부·군 체계인지 민간 체계인지 먼저 가리고(민간은 조직마다 등급 이름이 다르다) ② 정부 체계라면 각 등급에 붙는 손상의 표현(exceptionally grave / serious / damage)을 구분하고 ③ 등급이 충분한데도 접근이 거부되는 상황이면 구획과 알 필요성을 떠올립니다. 단계 수를 설계하는 상황이라면 구성원이 구분해 쓸 수 있는지와 등급마다 취급 규칙이 있는지가 기준입니다.</p></div>
@@ -470,13 +479,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>합병 협상 정보는 발표 전에는 최고 등급이지만 발표 후에는 공개 정보가 됩니다. 그래서 <b>재분류(Reclassification)</b> 절차가 필요합니다. 등급을 올리는 것을 상향 분류, 내리는 것을 <b>하향 분류(Declassification)</b>라 합니다.</p>
 <p><b>원문 사례 — 재분류를 하지 않아 생긴 과잉 통제.</b> 3년 전 종료된 프로젝트 자료가 여전히 최고 등급으로 분류되어 있어, 참고하려는 직원마다 임원 승인을 받아야 했습니다. 실무자들은 결국 개인 사본을 돌려쓰기 시작했습니다. 분류는 주기적으로 재검토되어야 하며, <b>과잉 분류는 우회를 유발해 오히려 통제를 무너뜨립니다.</b></p>
 <div class="box add"><p><span class="tag">보충</span>분류의 실패는 양쪽에 있습니다. 낮게 분류하면 보호가 모자라고, 높게 분류하면 우회가 생깁니다. 사람들은 대개 “모르겠으면 높게”를 안전한 선택으로 여기지만, 그렇게 쌓인 과잉 분류는 통제된 저장소 밖에 개인 사본을 만들어 냅니다. 개인 사본은 조직이 볼 수도 지울 수도 없으므로, 높게 분류한 결과가 가장 낮은 보호가 됩니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>기준의 첫 두 줄은 다른 단원이 채워 줍니다. 피해 규모는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 기밀성·무결성·가용성 영향과 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 영향 평가로, 법규·계약 요구사항은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 프라이버시 법규와 PCI DSS로 정해집니다. 법이 특정 데이터 유형에 보호 수준을 요구하면 조직의 분류는 그보다 낮을 수 없습니다. 과잉 통제가 우회를 낳는다는 것은 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 균형, <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>의 보안 문화에서 본 것과 같은 현상입니다. 분류가 내려가거나 수명이 다한 데이터의 처리는 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 보존과 파기로 이어집니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>기준의 첫 두 줄은 다른 단원이 채워 줍니다. 피해 규모는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 기밀성·무결성·가용성 영향과 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 영향 평가로, 법규·계약 요구사항은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>의 프라이버시 법규와 <a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a>로 정해집니다. 법이 특정 데이터 유형에 보호 수준을 요구하면 조직의 분류는 그보다 낮을 수 없습니다. 과잉 통제가 우회를 낳는다는 것은 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>의 균형, <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>의 보안 문화에서 본 것과 같은 현상입니다. 분류가 내려가거나 수명이 다한 데이터의 처리는 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>의 보존과 파기로 이어집니다.</p></div>
 <div class="src">원문 위치: D2.1.md §3 분류 기준, §4 Reclassification / Declassification, §7 사례 4 · 암기노트 K08, K10 · 기존 문제 Q05, Q12, Q17 주제</div>
 <h2 id="s6"><span class="n">6</span>누가 분류하고 누가 표시하는가</h2>
 <div class="tw"><table>
 <tr><th>역할</th><th>책임</th></tr>
 <tr><td><b>Data Owner</b> 데이터 소유자</td><td><b>분류 결정</b>, 접근 승인, 재검토</td></tr>
-<tr><td>Data Custodian 데이터 관리자</td><td>분류에 따른 보호 조치 수행</td></tr>
+<tr><td><a class="gt" href="../glossary.html#t-data-custodian" title="전체 용어집 — Data Custodian · 데이터 관리자">Data Custodian</a> 데이터 관리자</td><td>분류에 따른 보호 조치 수행</td></tr>
 <tr><td>User 사용자</td><td>라벨에 따라 취급, 새로 만든 산출물의 분류</td></tr>
 </table></div>
 <p><b>분류를 결정하는 것은 Data Owner입니다. 보안팀이 아닙니다.</b> 보안팀은 체계를 만들고 지원하지만, 그 데이터의 업무적 가치를 아는 것은 해당 업무 관리자입니다.</p>
@@ -493,14 +502,14 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>하나씩 보면 민감하지 않은 데이터가 <b>모이면 민감해집니다.</b></p>
 <div class="tw"><table>
 <tr><th>현상</th><th>뜻</th><th>원본의 예</th></tr>
-<tr><td><b>집계</b> Aggregation</td><td>개별적으로는 민감하지 않은 데이터가 모여 더 높은 민감도를 갖게 됨</td><td>이름·부서·내선번호는 각각 내부 공개 수준이지만 전체 조직도와 결합되면 사회공학 공격의 지도가 된다</td></tr>
+<tr><td><b>집계</b> <a class="gt" href="../glossary.html#t-aggregation" title="전체 용어집 — Aggregation · 집계">Aggregation</a></td><td>개별적으로는 민감하지 않은 데이터가 모여 더 높은 민감도를 갖게 됨</td><td>이름·부서·내선번호는 각각 내부 공개 수준이지만 전체 조직도와 결합되면 사회공학 공격의 지도가 된다</td></tr>
 <tr><td><b>추론</b> Inference</td><td>공개된 정보에서 비공개 정보를 유추함</td><td>특정 부서의 야근 수당 급증과 채용 공고를 조합해 신규 프로젝트의 존재를 알아낸다</td></tr>
 </table></div>
 <p>그래서 <b>데이터베이스 뷰 단위, 쿼리 결과 단위로도 분류를 고려</b>해야 합니다. 개별 레코드만 보고 분류하면 빈틈이 생깁니다.</p>
 <p><b>원문 사례 — 집계가 만든 위험.</b> 사내 디렉터리는 이름·부서·내선번호만 담아 내부 공개로 분류되어 있었습니다. 공격자가 전체를 내려받아 조직도를 재구성하고, 재무팀 보고 라인을 파악해 정밀한 BEC 공격을 수행했습니다. 개별 항목은 민감하지 않았지만 전체 집합은 민감했습니다. 대량 조회에 속도 제한과 이상 탐지를 적용하는 것이 대응책입니다.</p>
 <div class="box think"><p><span class="tag">판단 순서</span>여러 자료를 합친 보고서나 추출본은 원자료와 별개의 산출물입니다. ① 결합본을 별도 자산으로 등록하고 ② 원자료에는 없던, 결합으로 새로 드러나는 사실이 무엇인지 적은 뒤 ③ 소유자가 그 결과물의 등급을 정합니다. 원자료가 모두 공개라도 결합본은 기밀일 수 있고, 반대로 민감한 필드를 빼고 만든 배포본은 원본보다 낮은 등급일 수 있습니다. 이때도 남은 필드로 무엇을 알아낼 수 있는지 다시 평가해야 합니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>둘의 차이는 <b>가지고 있는 것</b>과 <b>알아낸 것</b>입니다. 집계는 실제로 많은 데이터를 손에 넣은 결과이고, 추론은 손에 넣지 못한 정보를 손에 넣은 정보로부터 짐작해 낸 결과입니다. 대응도 다릅니다. 집계에는 한 번에 가져갈 수 있는 양을 제한하고 대량 조회를 탐지하는 것이, 추론에는 조합하면 답이 드러나는 정보를 함께 내주지 않는 것이 대응입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>이 사례의 BEC는 <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>에서 다룬 사회공학 수법이고, 공격자가 한 일은 <a class="xr" href="D1.10.html">D1.10 위협 모델링</a> Kill Chain의 첫 단계인 정찰입니다. 데이터베이스에서 추론을 막는 기법은 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>에서 다룹니다. 집계는 사람의 권한에서도 일어납니다. <a class="xr" href="D1.8.html">D1.8 인적 보안</a>의 권한 누적(Privilege Creep / Aggregation)은 하나씩은 정당한 권한이 한 사람에게 모여 위험해지는 같은 구조입니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 사례의 BEC는 <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>에서 다룬 사회공학 수법이고, 공격자가 한 일은 <a class="xr" href="D1.10.html">D1.10 위협 모델링</a> Kill Chain의 첫 단계인 정찰입니다. 데이터베이스에서 추론을 막는 기법은 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>에서 다룹니다. 집계는 사람의 권한에서도 일어납니다. <a class="xr" href="D1.8.html">D1.8 인적 보안</a>의 권한 누적(<a class="gt" href="../glossary.html#t-privilege-creep" title="전체 용어집 — Privilege Creep · 권한 누적">Privilege Creep</a> / Aggregation)은 하나씩은 정당한 권한이 한 사람에게 모여 위험해지는 같은 구조입니다.</p></div>
 <div class="quiz" id="question-4">
 <div class="qh">이해 확인 · 자작 상황 문제 (실제 시험 문제 아님)</div>
 <p>병원에 납품한 장비의 설치 목록(병원명, 모델, 설치일)은 영업 자료로 쓰여 ‘내부용’으로 분류되어 있다. 한 직원이 전체 목록 수천 건을 한 번에 내려받는 기능을 요청했다. 보안 담당자가 고려해야 할 점으로 가장 적절한 것은?</p>
@@ -524,7 +533,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li><b>발견(discovery)</b> — 네트워크 스캔, 에이전트, 클라우드 API</li>
 <li><b>데이터 발견(Data Discovery)</b> — 저장된 데이터에서 민감 정보를 자동으로 찾아내는 활동. 패턴 기반(주민번호, 카드번호), 콘텐츠 분석</li>
 <li><b>자동 분류</b> — 규칙·머신러닝 기반. 정확도에 한계가 있어 <b>소유자 검토</b>가 필요하다</li>
-<li><b>섀도 IT(Shadow IT)</b> — 조직의 승인과 인벤토리를 거치지 않고 쓰이는 시스템·서비스. 승인되지 않은 SaaS 사용이 대표적이며 가장 큰 공백 요인이다</li>
+<li><b>섀도 IT(<a class="gt" href="../glossary.html#t-shadow-it" title="전체 용어집 — Shadow IT · 섀도 IT">Shadow IT</a>)</b> — 조직의 승인과 인벤토리를 거치지 않고 쓰이는 시스템·서비스. 승인되지 않은 SaaS 사용이 대표적이며 가장 큰 공백 요인이다</li>
 </ul>
 <p><b>인벤토리는 한 번으로 끝나는 작업이 아닙니다.</b> 계속 갱신되지 않으면 몇 달 만에 현실과 멀어집니다.</p>
 <div class="box add"><p><span class="tag">보충</span>자동 분류 도구가 잘하는 일과 못하는 일을 나누면 소유자 검토가 왜 필요한지 보입니다. 도구는 형식이 정해진 것(카드번호, 주민번호 같은 패턴)을 잘 찾습니다. 형식이 없는 것(미발표 합병 계획, 설계 아이디어)은 내용의 사업적 의미를 알아야 등급을 정할 수 있고, 그것은 소유자의 몫입니다. 도구는 소유자의 결정을 대신하는 것이 아니라 소유자가 볼 범위를 좁혀 줍니다.</p></div>
@@ -594,23 +603,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>보호할 가치가 있는 모든 것. 유형(장비·시설)과 무형(데이터·지식재산·평판)을 포함한다.</p>
 <h3 id="glossary-2"><span lang="en">Data Classification</span> <span class="term-ko">· 데이터 분류</span></h3>
 <p>정보의 민감도에 따라 등급을 부여하는 것. 노출·변조·손실 시 영향이 기준이다.</p>
-<h3 id="glossary-3"><span lang="en">Asset Classification</span> <span class="term-ko">· 자산 분류</span></h3>
+<h3 id="glossary-3"><span lang="en">Asset Classification</span> <span class="term-ko">· 자산 분류</span> <a class="gt-more" href="../glossary.html#t-asset-classification">용어집 ↗</a></h3>
 <p>시스템·매체·장비에 등급을 부여하는 것. 담고 있는 데이터의 최고 등급을 따른다.</p>
-<h3 id="glossary-4"><span lang="en">Data Owner</span> <span class="term-ko">· 데이터 소유자</span></h3>
+<h3 id="glossary-4"><span lang="en">Data Owner</span> <span class="term-ko">· 데이터 소유자</span> <a class="gt-more" href="../glossary.html#t-data-owner">용어집 ↗</a></h3>
 <p>분류를 결정하고 접근을 승인하는 업무 관리자. 보안팀이 아니다.</p>
 <h3 id="glossary-5"><span lang="en">Labeling / Marking</span> <span class="term-ko">· 라벨링 / 마킹</span></h3>
 <p>분류 결과를 자산에 표시하는 것. 전자 메타데이터, 문서 머리말, 물리 매체 표시가 해당한다.</p>
 <h3 id="glossary-6"><span lang="en">Reclassification / Declassification</span> <span class="term-ko">· 재분류 / 하향 분류</span></h3>
 <p>시간이나 상황 변화에 따라 등급을 조정하는 것. 분류는 영구적이지 않다.</p>
-<h3 id="glossary-7"><span lang="en">Aggregation</span> <span class="term-ko">· 집계</span></h3>
+<h3 id="glossary-7"><span lang="en">Aggregation</span> <span class="term-ko">· 집계</span> <a class="gt-more" href="../glossary.html#t-aggregation">용어집 ↗</a></h3>
 <p>개별적으로는 민감하지 않은 데이터가 모여 더 높은 민감도를 갖게 되는 현상.</p>
 <h3 id="glossary-8"><span lang="en">Inference</span> <span class="term-ko">· 추론</span></h3>
 <p>공개된 정보로부터 비공개 정보를 유추해 내는 것.</p>
-<h3 id="glossary-9"><span lang="en">Compartmentalization</span> <span class="term-ko">· 구획화</span></h3>
+<h3 id="glossary-9"><span lang="en">Compartmentalization</span> <span class="term-ko">· 구획화</span> <a class="gt-more" href="../glossary.html#t-compartmentalization">용어집 ↗</a></h3>
 <p>등급과 별개로 특정 구획에 대한 알 필요성이 있어야 접근을 허용하는 방식. MAC 의 기반이다.</p>
 <h3 id="glossary-10"><span lang="en">CUI — Controlled Unclassified Information</span> <span class="term-ko">· 통제 비분류 정보</span></h3>
 <p>분류 등급은 아니지만 통제가 필요한 정부 정보 범주.</p>
-<h3 id="glossary-11"><span lang="en">Shadow IT</span> <span class="term-ko">· 섀도 IT</span></h3>
+<h3 id="glossary-11"><span lang="en">Shadow IT</span> <span class="term-ko">· 섀도 IT</span> <a class="gt-more" href="../glossary.html#t-shadow-it">용어집 ↗</a></h3>
 <p>조직의 승인과 인벤토리를 거치지 않고 사용되는 시스템·서비스.</p>
 <h3 id="glossary-12"><span lang="en">Data Discovery</span> <span class="term-ko">· 데이터 발견</span></h3>
 <p>저장된 데이터에서 민감 정보를 자동으로 찾아내는 활동. 패턴·콘텐츠 분석을 사용한다.</p>

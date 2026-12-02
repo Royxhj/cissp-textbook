@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.15">
@@ -379,7 +388,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D1.8.html">D1.8 인적 보안</a> · <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a></td><td>인사 보안, 교육·인식 체계 전반 (3~5절, 8절)</td></tr>
-<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a></td><td>MFA 강도, FIDO2, 헬프데스크 재등록 우회 (5절)</td></tr>
+<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a></td><td><a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 강도, FIDO2, 헬프데스크 재등록 우회 (5절)</td></tr>
 <tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>최소권한, 직무 분리, 이중 통제·지식 분할, 직무 순환 (3절, 7절)</td></tr>
 <tr><td><a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a> · <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a></td><td>UEBA, 유출 모니터링, ML 점수의 한계 (3절)</td></tr>
 <tr><td><a class="xr" href="D7.13.html">D7.13 업무연속성 계획·훈련</a> · <a class="xr" href="D7.14.html">D7.14 물리적 보안</a></td><td>BC 훈련, fail-safe 문, 출입 기록 (6절, 7절)</td></tr>
@@ -469,7 +478,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>교육</b></td><td><b>“예상하지 못한 인증 요청은 거부하고 신고한다”</b>, <b>“헬프데스크는 인증 승인을 요청하지 않는다”</b></td></tr>
 <tr><td><b>신고 경로</b></td><td>거부만으로는 조직이 공격을 모름 → <b>거부 후 신고</b></td></tr>
 </table></div>
-<p>관련 수법: SIM 스와핑(SMS 우회), <b>실시간 피싱 중계(AiTM)</b>(TOTP와 푸시 모두 우회, FIDO2가 대응), MFA 재등록 사회공학.</p>
+<p>관련 수법: SIM 스와핑(SMS 우회), <b>실시간 피싱 중계(<a class="gt" href="../glossary.html#t-aitm" title="전체 용어집 — AiTM · 중간자 피싱 중계">AiTM</a>)</b>(TOTP와 푸시 모두 우회, FIDO2가 대응), MFA 재등록 사회공학.</p>
 <p><b>원문 사례 — 2FA 피로 공격 성공.</b> 공격자가 야간에 푸시를 반복 발송해 사용자가 잠결에 승인했고, 이후 헬프데스크를 사칭해 다른 사용자도 공략했습니다. 번호 매칭, 위치·앱 표시, 단시간 다수 요청 차단, 위 두 교육 메시지로 대응하고 FIDO2 전환을 추진했습니다.</p>
 <p><b>원문 사례 — 거부만 하고 신고하지 않은 경우.</b> 여러 사용자가 의심스러운 푸시를 거부했지만 신고하지 않아 조직은 공격이 진행 중임을 몰랐고, 결국 한 사용자가 승인해 침해가 일어났습니다. 거부 이벤트 자체를 경보 대상으로 등록했습니다.</p>
 <div class="box link"><p><span class="tag">연결</span>MFA 수단의 강도와 FIDO2 원리, 헬프데스크 재등록 우회는 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>의 2절과 4절에서 다룹니다.</p></div>
@@ -572,29 +581,29 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>어깨 너머로 화면이나 입력을 관찰하는 수법.</p>
 <h3 id="glossary-3"><span lang="en">Juice Jacking</span> <span class="term-ko">· 충전 포트 악용</span></h3>
 <p>공공 충전 포트의 데이터 라인을 통한 공격.</p>
-<h3 id="glossary-4"><span lang="en">Insider Threat</span> <span class="term-ko">· 내부자 위협</span></h3>
+<h3 id="glossary-4"><span lang="en">Insider Threat</span> <span class="term-ko">· 내부자 위협</span> <a class="gt-more" href="../glossary.html#t-insider-threat">용어집 ↗</a></h3>
 <p>악의적, 부주의한, 침해된 내부자에 의한 위협.</p>
 <h3 id="glossary-5"><span lang="en">Compromised Insider</span> <span class="term-ko">· 침해된 내부자</span></h3>
 <p>자격증명이 탈취되어 공격자가 내부자로 활동하는 상태.</p>
-<h3 id="glossary-6"><span lang="en">MFA Fatigue / Push Bombing</span> <span class="term-ko">· 2FA 피로</span></h3>
+<h3 id="glossary-6"><span lang="en">MFA Fatigue / Push Bombing</span> <span class="term-ko">· 2FA 피로</span> <a class="gt-more" href="../glossary.html#t-mfa-fatigue">용어집 ↗</a></h3>
 <p>푸시 알림을 대량 발송해 사용자의 무심한 승인을 유도하는 공격.</p>
 <h3 id="glossary-7"><span lang="en">Number Matching</span> <span class="term-ko">· 번호 매칭</span></h3>
 <p>화면의 숫자를 앱에 입력하게 해 무심한 승인을 막는 방식.</p>
-<h3 id="glossary-8"><span lang="en">AiTM (Adversary-in-the-Middle)</span> <span class="term-ko">· 공격자 중간 개입</span></h3>
+<h3 id="glossary-8"><span lang="en">AiTM (Adversary-in-the-Middle)</span> <span class="term-ko">· 공격자 중간 개입</span> <a class="gt-more" href="../glossary.html#t-aitm">용어집 ↗</a></h3>
 <p>가짜 사이트가 인증 코드를 실시간 중계하는 피싱. TOTP 와 푸시를 우회한다.</p>
 <h3 id="glossary-9"><span lang="en">SIM Swapping</span> <span class="term-ko">· SIM 스와핑</span></h3>
 <p>통신사를 속여 번호를 이전해 SMS 기반 인증을 우회하는 공격.</p>
 <h3 id="glossary-10"><span lang="en">Shelter-in-place</span> <span class="term-ko">· 피난처 대기</span></h3>
 <p>밖으로 나가는 것이 더 위험할 때 건물 내에 머무는 대응.</p>
-<h3 id="glossary-11"><span lang="en">Accountability / Headcount</span> <span class="term-ko">· 인원 점검</span></h3>
+<h3 id="glossary-11"><span lang="en">Accountability / Headcount</span> <span class="term-ko">· 인원 점검</span> <a class="gt-more" href="../glossary.html#t-accountability">용어집 ↗</a></h3>
 <p>대피 후 누가 안전한지 확인하는 활동.</p>
-<h3 id="glossary-12"><span lang="en">Duress Code</span> <span class="term-ko">· 강압 코드</span></h3>
+<h3 id="glossary-12"><span lang="en">Duress Code</span> <span class="term-ko">· 강압 코드</span> <a class="gt-more" href="../glossary.html#t-duress-code">용어집 ↗</a></h3>
 <p>정상 동작을 유지하면서 조용히 경보를 발생시키는 코드.</p>
 <h3 id="glossary-13"><span lang="en">Panic Button</span> <span class="term-ko">· 비상 경보 장치</span></h3>
 <p>강압이나 위협 상황에서 경보를 발생시키는 장치.</p>
 <h3 id="glossary-14"><span lang="en">Duress Word</span> <span class="term-ko">· 안전 확인 문구</span></h3>
 <p>통화 중 강압 상황을 알리는 사전 합의된 문구.</p>
-<h3 id="glossary-15"><span lang="en">Dual Control / Split Knowledge</span> <span class="term-ko">· 이중 통제 / 지식 분할</span></h3>
+<h3 id="glossary-15"><span lang="en">Dual Control / Split Knowledge</span> <span class="term-ko">· 이중 통제 / 지식 분할</span> <a class="gt-more" href="../glossary.html#t-dual-control">용어집 ↗</a></h3>
 <p>혼자서 열 수 없게 만드는 통제. 강압에 대한 구조적 방어다.</p>
 <div class="src">원문 위치 · D7.15.md §4 주요 용어 정리</div>
 </div></details>

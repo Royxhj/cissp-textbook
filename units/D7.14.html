@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.14">
@@ -378,11 +387,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D3.8.html">D3.8 사이트·설비 설계 원칙</a></td><td>사이트·시설 설계: CPTED, 계층적 방어, 조명, 인명 안전 (2절, 3절)</td></tr>
+<tr><td><a class="xr" href="D3.8.html">D3.8 사이트·설비 설계 원칙</a></td><td>사이트·시설 설계: <a class="gt" href="../glossary.html#t-cpted" title="전체 용어집 — CPTED · 환경 설계를 통한 범죄 예방">CPTED</a>, 계층적 방어, 조명, 인명 안전 (2절, 3절)</td></tr>
 <tr><td><a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a></td><td>시설 보안 통제: 서버실, 화재, 스프링클러, 전력 (6절)</td></tr>
 <tr><td><a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a> · <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a></td><td>물리·논리 로그 상관분석, 카드+PIN·생체 인증 (5절, 7절)</td></tr>
 <tr><td><a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a></td><td>출입 권한의 생애주기와 검토 (7절)</td></tr>
-<tr><td><a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>포트 보안, 802.1X (5절)</td></tr>
+<tr><td><a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a> · <a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>포트 보안, <a class="gt" href="../glossary.html#t-dot1x" title="전체 용어집 — 802.1X · 802.1X 포트 기반 접근 통제">802.1X</a> (5절)</td></tr>
 <tr><td><a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a></td><td>사회공학과 보안 문화 (5절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>물리 보안의 다섯 목표</h2>
@@ -477,7 +486,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>내부 설비: 잠금 랙과 캐비닛(코로케이션에서는 필수), <b>미사용 네트워크 포트 비활성화와 포트 보안</b>(회의실 포트가 흔한 침입 경로), 접근 가능한 배선 보호, 매체 잠금 보관, <b>깨끗한 책상과 화면 잠금</b>(가장 저비용의 통제).</p>
 <p><b>원문 사례 — 회의실 네트워크 포트.</b> 방문자가 쓰는 회의실에 활성 사내 네트워크 포트가 있어, 침투 테스터가 소형 기기를 연결해 원격 접근 경로를 확보했습니다. 미사용 포트 비활성화, 포트 보안과 802.1X, 방문자 구역의 별도 세그먼트 분리로 대응했습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>청소 협력사가 야간에 병원 행정동을 이용하는데, 건물 출입 카드로 서버실과 의무기록 보관실까지 열린다고 합시다. 건물 출입은 “방문 이유와 시간”을 확인하는 외곽 경계이고, 서버실과 기록실은 “별도로 보호할 자산”의 내부 경계입니다. 두 경계의 권한을 하나로 묶으면 외곽에서 확인한 사람이 내부 자산까지 접근하게 됩니다. 야간 청소가 필요한 내부 구역은 동행이나 시간 제한 권한으로 따로 줍니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>포트 보안과 NAC는 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 5절, 802.1X는 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>의 6절, 사회공학은 <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>, 매체 보관은 <a class="xr" href="D7.5.html">D7.5 자원 보호</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>포트 보안과 <a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>는 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 5절, 802.1X는 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>의 6절, 사회공학은 <a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a>, 매체 보관은 <a class="xr" href="D7.5.html">D7.5 자원 보호</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-3"><div class="qh">원본 연습문제 · D7.14-Q04</div>
 <p>승인된 물리 침투 테스트에서 커피 두 잔을 든 테스터가 출입구에서 대기했고 직원이 문을 잡아주어 제한 구역 접근이 허용되었다. 이를 가장 효과적으로 해소하는 조합은?</p><ol type="A"><li>직원이 서로를 알아볼 수 있도록 사진이 있는 배지 발급.</li><li>제한 구역 출입이 허용된 직원 수 축소.</li><li>다른 사람을 위해 문을 잡아주는 것을 금지하는 표지 게시.</li><li>반통과 감지를 갖춘 회전문이나 맨트랩과 함께 제지는 무례가 아니며 제지한 사람을 조직이 지지한다는 메시지의 교육.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> 테일게이팅은 가장 흔한 물리 침입 수법이며 예의와 보안이 충돌하는 지점이라 기술만으로 해결되지 않는다. 회전문과 맨트랩은 물리적으로 한 명씩 통과시키고 반통과 감지는 카드 전달을 막는다. 동시에 제지가 무례가 아니라는 메시지와 제지한 사람에 대한 조직의 지지가 필요하다.</p><ul><li>A · 사진 배지는 대규모 조직에서 식별 효과가 제한적이다.</li><li>B · 출입 인원 축소는 업무를 제약하며 테일게이팅 자체를 막지 않는다.</li><li>C · 표지만으로는 행동이 바뀌지 않는다.</li></ul><div class="src">원문 위치 · D7.14-Q04</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -546,25 +555,25 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D7.14.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Deter / Delay / Detect / Assess / Respond</span> <span class="term-ko">· 억제 / 지연 / 탐지 / 평가 / 대응</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Deter / Delay / Detect / Assess / Respond</span> <span class="term-ko">· 억제 / 지연 / 탐지 / 평가 / 대응</span> <a class="gt-more" href="../glossary.html#t-phrase-detect-prevent">용어집 ↗</a></h3>
 <p>물리 보안의 목표 순서. 억제, 지연, 탐지, 평가, 대응.</p>
-<h3 id="glossary-2"><span lang="en">CPTED (Crime Prevention Through Environmental Design)</span> <span class="term-ko">· 환경 설계를 통한 범죄 예방</span></h3>
+<h3 id="glossary-2"><span lang="en">CPTED (Crime Prevention Through Environmental Design)</span> <span class="term-ko">· 환경 설계를 통한 범죄 예방</span> <a class="gt-more" href="../glossary.html#t-cpted">용어집 ↗</a></h3>
 <p>환경 설계로 범죄를 예방하는 접근. 자연적 감시, 접근 통제, 영역성, 유지 관리.</p>
 <h3 id="glossary-3"><span lang="en">Bollard</span> <span class="term-ko">· 볼라드</span></h3>
 <p>차량 돌진을 막는 고정 장애물.</p>
 <h3 id="glossary-4"><span lang="en">Crash Rating</span> <span class="term-ko">· 크래시 레이팅</span></h3>
 <p>차량 중량과 속도에 대한 장애물의 저항 등급.</p>
-<h3 id="glossary-5"><span lang="en">Fail-safe / Fail-secure</span> <span class="term-ko">· 고장 시 안전 상태 / 고장 시 보안 상태 유지</span></h3>
+<h3 id="glossary-5"><span lang="en">Fail-safe / Fail-secure</span> <span class="term-ko">· 고장 시 안전 상태 / 고장 시 보안 상태 유지</span> <a class="gt-more" href="../glossary.html#t-fail-safe-fail-secure">용어집 ↗</a></h3>
 <p>정전 시 잠금이 해제되는 방식과 유지되는 방식. 안전 우선과 보안 우선.</p>
-<h3 id="glossary-6"><span lang="en">Mantrap / Access Control Vestibule</span> <span class="term-ko">· 맨트랩</span></h3>
+<h3 id="glossary-6"><span lang="en">Mantrap / Access Control Vestibule</span> <span class="term-ko">· 맨트랩</span> <a class="gt-more" href="../glossary.html#t-mantrap">용어집 ↗</a></h3>
 <p>두 문 사이 공간으로 한 번에 한 사람만 통과시키는 구조.</p>
 <h3 id="glossary-7"><span lang="en">Anti-passback</span> <span class="term-ko">· 반통과 감지</span></h3>
 <p>같은 카드의 연속 입실을 차단해 카드 전달을 막는 기능.</p>
-<h3 id="glossary-8"><span lang="en">Tailgating / Piggybacking</span> <span class="term-ko">· 테일게이팅</span></h3>
+<h3 id="glossary-8"><span lang="en">Tailgating / Piggybacking</span> <span class="term-ko">· 테일게이팅</span> <a class="gt-more" href="../glossary.html#t-tailgating">용어집 ↗</a></h3>
 <p>인증된 사람 뒤를 따라 들어가는 침입 수법.</p>
 <h3 id="glossary-9"><span lang="en">Pretexting</span> <span class="term-ko">· 위장</span></h3>
 <p>수리 기사나 배송 등으로 신분을 사칭하는 사회공학.</p>
-<h3 id="glossary-10"><span lang="en">Hot Aisle / Cold Aisle</span> <span class="term-ko">· 핫 아일 / 콜드 아일</span></h3>
+<h3 id="glossary-10"><span lang="en">Hot Aisle / Cold Aisle</span> <span class="term-ko">· 핫 아일 / 콜드 아일</span> <a class="gt-more" href="../glossary.html#t-hot-cold-aisle">용어집 ↗</a></h3>
 <p>데이터센터의 더운 공기와 찬 공기 통로 분리 설계.</p>
 <h3 id="glossary-11"><span lang="en">Positive Pressure</span> <span class="term-ko">· 양압</span></h3>
 <p>내부 기압을 외부보다 높게 유지해 오염 유입을 막는 방식.</p>
@@ -574,7 +583,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>습식, 건식, 사전 작동식, 일제 살수식 스프링클러 방식.</p>
 <h3 id="glossary-14"><span lang="en">Incipient Stage</span> <span class="term-ko">· 초기 단계</span></h3>
 <p>연기 발생 전의 화재 초기 단계. 조기 감지 대상이다.</p>
-<h3 id="glossary-15"><span lang="en">Clean Desk Policy</span> <span class="term-ko">· 깨끗한 책상 정책</span></h3>
+<h3 id="glossary-15"><span lang="en">Clean Desk Policy</span> <span class="term-ko">· 깨끗한 책상 정책</span> <a class="gt-more" href="../glossary.html#t-clean-desk-policy">용어집 ↗</a></h3>
 <p>자리를 비울 때 문서와 매체를 보관하는 저비용 통제.</p>
 <h3 id="glossary-16"><span lang="en">Physical Penetration Test</span> <span class="term-ko">· 물리 침투 테스트</span></h3>
 <p>테일게이팅과 위장 등을 실제로 시험하는 평가. 서면 승인이 필수다.</p>

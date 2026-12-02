@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.12">
@@ -547,7 +556,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>관계자가 모여 시나리오를 놓고 대응을 논의하는 훈련.</p>
 <h3 id="glossary-3"><span lang="en">Structured Walk-through</span> <span class="term-ko">· 워크스루</span></h3>
 <p>계획의 각 단계를 순서대로 따라가며 전제와 자원, 순서를 검증하는 활동.</p>
-<h3 id="glossary-4"><span lang="en">Simulation</span> <span class="term-ko">· 시뮬레이션</span></h3>
+<h3 id="glossary-4"><span lang="en">Simulation</span> <span class="term-ko">· 시뮬레이션</span> <a class="gt-more" href="../glossary.html#t-tabletop-exercise">용어집 ↗</a></h3>
 <p>가상 시나리오를 제시해 참여자가 실제로 역할을 수행하는 훈련. 시스템은 전환하지 않는다.</p>
 <h3 id="glossary-5"><span lang="en">Inject</span> <span class="term-ko">· 상황 주입</span></h3>
 <p>훈련 중 진행자가 단계적으로 제시하는 새로운 상황 정보.</p>

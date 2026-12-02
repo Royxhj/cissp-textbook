@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D5.2">
@@ -378,13 +387,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a> · <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a></td><td>IAAA와 접근 통제의 구조. 이 단원은 식별·인증을 설계한다 (1절)</td></tr>
+<tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a> · <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a></td><td><a class="gt" href="../glossary.html#t-iaaa" title="전체 용어집 — IAAA · 식별·인증·인가·책임추적성">IAAA</a>와 접근 통제의 구조. 이 단원은 식별·인증을 설계한다 (1절)</td></tr>
 <tr><td><a class="xr" href="D5.3.html">D5.3 연합 식별</a></td><td>연합 신원과 제3자 신원 서비스의 상세 (7절)</td></tr>
-<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>역할 기반 인가(RBAC). 그룹과 역할 (4절)</td></tr>
-<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td>Kerberos·RADIUS 등 인증 시스템의 구현 (6절)</td></tr>
-<tr><td><a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>무차별 대입, 크리덴셜 스터핑, Pass the Hash. 인증 수단이 막는 공격 (2절, 9절)</td></tr>
-<tr><td><a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a> · <a class="xr" href="D7.15.html">D7.15 인원 안전</a></td><td>사회공학의 심리 원리와 콜백 확인, MFA 피로·헬프데스크 우회 사례 (2절, 4절)</td></tr>
-<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a> · <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>점프 서버와 PAM (8절)</td></tr>
+<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>역할 기반 인가(<a class="gt" href="../glossary.html#t-rbac" title="전체 용어집 — RBAC · 역할 기반 접근 통제">RBAC</a>). 그룹과 역할 (4절)</td></tr>
+<tr><td><a class="xr" href="D5.6.html">D5.6 인증 시스템</a></td><td><a class="gt" href="../glossary.html#t-kerberos" title="전체 용어집 — Kerberos · 커버로스">Kerberos</a>·<a class="gt" href="../glossary.html#t-radius" title="전체 용어집 — RADIUS · 원격 인증 다이얼인 사용자 서비스">RADIUS</a> 등 인증 시스템의 구현 (6절)</td></tr>
+<tr><td><a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>무차별 대입, 크리덴셜 스터핑, <a class="gt" href="../glossary.html#t-pass-the-hash" title="전체 용어집 — Pass the Hash · 해시 전달 공격">Pass the Hash</a>. 인증 수단이 막는 공격 (2절, 9절)</td></tr>
+<tr><td><a class="xr" href="D1.12.html">D1.12 인식·교육·훈련</a> · <a class="xr" href="D7.15.html">D7.15 인원 안전</a></td><td>사회공학의 심리 원리와 콜백 확인, <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 피로·헬프데스크 우회 사례 (2절, 4절)</td></tr>
+<tr><td><a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a> · <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>점프 서버와 <a class="gt" href="../glossary.html#t-pam" title="전체 용어집 — PAM · 특권 접근 관리">PAM</a> (8절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>AAA와 IAAA</h2>
 <div class="tw"><table>
@@ -440,7 +449,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>CER / EER</b> Crossover Error Rate</td><td>FAR과 FRR이 <b>같아지는 지점</b></td><td>정확도 비교 기준</td></tr>
 </table></div>
 <p>원본은 <b>보안상 더 위험한 것은 FAR(Type II)</b>이라고 정리합니다. 침입자를 들여보내기 때문입니다. FRR이 높으면 불편하지만 보안은 유지됩니다. <b>민감도를 높이면 FAR은 내려가고 FRR은 올라가며</b>, 둘은 맞바꾸는 관계입니다. <b>CER이 낮을수록 전반적으로 우수한 시스템</b>입니다. 고보안 환경에서는 FAR을 낮추고, 늘어난 FRR은 대체 인증 수단으로 보완합니다.</p>
-<p>생체 인증의 고유 문제: <b>취소 불가</b>(비밀번호는 바꿀 수 있지만 지문은 못 바꾼다), 프라이버시(생체 정보 자체가 민감 정보), <b>템플릿 보호</b>(원본이 아닌 변환된 템플릿 저장), 위조(presentation attack) → 생체 검출(liveness detection).</p>
+<p>생체 인증의 고유 문제: <b>취소 불가</b>(비밀번호는 바꿀 수 있지만 지문은 못 바꾼다), 프라이버시(생체 정보 자체가 민감 정보), <b>템플릿 보호</b>(원본이 아닌 변환된 템플릿 저장), 위조(presentation attack) → 생체 검출(<a class="gt" href="../glossary.html#t-liveness-detection" title="전체 용어집 — Liveness Detection · 생체 검출">liveness detection</a>).</p>
 <p><b>원문 사례 — 생체 민감도 조정.</b> 출입 지문 인식기의 FRR이 높아 불만이 많아 민감도를 낮췄더니, FAR이 올라가 타인의 지문이 수락되는 일이 생겼습니다. 민감도를 되돌리고, FRR로 인한 불편은 사원증 병행(Type 2)으로 보완했습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>Type I·II라는 이름을 헷갈리지 않으려면 “첫 번째 실수는 주인을 못 알아본 것, 두 번째 실수는 낯선 사람을 주인으로 착각한 것”으로 기억하면 됩니다. CER은 두 오류가 같아지도록 맞췄을 때의 값이라 제품끼리 비교하는 잣대일 뿐, 실제 운영에서 그 지점에 맞추라는 뜻은 아닙니다. 출입문과 고위험 관리자 접근은 감수할 수 있는 거부 비용이 다르므로 같은 장비라도 다른 민감도로 운영할 수 있습니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D5.2-Q19</div>
@@ -450,7 +459,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s4"><span class="n">4</span>신원 증명과 등록</h2>
 <p>원본의 문장은 <b>인증 체계는 등록 시점의 신원 확인만큼만 신뢰할 수 있다</b>입니다.</p>
 <div class="flow">
-<div class="nd"><b>신원 증명</b> Identity Proofing</div><div class="ar">→</div>
+<div class="nd"><b>신원 증명</b> <a class="gt" href="../glossary.html#t-identity-proofing" title="전체 용어집 — Identity Proofing · 신원 증명">Identity Proofing</a></div><div class="ar">→</div>
 <div class="nd"><b>등록</b> Registration</div><div class="ar">→</div>
 <div class="nd"><b>자격증명 발급</b></div><div class="ar">→</div>
 <div class="nd"><b>사용</b></div><div class="ar">→</div>
@@ -477,7 +486,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D5.2.md §3 신원 증명과 등록, §7 사례 5 · 공식 개요 5.2 “Registration, proofing, and establishment of identity” · 외부 확인: NIST SP 800-63-4·63A-4·63B-4(2025-07) · 기존 문제 Q07 주제</div>
 <h2 id="s5"><span class="n">5</span>그룹과 역할</h2>
 <p>원본의 원칙은 <b>개별 사용자에게 직접 권한을 주지 않는다</b>입니다. 사용자 → 그룹/역할 → 권한 구조로 관리하면 관리가 단순해지고, 일관성이 생기며, 권한 검토가 쉬워지고, 입퇴사·전보를 빨리 반영할 수 있습니다.</p>
-<p><b>역할(Role)은 직무에 대응</b>하고 <b>그룹(Group)은 사용자 묶음</b>입니다. 실무에서는 섞어 쓰지만 RBAC에서 역할은 권한의 집합이라는 의미가 강합니다. 원본은 <b>역할 폭증(role explosion)</b>을 주의시킵니다. 예외를 역할로 계속 만들면 관리가 불가능해집니다.</p>
+<p><b>역할(Role)은 직무에 대응</b>하고 <b>그룹(Group)은 사용자 묶음</b>입니다. 실무에서는 섞어 쓰지만 RBAC에서 역할은 권한의 집합이라는 의미가 강합니다. 원본은 <b>역할 폭증(<a class="gt" href="../glossary.html#t-role-explosion" title="전체 용어집 — Role Explosion · 역할 폭증">role explosion</a>)</b>을 주의시킵니다. 예외를 역할로 계속 만들면 관리가 불가능해집니다.</p>
 <div class="box link"><p><span class="tag">연결</span>RBAC와 다른 인가 모델은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>, 입퇴사·전보 처리는 <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a>·<a class="xr" href="D1.8.html">D1.8 인적 보안</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D5.2.md §3 그룹과 역할 · 공식 개요 5.2 “Groups and Roles”</div>
 <h2 id="s6"><span class="n">6</span>SSO — 한 번의 인증</h2>
@@ -487,16 +496,16 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>중앙 집중 정책</td><td>침해 시 <b>모든 시스템 노출</b></td></tr>
 <tr><td>감사 일원화</td><td>가용성 의존, 초기 구축 복잡</td></tr>
 </table></div>
-<p>원본은 SSO를 <b>“왕국의 열쇠(keys to the kingdom)”</b>라고 부릅니다. 그래서 SSO 계정에는 강한 MFA가 필수이고, 세션 관리와 이상 탐지가 중요해집니다. 전통적 SSO의 대표가 Kerberos입니다.</p>
+<p>원본은 <a class="gt" href="../glossary.html#t-sso" title="전체 용어집 — SSO · 단일 인증">SSO</a>를 <b>“왕국의 열쇠(keys to the kingdom)”</b>라고 부릅니다. 그래서 SSO 계정에는 강한 MFA가 필수이고, 세션 관리와 이상 탐지가 중요해집니다. 전통적 SSO의 대표가 Kerberos입니다.</p>
 <div class="box link"><p><span class="tag">연결</span>Kerberos의 동작은 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>, Kerberos를 노리는 공격은 <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D5.2.md §3 SSO · 공식 개요 5.2 “Single sign-on (SSO)”</div>
 <h2 id="s7"><span class="n">7</span>연합 신원 관리</h2>
-<p>SSO가 한 조직 안이라면 <b>연합(Federated Identity)</b>은 <b>서로 다른 신뢰 도메인 사이</b>에서 신원을 공유합니다. 신원을 검증하고 주장을 발급하는 쪽이 <b>IdP(Identity Provider)</b>, 그 주장을 믿고 접근을 허용하는 쪽이 <b>SP/RP(Service Provider / Relying Party)</b>입니다.</p>
+<p>SSO가 한 조직 안이라면 <b>연합(<a class="gt" href="../glossary.html#t-federated-identity" title="전체 용어집 — Federated Identity · 연합 식별">Federated Identity</a>)</b>은 <b>서로 다른 신뢰 도메인 사이</b>에서 신원을 공유합니다. 신원을 검증하고 주장을 발급하는 쪽이 <b>IdP(Identity Provider)</b>, 그 주장을 믿고 접근을 허용하는 쪽이 <b>SP/RP(Service Provider / Relying Party)</b>입니다.</p>
 <div class="tw"><table>
 <tr><th>프로토콜</th><th>목적</th><th>형식</th></tr>
-<tr><td><b>SAML 2.0</b></td><td><b>인증 + 속성 전달</b>(기업 웹 SSO 표준)</td><td>XML</td></tr>
-<tr><td><b>OAuth 2.0</b></td><td><b>인가(위임)</b> — 인증이 아니다</td><td>JSON/REST</td></tr>
-<tr><td><b>OIDC</b></td><td>OAuth 위의 <b>인증 계층</b>(ID 토큰, JWT)</td><td>JSON/JWT</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-saml" title="전체 용어집 — SAML 2.0 · 보안 주장 표기 언어">SAML 2.0</a></b></td><td><b>인증 + 속성 전달</b>(기업 웹 SSO 표준)</td><td>XML</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-oauth2" title="전체 용어집 — OAuth 2.0 · OAuth 2.0">OAuth 2.0</a></b></td><td><b>인가(위임)</b> — 인증이 아니다</td><td>JSON/REST</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-oidc" title="전체 용어집 — OIDC · 오픈아이디 커넥트">OIDC</a></b></td><td>OAuth 위의 <b>인증 계층</b>(ID 토큰, JWT)</td><td>JSON/JWT</td></tr>
 </table></div>
 <p>원본이 가장 강조하는 구분은 <b>OAuth 2.0은 인가 프레임워크이지 인증 프로토콜이 아니다</b>입니다. OAuth는 “이 앱이 내 사진에 접근해도 좋다”는 권한 위임을 다루고, “이 사람이 누구인가”는 알려 주지 않습니다.</p>
 <p><b>원문 사례 — OAuth를 인증으로 오용.</b> 개발팀이 OAuth 액세스 토큰을 받으면 “로그인된 사용자”로 처리했는데, 토큰이 어느 사용자의 것인지 보장되지 않아 다른 앱에서 발급된 토큰을 제출하는 공격이 가능했습니다. OIDC의 ID 토큰으로 바꾸고 발급 대상(aud)과 발급자(iss)를 검증했습니다.</p>
@@ -510,7 +519,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s8-pwless">패스워드리스 인증</h3>
 <div class="tw"><table>
 <tr><th>방식</th><th>설명</th></tr>
-<tr><td><b>FIDO2 / WebAuthn</b></td><td>하드웨어 키나 플랫폼 인증기, 공개키 기반</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-fido2-webauthn" title="전체 용어집 — FIDO2 / WebAuthn · FIDO2 / 웹인증">FIDO2 / WebAuthn</a></b></td><td>하드웨어 키나 플랫폼 인증기, 공개키 기반</td></tr>
 <tr><td><b>패스키</b> Passkey</td><td>기기 사이에 동기화되는 FIDO 자격증명</td></tr>
 <tr><td>인증서 기반</td><td>스마트카드, 기기 인증서</td></tr>
 <tr><td>매직 링크</td><td>메일 링크(메일 계정 보안에 의존)</td></tr>
@@ -529,7 +538,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>세션 고정 방지</b></td><td>인증 후 세션 ID <b>재발급</b></td></tr>
 <tr><td>동시 세션 제한</td><td>비정상 다중 접속 탐지</td></tr>
 </table></div>
-<p><b>세션 고정(session fixation)</b>은 공격자가 미리 만든 세션 ID를 피해자가 쓰게 한 뒤, 피해자가 로그인하면 그 세션을 가로채는 공격입니다. <b>로그인 시점에 세션 ID를 새로 발급</b>하면 막을 수 있습니다. 원본은 <b>제로 트러스트에서는 세션 내내 지속 평가</b>한다고 덧붙입니다.</p>
+<p><b>세션 고정(<a class="gt" href="../glossary.html#t-session-fixation" title="전체 용어집 — Session Fixation · 세션 고정">session fixation</a>)</b>은 공격자가 미리 만든 세션 ID를 피해자가 쓰게 한 뒤, 피해자가 로그인하면 그 세션을 가로채는 공격입니다. <b>로그인 시점에 세션 ID를 새로 발급</b>하면 막을 수 있습니다. 원본은 <b>제로 트러스트에서는 세션 내내 지속 평가</b>한다고 덧붙입니다.</p>
 <p><b>원문 사례 — 세션 고정.</b> 로그인 후에도 세션 ID가 그대로 유지되는 구현이라, 공격자가 특정 세션 ID가 담긴 링크를 보내고 피해자가 그 링크로 로그인하자 같은 세션으로 접근할 수 있었습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>관리자가 피싱에 강한 인증으로 로그인한 뒤, 병원 현장의 공용 지원 단말에 브라우저를 열어 두고 자리를 떴습니다. 두 시간 뒤에도 그 브라우저로 고위험 설정 변경을 할 수 있다면, 처음의 강한 인증은 의미가 줄어듭니다. 관리자 세션에는 유휴·절대 만료를 짧게 두고, 설정 변경 같은 고위험 작업 앞에는 재인증을 요구합니다. 인증의 강도와 세션의 수명은 함께 설계해야 합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>지속 평가와 제로 트러스트는 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>, 세션 관련 코드 취약점은 <a class="xr" href="D8.5.html">D8.5 안전한 코딩</a>에서 다룹니다.</p></div>
@@ -559,7 +568,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div></details>
 <a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="quiz" id="question-5"><div class="qh">원본 연습문제 · D5.2-Q13</div>
-<p>관리되는 노트북을 사내 네트워크에 인증시키는 적절한 방식은?</p><ol type="A"><li>모든 사내 노트북에 설정된 공유 사전 공유 키.</li><li>사용자가 이미 인증되었으므로 사용자 자신의 비밀번호.</li><li>사내 PKI 가 발급한 기기 인증서를 가능한 경우 하드웨어에 저장하고 802.1X 로 검증하며 인증서 생애주기와 폐기를 관리한다.</li><li>기기마다 고유한 하드웨어 주소가 있으므로 MAC 주소 허용 목록.</li></ol>
+<p>관리되는 노트북을 사내 네트워크에 인증시키는 적절한 방식은?</p><ol type="A"><li>모든 사내 노트북에 설정된 공유 사전 공유 키.</li><li>사용자가 이미 인증되었으므로 사용자 자신의 비밀번호.</li><li>사내 PKI 가 발급한 기기 인증서를 가능한 경우 하드웨어에 저장하고 <a class="gt" href="../glossary.html#t-dot1x" title="전체 용어집 — 802.1X · 802.1X 포트 기반 접근 통제">802.1X</a> 로 검증하며 인증서 생애주기와 폐기를 관리한다.</li><li>기기마다 고유한 하드웨어 주소가 있으므로 <a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a> 주소 허용 목록.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 C.</b> MAC 주소는 쉽게 위조되므로 인증 수단이 아니다. 공유 키는 한 기기에서 유출되면 전체가 뚫린다. 사용자 비밀번호는 사용자를 증명하지 기기를 증명하지 않으므로 비관리 기기에서의 접근을 구분하지 못한다. 기기별 인증서를 하드웨어에 보관하고 폐기 체계를 갖추는 것이 표준적 방식이다.</p><ul><li>A · 공유 키는 단일 유출로 전체가 무력화된다.</li><li>B · 사용자 인증은 기기 인증을 대체하지 않는다.</li><li>D · MAC 주소는 위조가 쉽다.</li></ul><div class="src">원문 위치 · D5.2-Q13</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <h2 id="recall"><span class="n">12</span>핵심 개념을 내 말로 설명하기</h2>
 <div class="quiz"><div class="qh">복습</div><p>신원 증명, 인증, 세션 만료는 각각 어느 순간을 보호하나요?</p><details class="ans"><summary>설명 확인하기</summary><div><p>신원 증명은 계정을 실제 주체에게 연결하는 등록 과정입니다. 인증은 현재 요청자가 등록한 인증 수단을 보유하는지 확인합니다. 세션 만료는 인증 뒤 그 권한이 계속 쓰이는 시간을 제한합니다.</p></div></details></div>
@@ -581,39 +590,39 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D5.2.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 “시험 포인트” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">14</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">AAA — Authentication, Authorization, Accounting / IAAA — Identification, Authentication, Authorization, Accountability</span> <span class="term-ko">· 인증·인가·활동 기록 / 식별을 포함한 접근 확인과 책임추적</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">AAA — Authentication, Authorization, Accounting / IAAA — Identification, Authentication, Authorization, Accountability</span> <span class="term-ko">· 인증·인가·활동 기록 / 식별을 포함한 접근 확인과 책임추적</span> <a class="gt-more" href="../glossary.html#t-iaaa">용어집 ↗</a></h3>
 <p>인증·인가·계정관리, 그리고 앞에 식별을 더한 네 단계.</p>
 <h3 id="glossary-2"><span lang="en">Type 1 / 2 / 3 Factor</span> <span class="term-ko">· 지식 / 소유 / 생체 특성 요소</span></h3>
 <p>지식(아는 것), 소유(가진 것), 생체(고유 특성).</p>
-<h3 id="glossary-3"><span lang="en">MFA — Multi-Factor Authentication</span> <span class="term-ko">· 다중 요소 인증</span></h3>
+<h3 id="glossary-3"><span lang="en">MFA — Multi-Factor Authentication</span> <span class="term-ko">· 다중 요소 인증</span> <a class="gt-more" href="../glossary.html#t-mfa">용어집 ↗</a></h3>
 <p>서로 다른 유형의 인증 요소를 둘 이상 사용하는 것. 같은 유형 둘은 다중요소가 아니다.</p>
-<h3 id="glossary-4"><span lang="en">FRR / FAR / CER — False Rejection Rate / False Acceptance Rate / Crossover Error Rate</span> <span class="term-ko">· 오거부율 / 오수락률 / 교차 오류율</span></h3>
+<h3 id="glossary-4"><span lang="en">FRR / FAR / CER — False Rejection Rate / False Acceptance Rate / Crossover Error Rate</span> <span class="term-ko">· 오거부율 / 오수락률 / 교차 오류율</span> <a class="gt-more" href="../glossary.html#t-far-frr-cer">용어집 ↗</a></h3>
 <p>정당한 사용자 거부율(Type I), 부정한 사용자 수락률(Type II), 두 값이 같아지는 교차 오류율.</p>
-<h3 id="glossary-5"><span lang="en">Identity Proofing</span> <span class="term-ko">· 신원 증명</span></h3>
+<h3 id="glossary-5"><span lang="en">Identity Proofing</span> <span class="term-ko">· 신원 증명</span> <a class="gt-more" href="../glossary.html#t-identity-proofing">용어집 ↗</a></h3>
 <p>등록 시점에 주장한 신원이 실제인지 확인하는 과정.</p>
-<h3 id="glossary-6"><span lang="en">IAL / AAL / FAL — Identity Assurance Level / Authentication Assurance Level / Federation Assurance Level</span> <span class="term-ko">· 신원 확인 / 인증 / 연합 보증 수준</span></h3>
+<h3 id="glossary-6"><span lang="en">IAL / AAL / FAL — Identity Assurance Level / Authentication Assurance Level / Federation Assurance Level</span> <span class="term-ko">· 신원 확인 / 인증 / 연합 보증 수준</span> <a class="gt-more" href="../glossary.html#t-ial-aal-fal">용어집 ↗</a></h3>
 <p>NIST SP 800-63 의 신원 증명·인증·연합 보증 수준. 독립적으로 선택한다.</p>
-<h3 id="glossary-7"><span lang="en">SSO — Single Sign-On</span> <span class="term-ko">· 단일 로그인</span></h3>
+<h3 id="glossary-7"><span lang="en">SSO — Single Sign-On</span> <span class="term-ko">· 단일 로그인</span> <a class="gt-more" href="../glossary.html#t-sso">용어집 ↗</a></h3>
 <p>한 번 인증으로 여러 시스템에 접근하는 방식. 단일 실패점이 되기도 한다.</p>
 <h3 id="glossary-8"><span lang="en">Federation</span> <span class="term-ko">· 연합</span></h3>
 <p>서로 다른 신뢰 도메인 간에 신원을 공유하는 체계.</p>
 <h3 id="glossary-9"><span lang="en">Identity Provider (IdP) / Service Provider (SP) / Relying Party (RP)</span> <span class="term-ko">· 신원 제공자 / 서비스 제공자 또는 신뢰 당사자</span></h3>
 <p>신원을 검증해 주장을 발급하는 주체와, 그 주장을 신뢰해 접근을 허용하는 주체.</p>
-<h3 id="glossary-10"><span lang="en">SAML 2.0 — Security Assertion Markup Language</span> <span class="term-ko">· 보안 주장 마크업 언어 2.0</span></h3>
+<h3 id="glossary-10"><span lang="en">SAML 2.0 — Security Assertion Markup Language</span> <span class="term-ko">· 보안 주장 마크업 언어 2.0</span> <a class="gt-more" href="../glossary.html#t-saml">용어집 ↗</a></h3>
 <p>XML 기반 인증·속성 전달 표준. 기업 웹 SSO 에 널리 쓰인다.</p>
-<h3 id="glossary-11"><span lang="en">OAuth 2.0</span> <span class="term-ko">· 위임 인가 프레임워크</span></h3>
+<h3 id="glossary-11"><span lang="en">OAuth 2.0</span> <span class="term-ko">· 위임 인가 프레임워크</span> <a class="gt-more" href="../glossary.html#t-oauth2">용어집 ↗</a></h3>
 <p>권한 위임을 위한 <strong>인가</strong> 프레임워크. 인증 프로토콜이 아니다.</p>
-<h3 id="glossary-12"><span lang="en">OIDC — OpenID Connect</span> <span class="term-ko">· 오픈아이디 연결 인증 계층</span></h3>
+<h3 id="glossary-12"><span lang="en">OIDC — OpenID Connect</span> <span class="term-ko">· 오픈아이디 연결 인증 계층</span> <a class="gt-more" href="../glossary.html#t-oidc">용어집 ↗</a></h3>
 <p>OAuth 2.0 위에 인증 계층을 더한 규격. ID 토큰으로 신원을 전달한다.</p>
-<h3 id="glossary-13"><span lang="en">FIDO2 / WebAuthn</span> <span class="term-ko">· 피싱 저항 인증 표준 계열 / 웹 인증 API</span></h3>
+<h3 id="glossary-13"><span lang="en">FIDO2 / WebAuthn</span> <span class="term-ko">· 피싱 저항 인증 표준 계열 / 웹 인증 API</span> <a class="gt-more" href="../glossary.html#t-fido2-webauthn">용어집 ↗</a></h3>
 <p>공개키 기반 패스워드리스 인증 표준. 출처에 묶여 피싱 저항성을 제공한다.</p>
 <h3 id="glossary-14"><span lang="en">Passkey</span> <span class="term-ko">· 패스키</span></h3>
 <p>기기 간 동기화되는 FIDO 자격증명.</p>
-<h3 id="glossary-15"><span lang="en">Session Fixation</span> <span class="term-ko">· 세션 고정</span></h3>
+<h3 id="glossary-15"><span lang="en">Session Fixation</span> <span class="term-ko">· 세션 고정</span> <a class="gt-more" href="../glossary.html#t-session-fixation">용어집 ↗</a></h3>
 <p>공격자가 지정한 세션 ID 를 피해자가 사용하게 해 세션을 탈취하는 공격.</p>
 <h3 id="glossary-16"><span lang="en">JIT — Just-In-Time</span> <span class="term-ko">· 적시 접근 권한 부여</span></h3>
 <p>필요한 순간에만 권한이나 계정을 제공하고 회수하는 방식.</p>
-<h3 id="glossary-17"><span lang="en">MFA Fatigue</span> <span class="term-ko">· MFA 피로 공격</span></h3>
+<h3 id="glossary-17"><span lang="en">MFA Fatigue</span> <span class="term-ko">· MFA 피로 공격</span> <a class="gt-more" href="../glossary.html#t-mfa-fatigue">용어집 ↗</a></h3>
 <p>반복적인 푸시 승인 요청으로 사용자의 실수 승인을 유도하는 공격.</p>
 <div class="src">원문 위치 · D5.2.md §4 주요 용어 정리</div>
 </div></details>

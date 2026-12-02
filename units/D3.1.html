@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.1">
@@ -379,7 +388,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>도메인 3은 “안전하게 설계하고 만드는 법”입니다. 이 단원의 원칙이 뒤의 보안 모델(3.2), 통제 선택(3.3), 시스템 보안 기능(3.4), 취약점 평가(3.5)의 기준이 됩니다.</p>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D1.10.html">D1.10 위협 모델링</a></td><td>원칙 1 위협 모델링의 방법(STRIDE, 데이터 흐름도, 신뢰 경계) (1절)</td></tr>
+<tr><td><a class="xr" href="D1.10.html">D1.10 위협 모델링</a></td><td>원칙 1 위협 모델링의 방법(<a class="gt" href="../glossary.html#t-stride" title="전체 용어집 — STRIDE · 위협 분류 체계">STRIDE</a>, 데이터 흐름도, 신뢰 경계) (1절)</td></tr>
 <tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a> · <a class="xr" href="D1.8.html">D1.8 인적 보안</a></td><td>알 필요성·최소권한, 권한 누적, 직무 분리와 이중 통제 (2절, 6절)</td></tr>
 <tr><td><a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a> · <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a></td><td>“기본값이 곧 정책”, 데이터 최소화·목적 제한 (4절, 9절)</td></tr>
 <tr><td><a class="xr" href="D3.2.html">D3.2 보안 모델</a> · <a class="xr" href="D3.4.html">D3.4 시스템 보안 기능</a></td><td>원칙을 형식 규칙으로 만든 보안 모델, TCB와 참조 모니터 (7절)</td></tr>
@@ -390,31 +399,31 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>원본의 공통 전제는 <b>보안은 나중에 덧붙일 수 없다</b>입니다. 설계에 들어가지 않은 보안은 나중에 넣으려면 비용이 크게 늘거나 아예 불가능해집니다. 핵심 구조를 바꿔야 하는 문제를 운영 단계에서 발견하면 바꿀 범위가 그만큼 커지기 때문입니다.</p>
 <div class="tw"><table>
 <tr><th>번호</th><th>원칙</th><th>한 줄 질문</th></tr>
-<tr><td>1</td><td>위협 모델링 Threat modeling</td><td>무엇이 잘못될 수 있는가</td></tr>
-<tr><td>2</td><td>최소권한 Least privilege</td><td>권한이 필요한 만큼, 필요한 동안만인가</td></tr>
+<tr><td>1</td><td>위협 모델링 <a class="gt" href="../glossary.html#t-threat-modeling" title="전체 용어집 — Threat Modeling · 위협 모델링">Threat modeling</a></td><td>무엇이 잘못될 수 있는가</td></tr>
+<tr><td>2</td><td>최소권한 <a class="gt" href="../glossary.html#t-least-privilege" title="전체 용어집 — Least Privilege · 최소권한">Least privilege</a></td><td>권한이 필요한 만큼, 필요한 동안만인가</td></tr>
 <tr><td>3</td><td>심층 방어 Defense in depth</td><td>성격이 다른 통제가 겹쳐 있는가</td></tr>
-<tr><td>4</td><td>안전한 기본값 Secure defaults</td><td>아무 설정도 안 하면 안전한가</td></tr>
-<tr><td>5</td><td>안전한 실패 Fail securely</td><td>고장 나면 어느 쪽으로 넘어지는가</td></tr>
+<tr><td>4</td><td>안전한 기본값 <a class="gt" href="../glossary.html#t-secure-defaults" title="전체 용어집 — Secure Defaults · 안전한 기본값">Secure defaults</a></td><td>아무 설정도 안 하면 안전한가</td></tr>
+<tr><td>5</td><td>안전한 실패 <a class="gt" href="../glossary.html#t-fail-securely" title="전체 용어집 — Fail Securely · 안전한 실패">Fail securely</a></td><td>고장 나면 어느 쪽으로 넘어지는가</td></tr>
 <tr><td>6</td><td>직무 분리 Segregation of Duties</td><td>한 사람이 혼자 끝낼 수 있는가</td></tr>
 <tr><td>7</td><td>단순하고 작게 Keep it simple and small</td><td>검증할 수 있을 만큼 작은가</td></tr>
-<tr><td>8</td><td>제로 트러스트 / 신뢰하되 검증 Zero trust / Trust but verify</td><td>위치를 믿고 있지 않은가</td></tr>
+<tr><td>8</td><td>제로 트러스트 / 신뢰하되 검증 <a class="gt" href="../glossary.html#t-zero-trust" title="전체 용어집 — Zero Trust · 제로 트러스트">Zero trust</a> / Trust but verify</td><td>위치를 믿고 있지 않은가</td></tr>
 <tr><td>9</td><td>설계 단계 프라이버시 Privacy by design</td><td>개인정보 보호가 설계에 들어 있는가</td></tr>
 <tr><td>10</td><td>공동 책임 Shared responsibility</td><td>누가 어디까지 책임지는가</td></tr>
-<tr><td>11</td><td>SASE Secure access service edge</td><td>사용자 가까이에서 정책을 집행하는가</td></tr>
+<tr><td>11</td><td>SASE <a class="gt" href="../glossary.html#t-sase" title="전체 용어집 — Secure Access Service Edge · 보안 접근 서비스 엣지">Secure access service edge</a></td><td>사용자 가까이에서 정책을 집행하는가</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>위협 모델링</h2>
-<p>설계 단계에서 <b>무엇이 잘못될 수 있는지</b>를 체계적으로 찾아내는 일입니다. 방법(STRIDE, PASTA, 데이터 흐름도와 신뢰 경계)은 <a class="xr" href="D1.10.html">D1.10 위협 모델링</a>에서 자세히 다뤘습니다.</p>
+<p>설계 단계에서 <b>무엇이 잘못될 수 있는지</b>를 체계적으로 찾아내는 일입니다. 방법(STRIDE, <a class="gt" href="../glossary.html#t-pasta" title="전체 용어집 — PASTA · 공격 시뮬레이션 및 위협 분석 프로세스">PASTA</a>, 데이터 흐름도와 신뢰 경계)은 <a class="xr" href="D1.10.html">D1.10 위협 모델링</a>에서 자세히 다뤘습니다.</p>
 <p>원본은 설계 원칙으로서 위협 모델링의 의미를 이렇게 정리합니다. <b>다른 모든 원칙을 어디에 적용할지 알려 준다.</b> 위협을 모르면 심층 방어의 계층을 어디에 둘지, 무엇을 최소권한으로 묶을지 정할 수 없습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>위협 모델이 설계 문서에서 끝나면 효과가 반만 남습니다. 새로 생긴 신뢰 경계마다 “여기에 어떤 통제가 꼭 있어야 하는가”를 정하고, 그것을 시험 항목으로 바꿔야 구현이 설계를 따랐는지 확인할 수 있습니다. 예를 들어 승인 API와 조회 API의 역할이 다르면, 설계 문서에는 역할별 동작을, 시험에는 “잘못된 역할로 호출하면 거부되는가”를 남깁니다.</p></div>
 <div class="src">원문 위치: D3.1.md §2 11원칙 목록·공통 전제, §3 1) 위협 모델링 · 공식 개요 3.1 “Threat modeling”</div>
 <h2 id="s2"><span class="n">2</span>최소권한</h2>
 <p>주체에게 <b>업무 수행에 필요한 최소한의 권한만, 필요한 기간만</b> 부여합니다.</p>
 <ul>
-<li><b>알 필요성(need-to-know)</b>과 함께 적용된다</li>
+<li><b>알 필요성(<a class="gt" href="../glossary.html#t-need-to-know" title="전체 용어집 — Need-to-know · 알 필요성">need-to-know</a>)</b>과 함께 적용된다</li>
 <li><b>적시 권한(Just-in-Time, JIT)</b> — 필요할 때만 일시적으로 권한을 올린다</li>
 <li><b>적정 관리(Just-Enough-Administration, JEA)</b> — 전체 관리자 대신 작업별 최소 권한</li>
 </ul>
-<p>위반의 대표 증상이 <b>권한 누적(Privilege Creep)</b>입니다.</p>
+<p>위반의 대표 증상이 <b>권한 누적(<a class="gt" href="../glossary.html#t-privilege-creep" title="전체 용어집 — Privilege Creep · 권한 누적">Privilege Creep</a>)</b>입니다.</p>
 <div class="box add"><p><span class="tag">보충</span>“필요한 기간만”이라는 부분이 자주 빠집니다. 상시 관리자 권한은 그 계정이 탈취되는 순간 공격자에게 그대로 넘어갑니다. 적시 권한은 평소에는 권한이 없고, 작업할 때 승인을 받아 정해진 시간만 권한을 갖게 합니다. 탈취되더라도 권한이 없는 시간대가 대부분이 되므로 피해 가능성이 줄어듭니다. 적정 관리는 “서버 관리자” 대신 “이 서비스 재시작만 가능” 같은 좁은 권한을 줍니다.</p></div>
 <div class="box ex"><p><span class="tag">가상 예시</span>현장 장비의 원격 지원 계정이 모든 장비에 대해 상시 관리자 권한을 가지고 있다고 합시다. 최소권한을 적용하면 ① 엔지니어는 지원 요청이 들어온 장비에만 ② 요청 승인 후 몇 시간만 ③ 로그 수집과 진단 명령만 가능한 권한을 받습니다. 펌웨어 교체처럼 큰 작업은 별도 승인을 거칩니다. 지원 계정 하나가 유출되어도 모든 장비가 동시에 위험해지지 않습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>최소권한과 알 필요성의 차이(할 수 있는 것 vs 볼 수 있는 것)는 <a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a>, 권한 누적은 <a class="xr" href="D1.8.html">D1.8 인적 보안</a>, 특권 계정 관리는 <a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a>, 권한을 부여하고 회수하는 생애주기는 <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a>에서 다룹니다.</p></div>
@@ -434,7 +443,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <h3 id="s3-how">단순히 많이 쌓는 것이 아니다</h3>
 <p>원본은 <b>같은 유형의 통제를 겹치면 같은 공격에 함께 뚫린다</b>고 경고합니다. 성격이 다른 통제를 배치해야 합니다. 예방·탐지·대응을 섞고, 관리적·기술적·물리적 통제를 섞습니다. 단일 장애점(SPOF) 제거와 짝을 이루는 개념입니다.</p>
-<p><b>원문 사례 — 심층 방어를 잘못 이해한 경우.</b> 조직이 서로 다른 벤더의 방화벽 3대를 직렬로 두고 심층 방어라고 불렀습니다. 같은 유형의 통제라서 애플리케이션 계층 공격은 세 대를 모두 그대로 통과했습니다. 조직은 방화벽(네트워크) + WAF(애플리케이션) + 입력 검증(코드) + 최소권한 DB 계정(데이터)으로 바꿨습니다.</p>
+<p><b>원문 사례 — 심층 방어를 잘못 이해한 경우.</b> 조직이 서로 다른 벤더의 방화벽 3대를 직렬로 두고 심층 방어라고 불렀습니다. 같은 유형의 통제라서 애플리케이션 계층 공격은 세 대를 모두 그대로 통과했습니다. 조직은 방화벽(네트워크) + <a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a>(애플리케이션) + 입력 검증(코드) + 최소권한 DB 계정(데이터)으로 바꿨습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>방화벽 세 대가 실패한 이유는 셋 다 같은 질문(“이 패킷의 주소와 포트가 허용되는가”)만 했기 때문입니다. 애플리케이션 공격은 허용된 포트로 들어오므로 셋 모두 “예”라고 답합니다. 계층을 설계할 때는 “각 계층이 서로 다른 질문을 하는가”를 확인하면 됩니다. 원본 사례의 바뀐 구성은 네트워크(누가 어디로), 애플리케이션(요청 내용이 정상인가), 코드(입력이 기대한 형식인가), 데이터(이 계정이 이 테이블을 지울 수 있는가)로 네 가지 다른 질문을 합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>통제의 기능 분류(예방·탐지·교정 등)와 유형 분류(관리적·기술적·물리적)는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>, 네트워크 분할은 <a class="xr" href="D4.1.html">D4.1 네트워크 아키텍처</a>, WAF와 IPS의 운영은 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>, 입력 검증은 <a class="xr" href="D8.5.html">D8.5 안전한 코딩</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D3.1-Q01</div>
@@ -495,7 +504,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ul>
 <li><b>공격면 최소화</b> — 기능이 적을수록 취약점도 적다</li>
 <li><b>메커니즘의 경제성(Economy of Mechanism)</b> — 보호 메커니즘은 작고 단순해야 검증할 수 있다</li>
-<li><b>TCB(Trusted Computing Base)를 작게</b> — 보안을 강제하는 하드웨어·소프트웨어·펌웨어의 집합. 신뢰해야 하는 부분이 작을수록 검증이 쉽다</li>
+<li><b>TCB(<a class="gt" href="../glossary.html#t-tcb" title="전체 용어집 — Trusted Computing Base · 신뢰 컴퓨팅 기반">Trusted Computing Base</a>)를 작게</b> — 보안을 강제하는 하드웨어·소프트웨어·펌웨어의 집합. 신뢰해야 하는 부분이 작을수록 검증이 쉽다</li>
 </ul>
 <p>원본은 이것이 Saltzer와 Schroeder(1975)의 고전적 설계 원칙과 직접 이어진다고 설명합니다. 그 원칙 목록에는 메커니즘의 경제성, 안전한 기본값, 완전한 조정, 개방 설계, 권한 분리, 최소권한, 공통 메커니즘 최소화, 심리적 수용성이 있습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>Saltzer·Schroeder 목록과 공식 11원칙을 나란히 놓으면 겹치는 것이 많습니다(안전한 기본값, 최소권한, 권한 분리 ≈ 직무 분리, 경제성 ≈ 단순하고 작게). 목록에만 있는 <b>완전한 조정(complete mediation)</b>은 모든 접근을 매번 검사하라는 뜻으로, 제로 트러스트의 “매 요청마다 검증”과 같은 생각입니다. <b>심리적 수용성(psychological acceptability)</b>은 사용자가 받아들일 수 있어야 통제가 작동한다는 뜻으로, 이 교재가 여러 번 본 “과잉 통제는 우회를 낳는다”의 원형입니다.</p></div>
@@ -515,7 +524,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="nd"><b>자원</b>세션 단위 허용</div>
 </div>
 <ul>
-<li><b>PDP(Policy Decision Point)</b> — 접근 허용 여부를 결정</li>
+<li><b>PDP(<a class="gt" href="../glossary.html#t-policy" title="전체 용어집 — Policy · 정책">Policy</a> Decision Point)</b> — 접근 허용 여부를 결정</li>
 <li><b>PEP(Policy Enforcement Point)</b> — 결정을 집행</li>
 <li>모든 자원에 대한 <b>명시적 검증</b></li>
 <li><b>최소권한</b>과 세션 단위 접근</li>
@@ -539,7 +548,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li><b>가시성과 투명성</b></li>
 <li>이용자 프라이버시 존중</li>
 </ol>
-<p>실무에서는 <b>데이터 최소화, 목적 제한, 보존 기간 설정, 가명화</b>로 나타나고, GDPR 제25조(Data protection by design and by default)가 이를 법적 요구로 명문화했습니다.</p>
+<p>실무에서는 <b>데이터 최소화, 목적 제한, 보존 기간 설정, 가명화</b>로 나타나고, <a class="gt" href="../glossary.html#t-gdpr" title="전체 용어집 — GDPR · EU 일반 개인정보보호법">GDPR</a> 제25조(Data protection by design and by default)가 이를 법적 요구로 명문화했습니다.</p>
 <div class="box link"><p><span class="tag">연결</span>최소 수집·목적 제한·보존은 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>, 가명화와 익명화는 <a class="xr" href="D2.6.html">D2.6 데이터 보안 통제</a>, GDPR의 원칙과 정보주체 권리는 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 다뤘습니다. “기본값으로서의 프라이버시”는 4절의 안전한 기본값을 개인정보에 적용한 것입니다.</p></div>
 <div class="src">원문 위치: D3.1.md §3 9) 설계 단계 프라이버시, §4 Privacy by Design, §6 GDPR Article 25 · 공식 개요 3.1 “Privacy by design”</div>
 <h2 id="s10"><span class="n">10</span>공동 책임</h2>
@@ -564,7 +573,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>전통 모델은 모든 트래픽을 본사 데이터센터로 끌어와(백홀, backhaul) 검사한 뒤 내보냈습니다. 그런데 사용자는 어디에나 있고 애플리케이션은 클라우드에 있습니다. 집에서 클라우드 서비스를 쓰는데 본사를 거쳐 가면 지연이 생기고 비효율적입니다. <b>SASE(Secure Access Service Edge)</b>는 네트워크 기능과 보안 기능을 클라우드에서 통합해 <b>사용자와 가까운 엣지에서 정책을 집행</b>합니다.</p>
 <div class="tw"><table>
 <tr><th>영역</th><th>구성 요소</th></tr>
-<tr><td>네트워크</td><td>SD-WAN</td></tr>
+<tr><td>네트워크</td><td><a class="gt" href="../glossary.html#t-sd-wan" title="전체 용어집 — SD-WAN · 소프트웨어 정의 광역망">SD-WAN</a></td></tr>
 <tr><td>보안</td><td><b>ZTNA</b>(제로 트러스트 네트워크 접근)</td></tr>
 <tr><td>보안</td><td><b>CASB</b>(클라우드 접근 보안 중개)</td></tr>
 <tr><td>보안</td><td><b>SWG</b>(보안 웹 게이트웨이)</td></tr>
@@ -627,29 +636,29 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D3.1.md §8 CISSP 시험 관점, §9 핵심 암기 요약(16항목). 원본의 “대체로 오답”, “틀린 적용” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 NIST SP 800-160 Vol.1(시스템 보안 엔지니어링), OWASP Security Design Principles, ISO/IEC 27001/27002는 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">16</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Least Privilege</span> <span class="term-ko">· 최소권한</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Least Privilege</span> <span class="term-ko">· 최소권한</span> <a class="gt-more" href="../glossary.html#t-least-privilege">용어집 ↗</a></h3>
 <p>업무 수행에 필요한 최소한의 권한만 필요한 기간만 부여하는 원칙.</p>
 <h3 id="glossary-2"><span lang="en">Defense in Depth</span> <span class="term-ko">· 심층 방어</span></h3>
 <p>서로 다른 성격의 통제를 여러 계층에 중첩해 하나가 뚫려도 다음이 막게 하는 설계.</p>
-<h3 id="glossary-3"><span lang="en">Secure Defaults</span> <span class="term-ko">· 안전한 기본값</span></h3>
+<h3 id="glossary-3"><span lang="en">Secure Defaults</span> <span class="term-ko">· 안전한 기본값</span> <a class="gt-more" href="../glossary.html#t-secure-defaults">용어집 ↗</a></h3>
 <p>설정하지 않았을 때 가장 안전한 상태가 되도록 하는 원칙. 기본 거부가 대표적이다.</p>
-<h3 id="glossary-4"><span lang="en">Fail Securely</span> <span class="term-ko">· 안전한 실패</span></h3>
+<h3 id="glossary-4"><span lang="en">Fail Securely</span> <span class="term-ko">· 안전한 실패</span> <a class="gt-more" href="../glossary.html#t-fail-securely">용어집 ↗</a></h3>
 <p>시스템 실패 시 안전한 상태로 떨어지게 하는 원칙. 보호 대상에 따라 차단(fail-closed) 또는 개방(fail-open)을 택한다.</p>
 <h3 id="glossary-5"><span lang="en">Economy of Mechanism</span> <span class="term-ko">· 메커니즘의 경제성</span></h3>
 <p>보호 메커니즘을 작고 단순하게 유지해 검증 가능하게 하는 원칙.</p>
-<h3 id="glossary-6"><span lang="en">TCB — Trusted Computing Base</span> <span class="term-ko">· 신뢰 컴퓨팅 기반</span></h3>
+<h3 id="glossary-6"><span lang="en">TCB — Trusted Computing Base</span> <span class="term-ko">· 신뢰 컴퓨팅 기반</span> <a class="gt-more" href="../glossary.html#t-tcb">용어집 ↗</a></h3>
 <p>보안을 강제하는 하드웨어·소프트웨어·펌웨어의 집합. 작을수록 검증이 쉽다.</p>
-<h3 id="glossary-7"><span lang="en">Zero Trust</span> <span class="term-ko">· 제로 트러스트</span></h3>
+<h3 id="glossary-7"><span lang="en">Zero Trust</span> <span class="term-ko">· 제로 트러스트</span> <a class="gt-more" href="../glossary.html#t-zero-trust">용어집 ↗</a></h3>
 <p>네트워크 위치를 신뢰의 근거로 삼지 않고 매 요청마다 명시적으로 검증하는 모델.</p>
-<h3 id="glossary-8"><span lang="en">PDP / PEP — Policy Decision Point / Policy Enforcement Point</span> <span class="term-ko">· 정책 결정 지점 / 정책 집행 지점</span></h3>
+<h3 id="glossary-8"><span lang="en">PDP / PEP — Policy Decision Point / Policy Enforcement Point</span> <span class="term-ko">· 정책 결정 지점 / 정책 집행 지점</span> <a class="gt-more" href="../glossary.html#t-pdp-pep">용어집 ↗</a></h3>
 <p>Policy Decision Point 는 접근 허용 여부를 결정하고, Policy Enforcement Point 는 그 결정을 집행한다.</p>
 <h3 id="glossary-9"><span lang="en">Lateral Movement</span> <span class="term-ko">· 횡적 이동</span></h3>
 <p>침해한 지점에서 내부의 다른 시스템으로 이동하는 공격 행위.</p>
 <h3 id="glossary-10"><span lang="en">Privacy by Design</span> <span class="term-ko">· 설계 단계 프라이버시</span></h3>
 <p>프라이버시를 사후 추가가 아니라 설계에 내재시키는 원칙. 기본값으로서의 프라이버시를 포함한다.</p>
-<h3 id="glossary-11"><span lang="en">Shared Responsibility Model</span> <span class="term-ko">· 공동 책임 모델</span></h3>
+<h3 id="glossary-11"><span lang="en">Shared Responsibility Model</span> <span class="term-ko">· 공동 책임 모델</span> <a class="gt-more" href="../glossary.html#t-shared-responsibility">용어집 ↗</a></h3>
 <p>클라우드에서 제공자와 고객이 보안 책임을 나누는 체계. 데이터 처리와 접근 설정에서 고객이 맡는 부분이 있다. 구체적인 책임은 서비스 모델과 기능·계약 범위를 대조해 확인한다.</p>
-<h3 id="glossary-12"><span lang="en">SASE — Secure Access Service Edge</span> <span class="term-ko">· 보안 접근 서비스 엣지</span></h3>
+<h3 id="glossary-12"><span lang="en">SASE — Secure Access Service Edge</span> <span class="term-ko">· 보안 접근 서비스 엣지</span> <a class="gt-more" href="../glossary.html#t-sase">용어집 ↗</a></h3>
 <p>네트워크(SD-WAN)와 보안(ZTNA, CASB, SWG, FWaaS)을 클라우드 엣지에서 통합 제공하는 아키텍처.</p>
 <h3 id="glossary-13"><span lang="en">SSE — Security Service Edge</span> <span class="term-ko">· 보안 서비스 엣지</span></h3>
 <p>SASE 중 보안 기능만을 묶은 것. SASE = SD-WAN + SSE.</p>

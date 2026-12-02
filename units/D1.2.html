@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.2">
@@ -376,7 +385,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
 <b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">“보안이 뚫렸다”는 말은 너무 넓습니다. 새어 나간 것인지, 바뀐 것인지, 멈춘 것인지, 가짜가 섞인 것인지, 한 사람이 발뺌하는 것인지에 따라 필요한 통제가 전혀 다릅니다. 이 단원은 그 다섯 가지를 가르는 말을 다룹니다.</p>
 <details class="more"><summary>공식 개요 세부 항목</summary><div><ul>
-<li lang="en">Confidentiality, integrity, and availability, authenticity, and nonrepudiation (5 Pillars of Information Security)</li>
+<li lang="en"><a class="gt" href="../glossary.html#t-confidentiality" title="전체 용어집 — Confidentiality · 기밀성">Confidentiality</a>, integrity, and availability, authenticity, and <a class="gt" href="../glossary.html#t-nonrepudiation" title="전체 용어집 — Nonrepudiation · 부인방지">nonrepudiation</a> (5 Pillars of Information Security)</li>
 </ul></div></details>
 <h2 id="map">이 단원의 위치</h2>
 <p>여기서 배우는 다섯 속성은 교재 전체에서 “이 통제가 무엇을 지키는가”를 말할 때 쓰는 공통 언어입니다.</p>
@@ -386,8 +395,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a> · <a class="xr" href="D7.10.html">D7.10 복구 전략</a></td><td>가용성 목표를 수치로 만든 RTO·RPO·MTD의 상세 (3절)</td></tr>
 <tr><td><a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a></td><td>자산을 분류해 속성별로 필요한 보호 수준을 다르게 정한다 (6·7절)</td></tr>
 <tr><td><a class="xr" href="D3.2.html">D3.2 보안 모델</a></td><td>기밀성을 지키는 모델(Bell-LaPadula)과 무결성을 지키는 모델(Biba, Clark-Wilson) (1·2절)</td></tr>
-<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>해시·MAC·디지털 서명이 실제로 어떻게 만들어지는가 (5절)</td></tr>
-<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a></td><td>IAAA의 앞 세 단계(식별·인증·인가)와 마지막 단계(책임추적성)를 뒷받침하는 로그 (8절)</td></tr>
+<tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>해시·<a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>·디지털 서명이 실제로 어떻게 만들어지는가 (5절)</td></tr>
+<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a></td><td><a class="gt" href="../glossary.html#t-iaaa" title="전체 용어집 — IAAA · 식별·인증·인가·책임추적성">IAAA</a>의 앞 세 단계(식별·인증·인가)와 마지막 단계(책임추적성)를 뒷받침하는 로그 (8절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>기밀성 (Confidentiality)</h2>
 <h3 id="s1-easy">쉬운 설명</h3>
@@ -395,7 +404,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>기밀성</b>은 인가된 주체만 정보에 접근할 수 있도록 보장하는 것, 한마디로 <b>“봐서는 안 되는 사람이 보지 못하게 한다”</b>입니다.</p>
 <div class="tw"><table>
 <tr><th>대표 통제</th><th>대표 위협</th></tr>
-<tr><td>암호화(encryption), 접근통제(access control), 데이터 마스킹(masking), 최소권한(least privilege), 알 필요성(need-to-know)</td><td>어깨너머 훔쳐보기(shoulder surfing), 사회공학(social engineering), 도청(eavesdropping), 잘못된 권한 설정</td></tr>
+<tr><td>암호화(encryption), 접근통제(access control), 데이터 마스킹(masking), 최소권한(<a class="gt" href="../glossary.html#t-least-privilege" title="전체 용어집 — Least Privilege · 최소권한">least privilege</a>), 알 필요성(<a class="gt" href="../glossary.html#t-need-to-know" title="전체 용어집 — Need-to-know · 알 필요성">need-to-know</a>)</td><td>어깨너머 훔쳐보기(shoulder surfing), 사회공학(<a class="gt" href="../glossary.html#t-social-engineering" title="전체 용어집 — Social Engineering · 사회공학">social engineering</a>), 도청(eavesdropping), 잘못된 권한 설정</td></tr>
 </table></div>
 <p><b>최소권한</b>은 직무 수행에 필요한 최소한의 <b>권한</b>만 주는 것이고, <b>알 필요성</b>은 업무상 필요한 <b>정보</b>에만 접근을 허용하는 것입니다.</p>
 <div class="box add"><p><span class="tag">보충</span>둘의 차이는 대상입니다. 최소권한은 “무엇을 할 수 있는가”(읽기·쓰기·관리자 기능)를 줄이고, 알 필요성은 “무엇을 볼 수 있는가”(어느 환자, 어느 프로젝트의 자료)를 줄입니다. 같은 등급의 열람 권한을 가진 두 사람이라도 담당 업무가 다르면 볼 수 있는 자료가 달라지는 것이 알 필요성입니다.</p></div>
@@ -404,7 +413,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s2"><span class="n">2</span>무결성 (Integrity)</h2>
 <h3 id="s2-easy">쉬운 설명</h3>
 <p><b>무결성</b>은 정보가 인가되지 않은 방식으로 <b>변경되지 않았음</b>을 보장하는 것입니다. 데이터뿐 아니라 <b>시스템 무결성</b>(시스템이 손대지 않은 원래 상태로 동작하는가)도 포함합니다.</p>
-<p>대표 통제는 해시(hashing), 디지털 서명(digital signature), 체크섬(checksum), 버전 관리, 직무 분리(separation of duties)입니다.</p>
+<p>대표 통제는 해시(hashing), 디지털 서명(digital signature), 체크섬(checksum), 버전 관리, 직무 분리(<a class="gt" href="../glossary.html#t-separation-of-duties" title="전체 용어집 — Separation of Duties · 직무 분리">separation of duties</a>)입니다.</p>
 <h3 id="s2-trap">무결성은 ‘정확함’이 아니다</h3>
 <p>이 절에서 가장 헷갈리는 지점입니다. 원본의 사례: 입력 담당자가 금액을 1,000,000원이 아닌 100,000원으로 잘못 입력했습니다. 이후 DB는 해시 검증을 통과하고 변경 이력도 없습니다. <b>무결성은 유지된 상태</b>이지만 데이터는 틀렸습니다.</p>
 <p>무결성이 답하는 질문은 “이 값이 사실과 맞는가”가 아니라 <b>“이 값이 허락 없이 바뀌었는가”</b>입니다. 사실과 맞는지(정확성)는 입력 검증(input validation)과 업무 통제의 영역입니다.</p>
@@ -413,19 +422,19 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.2.md §3 무결성, §7 사례 3 · 암기노트 K04 · 기존 문제 Q02 주제</div>
 <h2 id="s3"><span class="n">3</span>가용성 (Availability)</h2>
 <h3 id="s3-easy">쉬운 설명</h3>
-<p><b>가용성</b>은 인가된 주체가 <b>필요한 시점에</b> 정보와 자원에 접근할 수 있도록 보장하는 것입니다. 대표 통제는 이중화(redundancy), 클러스터링, 백업, 로드 밸런싱, DDoS 방어, 업무연속성 계획입니다.</p>
+<p><b>가용성</b>은 인가된 주체가 <b>필요한 시점에</b> 정보와 자원에 접근할 수 있도록 보장하는 것입니다. 대표 통제는 이중화(redundancy), 클러스터링, 백업, 로드 밸런싱, <a class="gt" href="../glossary.html#t-ddos" title="전체 용어집 — DDoS · 분산 서비스 거부">DDoS</a> 방어, 업무연속성 계획입니다.</p>
 <p>가용성은 다른 속성과 달리 목표를 시간으로 적을 수 있습니다.</p>
 <div class="tw"><table>
 <tr><th>지표</th><th>뜻</th><th>예 (암기노트)</th></tr>
-<tr><td><b>RTO</b> Recovery Time Objective 목표 복구 시간</td><td>복구까지 허용되는 시간</td><td>“4시간 내 재개”</td></tr>
-<tr><td><b>RPO</b> Recovery Point Objective 목표 복구 시점</td><td>허용되는 데이터 손실 시점</td><td>“15분 분량까지 손실 허용”</td></tr>
-<tr><td><b>MTD</b> Maximum Tolerable Downtime 최대 허용 중단 시간</td><td>조직이 감내 가능한 최대 중단 시간. RTO보다 크거나 같다</td><td></td></tr>
+<tr><td><b>RTO</b> <a class="gt" href="../glossary.html#t-rto" title="전체 용어집 — Recovery Time Objective · 목표 복구 시간">Recovery Time Objective</a> 목표 복구 시간</td><td>복구까지 허용되는 시간</td><td>“4시간 내 재개”</td></tr>
+<tr><td><b>RPO</b> <a class="gt" href="../glossary.html#t-rpo" title="전체 용어집 — Recovery Point Objective · 목표 복구 시점">Recovery Point Objective</a> 목표 복구 시점</td><td>허용되는 데이터 손실 시점</td><td>“15분 분량까지 손실 허용”</td></tr>
+<tr><td><b>MTD</b> <a class="gt" href="../glossary.html#t-mtd" title="전체 용어집 — Maximum Tolerable Downtime · 최대 허용 중단 시간">Maximum Tolerable Downtime</a> 최대 허용 중단 시간</td><td>조직이 감내 가능한 최대 중단 시간. RTO보다 크거나 같다</td><td></td></tr>
 </table></div>
-<div class="box link"><p><span class="tag">연결</span>이 지표들은 여기서 이름만 소개되고 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 본격적으로 다룹니다. 그곳의 관계식은 <code>RTO + WRT ≤ MTD</code>입니다. RTO는 시스템을 되살려야 하는 목표 시간, WRT(Work Recovery Time)는 되살아난 시스템에서 밀린 입력과 검증을 거쳐 정상 업무로 돌아가는 시간이고, 둘의 합이 MTD를 넘으면 안 됩니다. RPO는 방향이 반대여서 장애 <b>이전</b> 어느 시점까지의 데이터를 살릴 수 있는지를 봅니다. RPO가 짧을수록 복구 가능한 데이터가 충분히 최근 시점까지 있는지 더 엄격히 확인해야 합니다. 복구 전략으로 이 목표를 맞추는 방법은 <a class="xr" href="D7.10.html">D7.10 복구 전략</a>에 있습니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 지표들은 여기서 이름만 소개되고 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 본격적으로 다룹니다. 그곳의 관계식은 <code>RTO + WRT ≤ MTD</code>입니다. RTO는 시스템을 되살려야 하는 목표 시간, WRT(<a class="gt" href="../glossary.html#t-wrt" title="전체 용어집 — Work Recovery Time · 업무 정상화 시간">Work Recovery Time</a>)는 되살아난 시스템에서 밀린 입력과 검증을 거쳐 정상 업무로 돌아가는 시간이고, 둘의 합이 MTD를 넘으면 안 됩니다. RPO는 방향이 반대여서 장애 <b>이전</b> 어느 시점까지의 데이터를 살릴 수 있는지를 봅니다. RPO가 짧을수록 복구 가능한 데이터가 충분히 최근 시점까지 있는지 더 엄격히 확인해야 합니다. 복구 전략으로 이 목표를 맞추는 방법은 <a class="xr" href="D7.10.html">D7.10 복구 전략</a>에 있습니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>‘인가된 주체가’라는 조건에 주의하세요. 아무나 접근할 수 있게 열어 두는 것은 가용성이 아니라 기밀성의 포기입니다. 또 가용성 침해가 꼭 공격에서 오는 것은 아닙니다. 정전, 디스크 고장, 잘못된 변경 작업도 같은 결과를 냅니다.</p></div>
 <div class="src">원문 위치: D1.2.md §3 가용성, §4 RTO / RPO · 암기노트 K08 · 기존 문제 Q09 주제 · 연결: D1.7.md §3 핵심 지표와 상호 관계</div>
 <h2 id="s4"><span class="n">4</span>DAD: 무엇이 깨졌는지 읽는 법</h2>
-<p>CIA의 반대 개념이 <b>DAD</b>입니다. 각각 CIA를 깨뜨린 결과를 가리킵니다.</p>
+<p>CIA의 반대 개념이 <b><a class="gt" href="../glossary.html#t-dad-model" title="전체 용어집 — DAD · 노출·변조·파괴">DAD</a></b>입니다. 각각 CIA를 깨뜨린 결과를 가리킵니다.</p>
 <div class="tw"><table>
 <tr><th>일어난 일</th><th>DAD</th><th>깨진 속성</th></tr>
 <tr><td>새어 나갔다</td><td>Disclosure 노출</td><td>기밀성</td></tr>
@@ -462,7 +471,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>CIA는 모두 <b>데이터에 무슨 일이 일어났는가</b>를 봅니다. 그런데 내용이 한 글자도 바뀌지 않았고 새어 나가지도 않았는데 문제가 되는 경우가 있습니다. 보낸 쪽이 사칭자였거나, 진짜 보낸 사람이 나중에 “내가 보낸 게 아니다”라고 하는 경우입니다. 이 두 가지를 다루려고 더한 것이 진정성과 부인방지입니다.</p>
 <h3 id="s5-easy">쉬운 설명</h3>
 <ul>
-<li><b>진정성(Authenticity)</b> — 데이터나 통신 주체가 <b>주장하는 바로 그 대상이 맞는지</b>를 보장한다. 출처가 진짜인가의 문제. 대표 통제: 다중요소 인증(MFA), 디지털 인증서, 코드 서명(code signing), 메시지 인증 코드(MAC).</li>
+<li><b>진정성(<a class="gt" href="../glossary.html#t-authenticity" title="전체 용어집 — Authenticity · 진정성">Authenticity</a>)</b> — 데이터나 통신 주체가 <b>주장하는 바로 그 대상이 맞는지</b>를 보장한다. 출처가 진짜인가의 문제. 대표 통제: 다중요소 인증(<a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a>), 디지털 인증서, 코드 서명(code signing), 메시지 인증 코드(MAC).</li>
 <li><b>부인방지(Nonrepudiation)</b> — 특정 주체가 <b>그 행위를 하지 않았다고 나중에 부인할 수 없도록</b> 증거를 남긴다. 대표 통제: 디지털 서명, 감사 로그, 타임스탬프.</li>
 </ul>
 <div class="tw"><table>
@@ -476,7 +485,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>수단</th><th>무결성</th><th>진정성</th><th>부인방지</th></tr>
 <tr><td>해시(단독)</td><td>제공</td><td>—</td><td>불가</td></tr>
-<tr><td>MAC — Message Authentication Code (대칭키)</td><td>제공</td><td>제공</td><td><b>불가</b></td></tr>
+<tr><td>MAC — <a class="gt" href="../glossary.html#t-mac-code" title="전체 용어집 — Message Authentication Code · 메시지 인증 코드">Message Authentication Code</a> (대칭키)</td><td>제공</td><td>제공</td><td><b>불가</b></td></tr>
 <tr><td>디지털 서명 (비대칭키)</td><td>제공</td><td>제공</td><td><b>가능</b></td></tr>
 </table></div>
 <p>원본의 설명: 대칭키 기반 MAC은 송신자와 수신자가 <b>같은 키를 공유</b>합니다. 수신자도 같은 값을 만들 수 있으므로 “이 값은 송신자가 만들었다”를 제3자에게 증명할 수 없습니다. 디지털 서명은 <b>개인키를 본인만</b> 가지고 있으므로 그 키로 만든 서명은 본인만 만들 수 있고, 그래서 부인할 수 없습니다.</p>
@@ -528,9 +537,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <p>따라서 보안은 “최대화”가 아니라 조직의 위험 수용 수준에 맞춘 <b>균형(balance)</b>의 문제입니다.</p>
 <h3 id="s6-ex">구체적인 예시</h3>
-<p><b>원문 사례 — 의료기관의 우선순위.</b> 응급실 전자의무기록은 기밀성이 매우 중요하지만, 환자가 의식이 없는 상태에서 알레르기 정보에 접근하지 못하면 생명이 위험합니다. 그래서 <b>break-glass 접근</b>(긴급 시 권한을 우회하되 모든 행위를 강하게 감사)을 둡니다. 가용성을 위해 기밀성을 일시적으로 낮추고, 그 대가로 <b>책임추적성(Accountability)</b>을 강화하는 설계입니다.</p>
+<p><b>원문 사례 — 의료기관의 우선순위.</b> 응급실 전자의무기록은 기밀성이 매우 중요하지만, 환자가 의식이 없는 상태에서 알레르기 정보에 접근하지 못하면 생명이 위험합니다. 그래서 <b>break-glass 접근</b>(긴급 시 권한을 우회하되 모든 행위를 강하게 감사)을 둡니다. 가용성을 위해 기밀성을 일시적으로 낮추고, 그 대가로 <b>책임추적성(<a class="gt" href="../glossary.html#t-accountability" title="전체 용어집 — Accountability · 책임추적성">Accountability</a>)</b>을 강화하는 설계입니다.</p>
 <div class="box add"><p><span class="tag">보충</span>이 사례의 구조는 다른 곳에도 그대로 쓰입니다. 예방 통제(접근 차단)를 느슨하게 풀어야 할 때, 탐지 통제(전수 기록과 사후 검토)를 강화해 균형을 맞춥니다. “막지 못하는 대신 반드시 알게 한다”입니다. 어느 속성이 먼저인지는 정해져 있지 않고 자산과 상황이 정합니다. 급여 데이터는 기밀성, 회계 원장은 무결성, 응급 시스템은 가용성이 앞서는 식입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>“균형”을 감이 아니라 근거로 정하는 방법이 다른 단원에 있습니다. <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서 자산을 분류하면 자산마다 필요한 보호 수준이 달라지고(원본 암기노트도 자산 분류에 따른 차등 통제를 전형적인 방향으로 듭니다), <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서 조직의 위험 허용 수준을 정하면 “어디까지 줄이면 충분한가”의 선이 생깁니다. break-glass처럼 정해진 통제를 의도적으로 벗어나는 설계는 <a class="xr" href="D1.6.html">D1.6 정책·표준·절차·지침</a>의 예외 관리와 같은 생각이고, <a class="xr" href="D5.3.html">D5.3 연합 식별</a>에는 연합 인증이 멈췄을 때 쓰는 비상 계정(break-glass account)이 나옵니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>“균형”을 감이 아니라 근거로 정하는 방법이 다른 단원에 있습니다. <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서 자산을 분류하면 자산마다 필요한 보호 수준이 달라지고(원본 암기노트도 자산 분류에 따른 차등 통제를 전형적인 방향으로 듭니다), <a class="xr" href="D1.9.html">D1.9 위험 관리</a>에서 조직의 위험 허용 수준을 정하면 “어디까지 줄이면 충분한가”의 선이 생깁니다. break-glass처럼 정해진 통제를 의도적으로 벗어나는 설계는 <a class="xr" href="D1.6.html">D1.6 정책·표준·절차·지침</a>의 예외 관리와 같은 생각이고, <a class="xr" href="D5.3.html">D5.3 연합 식별</a>에는 연합 인증이 멈췄을 때 쓰는 비상 계정(<a class="gt" href="../glossary.html#t-break-glass-account" title="전체 용어집 — Break-glass Account · 비상 계정">break-glass account</a>)이 나옵니다.</p></div>
 <div class="box exam"><p><span class="tag">CISSP 관점</span>통제를 고르는 상황에서는 ① 그 자산에서 어느 속성이 가장 중요한지 지문에서 찾고 ② 선택지의 통제가 그 속성을 지키면서 <b>다른 속성, 특히 업무 수행을 심각하게 해치지 않는지</b>를 봅니다. 원본은 가용성을 심각하게 해치는 통제는 답이 되기 어렵다고 정리하지만, 이것도 조건에 달려 있습니다. 지문이 기밀성 유출의 피해를 압도적으로 크게 그렸다면 불편을 감수하는 통제가 맞을 수 있습니다.</p></div>
 <div class="quiz" id="question-3">
 <div class="qh">이해 확인 3 · 자작 상황 문제</div>
@@ -551,7 +560,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.2.md §3 세 요소의 상충 관계, §7 사례 1, §8 · 암기노트 K09 · 기존 문제 Q05, Q10 주제</div>
 <h2 id="s7"><span class="n">7</span>보안 범주화: FIPS 199</h2>
 <h3 id="s7-why">왜 필요한가</h3>
-<p>“이 시스템은 중요하다”는 말로는 통제 수준을 정할 수 없습니다. 무엇이 얼마나 중요한지를 같은 자로 재야 시스템끼리 비교하고 통제의 강도를 다르게 줄 수 있습니다. FIPS 199는 그 자를 CIA 세 축으로 만든 미국 연방 표준입니다.</p>
+<p>“이 시스템은 중요하다”는 말로는 통제 수준을 정할 수 없습니다. 무엇이 얼마나 중요한지를 같은 자로 재야 시스템끼리 비교하고 통제의 강도를 다르게 줄 수 있습니다. <a class="gt" href="../glossary.html#t-fips-199" title="전체 용어집 — FIPS 199 · 보안 범주화 기준">FIPS 199</a>는 그 자를 CIA 세 축으로 만든 미국 연방 표준입니다.</p>
 <h3 id="s7-how">작동 방식</h3>
 <ol class="steps">
 <li>시스템이 다루는 <b>정보 유형</b>을 나열한다.</li>
@@ -568,7 +577,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>축마다 정보 유형 중 높은 값을 고르면 시스템의 범주는 <b>(Low, High, Moderate)</b>입니다. 통제 베이스라인 선정에 필요한 전체 영향 수준은 세 값 중 가장 높은 <b>High</b>입니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>최고값을 따르는 이유는 시스템이 한 덩어리로 보호되기 때문입니다. 가장 민감한 정보에 맞추지 않으면 그 정보가 보호받지 못합니다. 반대로 말하면, 민감한 정보 하나 때문에 시스템 전체의 통제 비용이 올라갑니다. 민감한 정보를 별도 시스템으로 분리하는 설계가 나오는 이유입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>범주화는 혼자 끝나는 작업이 아니라 흐름의 첫 칸입니다. <a class="xr" href="D3.3.html">D3.3 통제 선택 (RMF·CC)</a>의 NIST RMF에서 Categorize(범주화)는 Select(통제 선택)보다 앞 단계이고, 범주에 따라 Low / Moderate / High 통제 베이스라인이 정해집니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 위험 평가에서는 이 영향도가 ‘영향’ 쪽 입력이 됩니다. 민간의 데이터 분류 체계는 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서 다룹니다. 원본은 관련 표준으로 FIPS 200(연방 정보시스템 최소 보안 요구사항), NIST SP 800-53(통제 카탈로그), ISO/IEC 27001·27002(기밀성·무결성·가용성 보존을 정보보안의 정의로 제시), ISO/IEC 27005도 듭니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>범주화는 혼자 끝나는 작업이 아니라 흐름의 첫 칸입니다. <a class="xr" href="D3.3.html">D3.3 통제 선택 (RMF·CC)</a>의 NIST RMF에서 Categorize(범주화)는 Select(통제 선택)보다 앞 단계이고, 범주에 따라 Low / Moderate / High 통제 베이스라인이 정해집니다. <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 위험 평가에서는 이 영향도가 ‘영향’ 쪽 입력이 됩니다. 민간의 데이터 분류 체계는 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서 다룹니다. 원본은 관련 표준으로 FIPS 200(연방 정보시스템 최소 보안 요구사항), NIST SP 800-53(통제 카탈로그), <a class="gt" href="../glossary.html#t-iso-27001" title="전체 용어집 — ISO/IEC 27001 · 정보보안 경영시스템 요구사항">ISO/IEC 27001</a>·27002(기밀성·무결성·가용성 보존을 정보보안의 정의로 제시), ISO/IEC 27005도 듭니다.</p></div>
 <div class="quiz" id="question-4">
 <div class="qh">이해 확인 4 · 자작 상황 문제</div>
 <p>어떤 시스템의 영향도를 평가했더니 기밀성 High, 무결성 Low, 가용성 Low였다. 담당자가 “세 개 중 두 개가 Low이니 시스템 범주는 Low 또는 Moderate로 잡자”고 제안했다. FIPS 200에서 사용할 시스템 전체 영향 수준은?</p>
@@ -596,7 +605,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </table></div>
 <p>Accountability는 로그와 감사로 뒷받침되며 <b>부인방지의 토대</b>가 됩니다. 다만 원본 암기노트는 책임추적성이 중요하지만 <b>5대 기둥의 구성 요소는 아니라는 점</b>을 짚습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>네 단계는 사슬입니다. 앞 단계가 무너지면 뒤 단계가 의미를 잃습니다. 공용 계정을 쓰면 식별이 무너지고(누구인지 모름), 그러면 로그가 아무리 잘 남아도 행위를 특정 사람에게 귀속시킬 수 없어 책임추적성이 사라집니다. 6절 문제에서 공용 계정이 기밀성만이 아니라 책임추적성까지 해친다고 한 이유입니다. 비유는 이해를 위한 것이고, 실제 시스템에서는 식별과 인증이 한 화면에서 거의 동시에 일어납니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>이 네 단계가 도메인 5 전체의 뼈대입니다. 인증 요소와 MFA는 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>, 인가 모델(DAC, MAC, RBAC, ABAC)은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>, 책임추적성을 만드는 로깅과 모니터링은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>에서 다룹니다. 약어 주의: 5절의 MAC은 Message Authentication Code(메시지 인증 코드)이고, 도메인 5의 MAC은 Mandatory Access Control(강제적 접근 통제)입니다. 같은 약어지만 관계없는 개념입니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>이 네 단계가 도메인 5 전체의 뼈대입니다. 인증 요소와 MFA는 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>, 인가 모델(DAC, MAC, RBAC, <a class="gt" href="../glossary.html#t-abac" title="전체 용어집 — ABAC · 속성 기반 접근 통제">ABAC</a>)은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>, 책임추적성을 만드는 로깅과 모니터링은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>에서 다룹니다. 약어 주의: 5절의 MAC은 Message Authentication Code(메시지 인증 코드)이고, 도메인 5의 MAC은 Mandatory Access Control(강제적 접근 통제)입니다. 같은 약어지만 관계없는 개념입니다.</p></div>
 <div class="src">원문 위치: D1.2.md §3 IAAA — 접근 통제의 4단계 · 암기노트 K01, K06 · 기존 문제 Q06, Q08 주제</div>
 <h2 id="s9"><span class="n">9</span>종합 이해 확인</h2>
 <div class="quiz" id="question-5">
@@ -634,23 +643,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.2.md §8 CISSP 시험 관점, §9 핵심 암기 요약(8항목). 원본의 “자주 나온다 / 대체로 오답 / 오답 신호”류의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §2의 “2024년 개정된 시험 개요가 5대 기둥으로 명시”는 원본 머리말의 개요 인용문과 일치하나, 개요 PDF를 직접 대조하지는 못했습니다.</div>
 <h2 id="glossary"><span class="n">12</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div>
-<h3 id="glossary-1"><span lang="en">CIA Triad</span> <span class="term-ko">· 기밀성·무결성·가용성 3요소</span></h3>
+<h3 id="glossary-1"><span lang="en">CIA Triad</span> <span class="term-ko">· 기밀성·무결성·가용성 3요소</span> <a class="gt-more" href="../glossary.html#t-cia-triad">용어집 ↗</a></h3>
 <p>Confidentiality, Integrity, Availability. 정보보안의 전통적 3대 목표.</p>
 <h3 id="glossary-2"><span lang="en">5 Pillars of Information Security</span> <span class="term-ko">· 정보보안의 다섯 기둥</span></h3>
 <p>CIA에 Authenticity(진정성)와 Nonrepudiation(부인방지)을 더한 5개 축. 2024년 개정 시험 개요가 명시한 구성이다.</p>
-<h3 id="glossary-3"><span lang="en">DAD — Disclosure, Alteration, Destruction</span> <span class="term-ko">· 노출·변조·파괴</span></h3>
+<h3 id="glossary-3"><span lang="en">DAD — Disclosure, Alteration, Destruction</span> <span class="term-ko">· 노출·변조·파괴</span> <a class="gt-more" href="../glossary.html#t-dad-model">용어집 ↗</a></h3>
 <p>Disclosure, Alteration, Destruction. CIA가 깨졌을 때의 결과를 나타내는 대응 개념.</p>
-<h3 id="glossary-4"><span lang="en">Nonrepudiation</span> <span class="term-ko">· 부인방지</span></h3>
+<h3 id="glossary-4"><span lang="en">Nonrepudiation</span> <span class="term-ko">· 부인방지</span> <a class="gt-more" href="../glossary.html#t-nonrepudiation">용어집 ↗</a></h3>
 <p>행위자가 자신의 행위를 부인하지 못하게 하는 성질. 비대칭키 디지털 서명이 핵심 수단이다.</p>
-<h3 id="glossary-5"><span lang="en">Authenticity</span> <span class="term-ko">· 진정성</span></h3>
+<h3 id="glossary-5"><span lang="en">Authenticity</span> <span class="term-ko">· 진정성</span> <a class="gt-more" href="../glossary.html#t-authenticity">용어집 ↗</a></h3>
 <p>주체나 데이터가 주장하는 대상과 실제로 일치하는 성질. 출처 검증이 핵심이다.</p>
-<h3 id="glossary-6"><span lang="en">MAC — Message Authentication Code</span> <span class="term-ko">· 메시지 인증 코드</span></h3>
+<h3 id="glossary-6"><span lang="en">MAC — Message Authentication Code</span> <span class="term-ko">· 메시지 인증 코드</span> <a class="gt-more" href="../glossary.html#t-mac-model">용어집 ↗ MAC</a> <a class="gt-more" href="../glossary.html#t-mac-code">용어집 ↗ Message Authentication Code</a></h3>
 <p>대칭키로 생성하는 무결성·진정성 검증값. 키를 공유하므로 <strong>부인방지는 제공하지 못한다</strong>.</p>
-<h3 id="glossary-7"><span lang="en">RTO / RPO — Recovery Time Objective / Recovery Point Objective</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점</span></h3>
+<h3 id="glossary-7"><span lang="en">RTO / RPO — Recovery Time Objective / Recovery Point Objective</span> <span class="term-ko">· 목표 복구 시간 / 목표 복구 시점</span> <a class="gt-more" href="../glossary.html#t-rto-rpo-wrt-mtd">용어집 ↗ RTO / RPO / WRT / MTD</a> <a class="gt-more" href="../glossary.html#t-rto">용어집 ↗ Recovery Time Objective</a> <a class="gt-more" href="../glossary.html#t-rpo">용어집 ↗ Recovery Point Objective</a></h3>
 <p>RTO는 복구까지 허용되는 시간, RPO는 허용되는 데이터 손실 시점. 가용성 목표를 수치화한다.</p>
-<h3 id="glossary-8"><span lang="en">FIPS 199</span> <span class="term-ko">· 미국 연방 정보·정보시스템 보안 범주화 표준</span></h3>
+<h3 id="glossary-8"><span lang="en">FIPS 199</span> <span class="term-ko">· 미국 연방 정보·정보시스템 보안 범주화 표준</span> <a class="gt-more" href="../glossary.html#t-fips-199">용어집 ↗</a></h3>
 <p>미국 연방 정보와 정보시스템의 보안 범주화 표준입니다. 시스템 범주에는 기밀성·무결성·가용성의 각 최고 영향도를 기록합니다. FIPS 200의 전체 영향 수준은 그 세 값 중 최고값을 사용합니다.</p>
-<h3 id="glossary-9"><span lang="en">Least Privilege / Need-to-know</span> <span class="term-ko">· 최소 권한 / 알 필요성</span></h3>
+<h3 id="glossary-9"><span lang="en">Least Privilege / Need-to-know</span> <span class="term-ko">· 최소 권한 / 알 필요성</span> <a class="gt-more" href="../glossary.html#t-least-privilege">용어집 ↗ Least Privilege</a> <a class="gt-more" href="../glossary.html#t-need-to-know">용어집 ↗ Need-to-know</a></h3>
 <p>최소권한은 직무 수행에 필요한 최소한의 권한만 부여하는 것, 알 필요성은 업무상 필요한 정보에만 접근을 허용하는 것이다.</p>
 <div class="src">원문 위치 · D1.2.md §4 주요 용어 정리</div></div></details>
 <section class="question-list" aria-labelledby="questions"><h2 id="questions">연습문제 5개</h2><p>문항을 선택하면 본문의 지문과 해설로 이동합니다.</p><ol><li><a href="#question-1">공격자가 장비 설정 관리 서버에 침입해 여러 장비의 측정 보정값을 몰래 바꿔 놓았다. 서비스는 중단되지 않았고 외부로 나간 데이터도 확인되지 않았다. 일차적으로 침해된 속성은?</a></li>

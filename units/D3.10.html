@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.10">
@@ -530,7 +539,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s7"><span class="n">7</span>전환·배포</h2>
 <ul>
 <li><b>보안 기준선 적용</b>과 골든 이미지</li>
-<li>운영 환경 <b>강화(hardening)</b></li>
+<li>운영 환경 <b>강화(<a class="gt" href="../glossary.html#t-hardening" title="전체 용어집 — Hardening · 강화">hardening</a>)</b></li>
 <li>배포 전 최종 검증 — 설정 점검</li>
 <li><b>인가(ATO)</b> 획득</li>
 <li>롤백 계획</li>
@@ -565,7 +574,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>활동</th><th>내용</th></tr>
 <tr><td><b>의존성 확인</b></td><td>다른 시스템이 이 시스템을 참조하는가</td></tr>
 <tr><td>데이터 <b>마이그레이션 또는 파기 결정</b></td><td>보존 의무 확인</td></tr>
-<tr><td><b>매체 정화</b></td><td>Clear / Purge / Destroy 선택</td></tr>
+<tr><td><b>매체 정화</b></td><td><a class="gt" href="../glossary.html#t-clear-purge-destroy" title="전체 용어집 — Clear / Purge / Destroy · 정화 3단계">Clear / Purge / Destroy</a> 선택</td></tr>
 <tr><td>라이선스 해지와 회수</td><td></td></tr>
 <tr><td><b>접근 권한 회수</b></td><td>계정, 인증서, 키</td></tr>
 <tr><td><b>인벤토리 제거</b></td><td>실체 없는 항목 방지</td></tr>
@@ -595,7 +604,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>방법론</th><th>보안 통합 방식</th></tr>
 <tr><td>폭포수 Waterfall</td><td>단계별 게이트에 보안 검토 삽입</td></tr>
 <tr><td>애자일 Agile</td><td>스프린트마다 보안 활동 분산, 보안 사용자 스토리</td></tr>
-<tr><td><b>DevSecOps</b></td><td>파이프라인에 보안 자동화 내장</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-devsecops" title="전체 용어집 — DevSecOps · 데브섹옵스">DevSecOps</a></b></td><td>파이프라인에 보안 자동화 내장</td></tr>
 </table></div>
 <p>원본은 <b>애자일에서도 보안 요구사항은 백로그에 명시되어야 한다</b>고 강조합니다. “나중에”는 영영 오지 않습니다. 자세한 내용은 <a class="xr" href="D8.1.html">D8.1 SDLC 보안</a>에서 다룹니다.</p>
 <div class="src">원문 위치: D3.10.md §3 개발 방법론과 보안</div>
@@ -636,7 +645,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">15</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">SDLC / SELC — Software Development Life Cycle / Systems Engineering Life Cycle</span> <span class="term-ko">· 소프트웨어 개발 생애주기 / 시스템 엔지니어링 생애주기</span></h3>
 <p>소프트웨어 개발 생애주기와 시스템 엔지니어링 생애주기. 착안부터 폐기까지의 전 과정을 다룬다.</p>
-<h3 id="glossary-2"><span lang="en">Stakeholder</span> <span class="term-ko">· 이해관계자</span></h3>
+<h3 id="glossary-2"><span lang="en">Stakeholder</span> <span class="term-ko">· 이해관계자</span> <a class="gt-more" href="../glossary.html#t-phrase-stakeholder">용어집 ↗</a></h3>
 <p>시스템에 이해를 갖는 모든 주체. 사업, 사용자, 보안, 법무, 운영, 데이터 소유자를 포함한다.</p>
 <h3 id="glossary-3"><span lang="en">RTM — Requirements Traceability Matrix</span> <span class="term-ko">· 요구사항 추적 매트릭스</span></h3>
 <p>요구사항-설계-구현-시험을 연결해 양방향 추적을 가능하게 하는 도구.</p>

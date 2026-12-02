@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.9">
@@ -397,7 +406,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <p><b>원문 사례 — 청소 용품과 함께 쓰던 배선실.</b> 층별 배선실이 청소 용품 보관소를 겸하고 있어 청소 직원이 늘 드나들 수 있었고, 점검해 보니 미승인 무선 AP가 스위치에 연결되어 있었습니다. 원본은 배선실이 네트워크 전체에 접근할 수 있는 지점이므로 서버실에 준하는 통제가 필요하다고 정리합니다.</p>
 <div class="box add"><p><span class="tag">보충</span>배선실이 간과되는 이유는 “서버가 없는 방”이기 때문입니다. 하지만 공격자에게는 서버실보다 나은 곳일 수 있습니다. 덜 지켜지고, 층마다 있고, 그 층의 모든 단말 트래픽이 지나갑니다. 미승인 무선 AP 하나를 꽂으면 건물 밖 주차장에서 내부망에 접속할 수 있습니다. 그래서 배선실은 방의 크기가 아니라 <b>그 방에서 닿을 수 있는 범위</b>로 등급을 정합니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>미승인 기기의 네트워크 접속을 막는 NAC와 포트 보안은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>, 탐지 수단의 운영은 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>미승인 기기의 네트워크 접속을 막는 <a class="gt" href="../glossary.html#t-nac" title="전체 용어집 — NAC · 네트워크 접근 제어">NAC</a>와 포트 보안은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>, 탐지 수단의 운영은 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.9.md §3 배선실 / 중간 배선반, §7 사례 1 · 공식 개요 3.9 “Wiring closets / intermediate distribution facilities”</div>
 <h2 id="s2"><span class="n">2</span>서버실 / 데이터센터</h2>
 <div class="tw"><table>
@@ -427,7 +436,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box link"><p><span class="tag">연결</span>매체의 표시·운송·재사용 규칙은 <a class="xr" href="D2.2.html">D2.2 자산 취급 요구사항</a>, 장기 보존 매체의 열화와 주기적 재기록은 <a class="xr" href="D2.5.html">D2.5 자산 보존 (EOL·EOS)</a>, 운영 중 매체 관리는 <a class="xr" href="D7.5.html">D7.5 자원 보호</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.9.md §3 매체 보관소 · 공식 개요 3.9 “Media storage facilities”</div>
 <h2 id="s4"><span class="n">4</span>증거 보관소</h2>
-<p>원본은 증거 보관소의 핵심을 <b>관리 연속성(chain of custody)</b>으로 꼽습니다.</p>
+<p>원본은 증거 보관소의 핵심을 <b>관리 연속성(<a class="gt" href="../glossary.html#t-chain-of-custody" title="전체 용어집 — Chain of Custody · 관리 연속성">chain of custody</a>)</b>으로 꼽습니다.</p>
 <ul>
 <li>전용 잠금 공간, <b>개별 봉인 보관</b></li>
 <li><b>모든 반출입 기록</b> — 누가, 언제, 왜</li>
@@ -437,7 +446,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <p>원본의 문장은 <b>보관 자체가 증거 능력을 좌우한다</b>입니다. 관리 연속성이 깨지면 증거가 법정에서 배척될 수 있습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>증거 보관소가 매체 보관소와 다른 점은 “지켜야 하는 것”입니다. 매체 보관소는 데이터를 잃지 않는 것이 목적이지만, 증거 보관소는 <b>아무도 손대지 않았음을 증명할 수 있는 것</b>이 목적입니다. 그래서 봉인, 모든 출입 기록, 소수 인원, 영상 기록이 핵심이 됩니다. 증거가 진짜여도 그 기간 동안 누가 접근할 수 있었는지 설명하지 못하면 상대방은 조작 가능성을 주장할 수 있습니다.</p></div>
-<div class="box warn"><p><span class="tag">용어 주의</span>chain of custody는 이 교재에서 <b>관리 연속성</b>으로 통일합니다(원본 D7.1은 ‘보관 연속성’). Dual control은 <b>이중 통제</b>(원본은 ‘2인 통제’).</p></div>
+<div class="box warn"><p><span class="tag">용어 주의</span>chain of custody는 이 교재에서 <b>관리 연속성</b>으로 통일합니다(원본 D7.1은 ‘보관 연속성’). <a class="gt" href="../glossary.html#t-dual-control" title="전체 용어집 — Dual Control · 2인 통제">Dual control</a>은 <b>이중 통제</b>(원본은 ‘2인 통제’).</p></div>
 <div class="box link"><p><span class="tag">연결</span>증거 규칙과 관리 연속성은 <a class="xr" href="D1.5.html">D1.5 조사 유형</a>, 디지털 포렌식과 증거 처리는 <a class="xr" href="D7.1.html">D7.1 조사</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.9.md §3 증거 보관소 · 공식 개요 3.9 “Evidence storage”</div>
 <h2 id="s5"><span class="n">5</span>제한 구역과 업무 구역</h2>
@@ -637,7 +646,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>연료, 산소, 열, 화학적 연쇄반응. 하나만 제거해도 연소가 중단된다.</p>
 <h3 id="glossary-4"><span lang="en">Class A~K Fire</span> <span class="term-ko">· 화재 등급</span></h3>
 <p>일반 가연물, 가연성 액체·가스, 전기, 가연성 금속, 주방 유지로 구분한 화재 분류.</p>
-<h3 id="glossary-5"><span lang="en">Clean Agent</span> <span class="term-ko">· 청정 약제</span></h3>
+<h3 id="glossary-5"><span lang="en">Clean Agent</span> <span class="term-ko">· 청정 약제</span> <a class="gt-more" href="../glossary.html#t-clean-agent">용어집 ↗</a></h3>
 <p>잔류물 없이 소화하는 가스계 약제. FM-200, Novec 1230, Inergen 이 대표적이다.</p>
 <h3 id="glossary-6"><span lang="en">Halon</span> <span class="term-ko">· 할론</span></h3>
 <p>연쇄반응을 차단하는 소화 약제. 오존층 파괴로 몬트리올 의정서에 따라 생산이 금지되었다.</p>

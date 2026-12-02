@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D1.6">
@@ -392,21 +401,21 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>보안 문서 체계는 <b>추상에서 구체로</b> 내려가는 계층입니다. 위쪽 문서는 “무엇을·왜”를, 아래쪽 문서는 “어떻게”를 말합니다.</p>
 <div class="tw"><table>
 <tr><th>문서</th><th>답하는 질문</th><th>강제성</th><th>변경 빈도</th><th>승인</th></tr>
-<tr><td><b>정책</b> Policy</td><td>왜 하는가, 무엇을 지켜야 하는가</td><td>강제</td><td>낮음 (수년)</td><td>경영진</td></tr>
-<tr><td><b>표준</b> Standard</td><td>무엇을 반드시 써야 하는가</td><td>강제</td><td rowspan="2">중간</td><td rowspan="2">보안 책임자</td></tr>
+<tr><td><b>정책</b> <a class="gt" href="../glossary.html#t-policy" title="전체 용어집 — Policy · 정책">Policy</a></td><td>왜 하는가, 무엇을 지켜야 하는가</td><td>강제</td><td>낮음 (수년)</td><td>경영진</td></tr>
+<tr><td><b>표준</b> <a class="gt" href="../glossary.html#t-standard-doc" title="전체 용어집 — Standard · 표준">Standard</a></td><td>무엇을 반드시 써야 하는가</td><td>강제</td><td rowspan="2">중간</td><td rowspan="2">보안 책임자</td></tr>
 <tr><td><b>기준선</b> Baseline</td><td>최소한 어디까지 맞춰야 하는가</td><td>강제</td><td>중간</td><td>보안 책임자</td></tr>
-<tr><td><b>지침</b> Guideline</td><td>권장하는 방식은 무엇인가</td><td><b>권고</b></td><td>—</td><td>—</td></tr>
-<tr><td><b>절차</b> Procedure</td><td>구체적으로 어떤 순서로 하는가</td><td>강제</td><td>높음</td><td>부서 책임자</td></tr>
+<tr><td><b>지침</b> <a class="gt" href="../glossary.html#t-guideline" title="전체 용어집 — Guideline · 지침">Guideline</a></td><td>권장하는 방식은 무엇인가</td><td><b>권고</b></td><td>—</td><td>—</td></tr>
+<tr><td><b>절차</b> <a class="gt" href="../glossary.html#t-procedure" title="전체 용어집 — Procedure · 절차">Procedure</a></td><td>구체적으로 어떤 순서로 하는가</td><td>강제</td><td>높음</td><td>부서 책임자</td></tr>
 </table></div>
 <p><b>지침만 권고</b>이고 나머지는 강제입니다. (원본 비교표는 표준과 기준선을 한 행으로 묶어 “중간·보안 책임자”로 적습니다. 지침의 변경 빈도와 승인 주체는 원본 표에 없어 비워 두었습니다.)</p>
-<div class="box add"><p><span class="tag">보충</span>표를 왼쪽에서 오른쪽으로 읽으면 한 가지 규칙이 보입니다. <b>자주 바뀌는 문서일수록 승인 권한이 낮습니다.</b> 계층을 나누는 실질적인 이유가 이것입니다. 변화가 잦은 내용을 낮은 층에 두면 경영진을 거치지 않고 빨리 고칠 수 있고, 방침은 높은 층에 묶어 두어 함부로 바뀌지 않게 합니다. ISO/IEC 27001 심사에서 보는 문서 체계(방침 → 지침·기준 → 절차서)와 같은 구조입니다.</p></div>
+<div class="box add"><p><span class="tag">보충</span>표를 왼쪽에서 오른쪽으로 읽으면 한 가지 규칙이 보입니다. <b>자주 바뀌는 문서일수록 승인 권한이 낮습니다.</b> 계층을 나누는 실질적인 이유가 이것입니다. 변화가 잦은 내용을 낮은 층에 두면 경영진을 거치지 않고 빨리 고칠 수 있고, 방침은 높은 층에 묶어 두어 함부로 바뀌지 않게 합니다. <a class="gt" href="../glossary.html#t-iso-27001" title="전체 용어집 — ISO/IEC 27001 · 정보보안 경영시스템 요구사항">ISO/IEC 27001</a> 심사에서 보는 문서 체계(방침 → 지침·기준 → 절차서)와 같은 구조입니다.</p></div>
 <div class="src">원문 위치: D1.6.md §2, §5 첫째·둘째 표 · 암기노트 K01 · 기존 문제 Q02, Q11 주제</div>
 <h2 id="s2"><span class="n">2</span>정책 (Policy)</h2>
 <h3 id="s2-easy">쉬운 설명</h3>
 <p>정책은 조직의 보안 의지를 담은 <b>최상위 문서</b>입니다. 핵심 특징이 두 가지 있습니다.</p>
 <p><b>① 기술을 적지 않는다.</b> “모든 민감 정보는 저장 시 암호화한다”까지가 정책이고, “AES-256을 사용한다”는 표준의 영역입니다. 이유는 수명입니다. 알고리즘이 바뀔 때마다 경영진 승인을 다시 받아야 한다면 문서 체계가 작동하지 않습니다. 정책은 몇 년간 유지되고, 표준은 기술 변화에 따라 자주 갱신됩니다.</p>
 <p><b>② 경영진 승인을 받아야 효력이 생긴다.</b> 보안팀이 작성했더라도 승인 없이는 구속력이 없습니다.</p>
-<p><b>원문 사례 — 정책에 기술을 적어 생긴 문제.</b> 한 조직이 정보보안 정책에 “모든 통신은 TLS 1.0 이상을 사용한다”고 명시했습니다. 이후 TLS 1.0이 취약하다고 판명되어 1.2 이상으로 올려야 했는데, 정책 개정에 이사회 승인이 필요해 4개월이 걸렸습니다. 기술 규격은 표준에 두어야 합니다. 정책은 “업계에서 안전하다고 인정되는 암호 프로토콜을 사용한다”처럼 쓰고, 구체적 버전은 표준에서 관리합니다.</p>
+<p><b>원문 사례 — 정책에 기술을 적어 생긴 문제.</b> 한 조직이 정보보안 정책에 “모든 통신은 <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 1.0 이상을 사용한다”고 명시했습니다. 이후 TLS 1.0이 취약하다고 판명되어 1.2 이상으로 올려야 했는데, 정책 개정에 이사회 승인이 필요해 4개월이 걸렸습니다. 기술 규격은 표준에 두어야 합니다. 정책은 “업계에서 안전하다고 인정되는 암호 프로토콜을 사용한다”처럼 쓰고, 구체적 버전은 표준에서 관리합니다.</p>
 <h3 id="s2-types">정책의 세 가지 유형</h3>
 <div class="tw"><table>
 <tr><th>유형</th><th>범위</th><th>예시</th></tr>
@@ -417,7 +426,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s2-parts">정책이 담아야 할 요소</h3>
 <p>목적, 적용 범위, 역할과 책임, 준수 요구사항, <b>위반 시 제재</b>, 예외 절차, 검토 주기. 제재 조항이 없으면 집행이 불가능하고, 인사 규정과 연결되어야 실제 효력이 생깁니다.</p>
 <div class="box add"><p><span class="tag">보충</span>일곱 요소 중 뒤의 셋(제재, 예외 절차, 검토 주기)이 빠지기 쉽습니다. 각각이 없을 때 벌어지는 일을 생각하면 왜 필요한지 보입니다. 제재가 없으면 어겨도 아무 일이 없고, 예외 절차가 없으면 지킬 수 없는 사람이 몰래 어기게 되며(6절), 검토 주기가 없으면 문서가 현실과 멀어집니다(4절). <a class="xr" href="D1.1.html">D1.1 전문가 윤리</a>의 허용 사용 정책(AUP)이 이슈 특화 정책의 대표적인 예입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>경영진 승인이 왜 효력의 조건인지는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 책임 구조에서 나옵니다. 정보보안의 최종 책임이 경영진에게 있으므로, 조직 구성원에게 의무를 지우고 위반을 제재할 권한도 거기서 나옵니다. 보안팀은 초안을 쓰는 쪽(Responsibility)이고, 그 문서로 조직을 구속하기로 결정하는 쪽(Accountability)은 경영진입니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>경영진 승인이 왜 효력의 조건인지는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 책임 구조에서 나옵니다. 정보보안의 최종 책임이 경영진에게 있으므로, 조직 구성원에게 의무를 지우고 위반을 제재할 권한도 거기서 나옵니다. 보안팀은 초안을 쓰는 쪽(Responsibility)이고, 그 문서로 조직을 구속하기로 결정하는 쪽(<a class="gt" href="../glossary.html#t-accountability" title="전체 용어집 — Accountability · 책임추적성">Accountability</a>)은 경영진입니다.</p></div>
 <div class="quiz" id="question-1">
 <div class="qh">이해 확인 1 · 자작 상황 문제 (실제 시험 문제 아님)</div>
 <p>보안팀이 전사 정보보안 정책 초안을 쓰고 있다. 다음 문장 중 정책에 넣기에 가장 적절한 것은?</p>
@@ -488,7 +497,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li><b>승인(Approve)</b> — 경영진 승인. 정책은 반드시, 하위 문서는 권한 위임 가능</li>
 <li><b>배포(Publish)</b> — 접근 가능한 위치에 게시</li>
 <li><b>교육(Train)</b> — 구성원이 내용을 알아야 집행 가능. <b>수령 확인(Acknowledgement)</b>을 받기도 한다</li>
-<li><b>집행(Enforce)</b> — 기술적 통제와 인사 제재로 뒷받침</li>
+<li><b>집행(<a class="gt" href="../glossary.html#t-phrase-enforce" title="전체 용어집 — enforce · 강제하다">Enforce</a>)</b> — 기술적 통제와 인사 제재로 뒷받침</li>
 <li><b>검토(Review)</b> — <b>정기 검토(통상 연 1회)</b>와 <b>사건 기반 검토</b></li>
 <li><b>폐기(Retire)</b> — 더 이상 유효하지 않은 문서는 명시적으로 폐기</li>
 </ol>
@@ -555,7 +564,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>승인자</li>
 </ul>
 <p>핵심은 <b>유효 기간</b>입니다. 기한 없는 예외는 영구 면제가 되어 통제 체계를 무력화합니다.</p>
-<p>예외를 승인하는 것은 곧 <b>위험 수용(Risk Acceptance)</b>입니다. 수용 권한은 그 위험이 현실이 되었을 때 결과를 책임질 수 있는 직위에 있어야 하고, 보안 분석가나 실무자가 임의로 수용할 수 없습니다.</p>
+<p>예외를 승인하는 것은 곧 <b>위험 수용(<a class="gt" href="../glossary.html#t-risk-acceptance" title="전체 용어집 — Risk Acceptance · 위험 수용">Risk Acceptance</a>)</b>입니다. 수용 권한은 그 위험이 현실이 되었을 때 결과를 책임질 수 있는 직위에 있어야 하고, 보안 분석가나 실무자가 임의로 수용할 수 없습니다.</p>
 <p><b>원문 사례 — 기한 없는 예외가 쌓인 결과.</b> 레거시 시스템 10여 대가 패치 표준을 충족하지 못해 예외 승인을 받았습니다. 유효 기간이 없어 3년간 유지되었고, 그중 한 대가 침해 진입점이 되었습니다. 사후 조사에서 “예외는 승인되어 있었다”는 사실이 오히려 관리 실패의 증거가 되었습니다. 예외에는 반드시 유효 기간과 재평가 시점을 두고, 만료 시 자동으로 재검토되게 만듭니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>3절의 표준(“고위험 취약점은 30일 안에 조치”)을 지킬 수 없는 장비가 있습니다. 지원이 끝난 운영체제를 쓰는 생산 검사용 PC이고, 제조사 검증 문제로 올해 안에는 교체할 수 없습니다. 예외 요청서는 이런 모습이 됩니다.</p>
 <div class="tw"><table>
@@ -629,15 +638,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="src">원문 위치: D1.6.md §8 CISSP 시험 관점, §9 핵심 암기 요약(10항목). 원본의 “가장 자주 나온다 / 오답 방향”류의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 ISO/IEC 27001·27002, NIST SP 800-53(각 통제 패밀리가 정책·절차 수립을 요구), COBIT(정책을 거버넌스 체계와 연결)은 본문에 따로 풀지 않고 여기에 적어 둡니다.</div>
 <h2 id="glossary"><span class="n">10</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div>
-<h3 id="glossary-1"><span lang="en">Policy</span> <span class="term-ko">· 정책</span></h3>
+<h3 id="glossary-1"><span lang="en">Policy</span> <span class="term-ko">· 정책</span> <a class="gt-more" href="../glossary.html#t-policy">용어집 ↗</a></h3>
 <p>조직의 보안 의지를 담은 최상위 강제 문서. 경영진 승인이 있어야 효력이 생기며 특정 기술을 명시하지 않는다.</p>
-<h3 id="glossary-2"><span lang="en">Standard</span> <span class="term-ko">· 표준</span></h3>
+<h3 id="glossary-2"><span lang="en">Standard</span> <span class="term-ko">· 표준</span> <a class="gt-more" href="../glossary.html#t-standard-doc">용어집 ↗</a></h3>
 <p>조직 전체가 따라야 할 구체적 기술·제품·방법 규격. 강제다.</p>
 <h3 id="glossary-3"><span lang="en">Baseline</span> <span class="term-ko">· 기준선</span></h3>
 <p>시스템 유형별로 충족해야 할 최소 보안 수준. 측정 가능해야 하며 구성 관리와 연결된다.</p>
-<h3 id="glossary-4"><span lang="en">Guideline</span> <span class="term-ko">· 지침</span></h3>
+<h3 id="glossary-4"><span lang="en">Guideline</span> <span class="term-ko">· 지침</span> <a class="gt-more" href="../glossary.html#t-guideline">용어집 ↗</a></h3>
 <p>권장 사항. 문서 계층에서 유일하게 강제가 아니다.</p>
-<h3 id="glossary-5"><span lang="en">Procedure</span> <span class="term-ko">· 절차</span></h3>
+<h3 id="glossary-5"><span lang="en">Procedure</span> <span class="term-ko">· 절차</span> <a class="gt-more" href="../glossary.html#t-procedure">용어집 ↗</a></h3>
 <p>단계별 실행 방법. 담당자가 바뀌어도 동일한 결과가 나오도록 하는 것이 목적이다.</p>
 <h3 id="glossary-6"><span lang="en">Issue-specific Policy</span> <span class="term-ko">· 이슈 특화 정책</span></h3>
 <p>원격근무, 이메일 사용 등 특정 주제를 다루는 정책.</p>
@@ -649,7 +658,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>요구된 통제를 적용할 수 없을 때 동등한 수준의 보호를 제공하기 위해 채택하는 대체 통제.</p>
 <h3 id="glossary-10"><span lang="en">Exception / Deviation</span> <span class="term-ko">· 예외</span></h3>
 <p>표준을 충족하지 못하는 상태를 명시적으로 승인한 것. 유효 기간과 보완 통제, 승인자가 필수다.</p>
-<h3 id="glossary-11"><span lang="en">Risk Acceptance</span> <span class="term-ko">· 위험 수용</span></h3>
+<h3 id="glossary-11"><span lang="en">Risk Acceptance</span> <span class="term-ko">· 위험 수용</span> <a class="gt-more" href="../glossary.html#t-risk-acceptance">용어집 ↗</a></h3>
 <p>위험의 영향과 가능성을 확인한 뒤, 권한자가 남는 위험을 감수하기로 승인하는 결정입니다. 근거와 책임자, 재검토 시점을 남깁니다.</p>
 <div class="src">원문 위치 · D1.6.md §4 주요 용어 정리</div></div></details>
 <section class="question-list" aria-labelledby="questions"><h2 id="questions">연습문제 5개</h2><p>문항을 선택하면 본문의 지문과 해설로 이동합니다.</p><ol><li><a href="#question-1">보안팀이 전사 정보보안 정책 초안을 쓰고 있다. 다음 문장 중 정책에 넣기에 가장 적절한 것은?</a></li>

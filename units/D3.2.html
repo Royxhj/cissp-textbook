@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.2">
@@ -381,7 +390,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><a class="xr" href="D1.2.html">D1.2 보안 개념 (CIA 등)</a></td><td>모델마다 지키는 속성이 다르다. BLP는 기밀성, Biba와 Clark-Wilson은 무결성 (1절)</td></tr>
 <tr><td><a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a></td><td>등급과 구획. 격자 기반 접근 통제가 이 구조를 수학으로 만든다 (2절)</td></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>최소권한, 직무 분리, 단순성 같은 설계 원칙을 형식 규칙으로 만든 것 (6절)</td></tr>
-<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>강제적 접근 통제(MAC)와 역할·속성 기반 접근 통제의 실제 구현 (2~3절)</td></tr>
+<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>강제적 접근 통제(<a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>)와 역할·속성 기반 접근 통제의 실제 구현 (2~3절)</td></tr>
 <tr><td><a class="xr" href="D7.4.html">D7.4 기본 보안 운영 개념</a></td><td>Clark-Wilson의 직무 분리가 운영 절차로 내려간 모습 (6절)</td></tr>
 <tr><td><a class="xr" href="D3.3.html">D3.3 통제 선택 (RMF·CC)</a></td><td>BLP를 바탕으로 한 TCSEC과 그 뒤를 이은 Common Criteria (3절)</td></tr>
 <tr><td><a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a> · <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a></td><td>은닉 채널과 부채널 (9절)</td></tr>
@@ -416,10 +425,10 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <p>각 주체는 접근할 수 있는 범위의 <b>최소 상한(least upper bound)과 최대 하한(greatest lower bound)</b>을 가집니다. 원본은 이것이 <b>강제적 접근 통제(MAC)의 수학적 기반</b>이며 BLP와 Biba가 모두 이 구조 위에 있다고 설명합니다. 구획(compartment)이 더해지면 단순한 한 줄 순서가 아니라 <b>격자</b>가 됩니다.</p>
 <div class="box add"><p><span class="tag">보충</span>왜 “격자”인가. 등급만 있으면 높낮이가 한 줄로 정해지지만, 구획이 더해지면 비교할 수 없는 쌍이 생깁니다. (Secret, {작전 A})와 (Secret, {작전 B})는 어느 쪽이 높다고 할 수 없습니다. 둘 다를 볼 수 있으려면 (Secret, {A, B})가 필요하고, 둘 모두에게 허용되는 것은 (Secret, { })입니다. 이 “둘 다 덮는 가장 작은 것”이 최소 상한, “둘 모두 아래에 있는 가장 큰 것”이 최대 하한입니다. <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>에서 본 “등급은 위아래, 구획은 옆”을 수학으로 표현한 것입니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>등급과 구획, 알 필요성은 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>, MAC를 포함한 접근 통제 모델(DAC, RBAC, ABAC 등)의 구현은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>등급과 구획, 알 필요성은 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>, MAC를 포함한 접근 통제 모델(DAC, RBAC, <a class="gt" href="../glossary.html#t-abac" title="전체 용어집 — ABAC · 속성 기반 접근 통제">ABAC</a> 등)의 구현은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D3.2-Q08</div>
 <p>라벨을 부여하고 라벨 간 순서 관계를 정의함으로써 강제적 접근통제의 수학적 기반을 제공하는 접근 통제 방식은?</p><ol type="A"><li>격자 기반 접근통제</li><li>속성 기반 접근통제</li><li>역할 기반 접근통제</li><li>임의적 접근통제</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 격자 기반 접근통제는 주체와 객체에 등급 라벨을 부여하고 등급 간 순서 관계에 따라 접근을 결정한다. MAC 의 수학적 기반이며 Bell-LaPadula 와 Biba 가 모두 이 구조 위에 있다. 구획이 더해지면 단순 수직 관계가 아니라 격자 구조가 된다.</p><ul><li>B · ABAC 는 속성 조합으로 정책을 평가한다.</li><li>C · RBAC 는 역할에 권한을 부여하는 방식이다.</li><li>D · DAC 는 소유자가 재량으로 권한을 부여하는 방식이다.</li></ul><div class="src">원문 위치 · D3.2-Q08</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 격자 기반 접근통제는 주체와 객체에 등급 라벨을 부여하고 등급 간 순서 관계에 따라 접근을 결정한다. MAC 의 수학적 기반이며 Bell-LaPadula 와 Biba 가 모두 이 구조 위에 있다. 구획이 더해지면 단순 수직 관계가 아니라 격자 구조가 된다.</p><ul><li>B · ABAC 는 속성 조합으로 정책을 평가한다.</li><li>C · <a class="gt" href="../glossary.html#t-rbac" title="전체 용어집 — RBAC · 역할 기반 접근 통제">RBAC</a> 는 역할에 권한을 부여하는 방식이다.</li><li>D · <a class="gt" href="../glossary.html#t-dac" title="전체 용어집 — DAC · 임의적 접근 통제">DAC</a> 는 소유자가 재량으로 권한을 부여하는 방식이다.</li></ul><div class="src">원문 위치 · D3.2-Q08</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D3.2.md §3 격자 기반 접근통제, §4 Lattice-Based Access Control · 기존 문제 Q08 주제</div>
 <h2 id="s3"><span class="n">3</span>Bell-LaPadula — 기밀성</h2>
 <h3 id="s3-easy">쉬운 설명</h3>
@@ -445,7 +454,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="box link"><p><span class="tag">연결</span>등급 체계 자체는 <a class="xr" href="D2.1.html">D2.1 자산 식별과 분류</a>의 정부·군 분류, BLP를 바탕으로 만든 평가 기준 TCSEC(Orange Book)과 그것을 대체한 Common Criteria는 <a class="xr" href="D3.3.html">D3.3 통제 선택 (RMF·CC)</a>, BLP 규칙을 시스템이 강제하는 MAC은 <a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-2"><div class="qh">원본 연습문제 · D3.2-Q01</div>
 <p>Bell-LaPadula 모델에서 스타 속성(*-property)이 금지하는 것은?</p><ol type="A"><li>더 낮은 무결성 수준의 정보를 읽는 것.</li><li>더 높은 무결성 수준으로 정보를 쓰는 것.</li><li>더 높은 분류 등급의 정보를 읽는 것.</li><li>더 낮은 분류 등급으로 정보를 쓰는 것.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> BLP 의 *-property 는 no write down 으로 자기 등급보다 낮은 곳에 쓰는 것을 금지한다. Top Secret 사용자가 Unclassified 파일에 쓸 수 있다면 기밀 내용을 낮은 등급 영역으로 옮길 수 있기 때문이다. Simple Security Property 가 no read up 에 해당한다.</p><ul><li>A · 그것은 Biba 의 Simple Integrity Property 다.</li><li>B · 그것은 Biba 의 *-Integrity Property 다.</li><li>C · 그것은 Simple Security Property(no read up)다.</li></ul><div class="src">원문 위치 · D3.2-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 D.</b> BLP 의 *-property 는 no write down 으로 자기 등급보다 낮은 곳에 쓰는 것을 금지한다. Top Secret 사용자가 Unclassified 파일에 쓸 수 있다면 기밀 내용을 낮은 등급 영역으로 옮길 수 있기 때문이다. Simple Security Property 가 no read up 에 해당한다.</p><ul><li>A · 그것은 Biba 의 Simple <a class="gt" href="../glossary.html#t-integrity" title="전체 용어집 — Integrity · 무결성">Integrity</a> Property 다.</li><li>B · 그것은 Biba 의 *-Integrity Property 다.</li><li>C · 그것은 Simple Security Property(no read up)다.</li></ul><div class="src">원문 위치 · D3.2-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="quiz" id="question-3"><div class="qh">원본 연습문제 · D3.2-Q05</div>
 <p>Bell-LaPadula 모델이 다루지 않는 보안 관심사는?</p><ol type="A"><li>낮은 인가 등급 주체가 높은 분류 등급 데이터를 오염시키는 것을 막는 것.</li><li>분류 등급에 근거해 읽기 접근을 제한하는 것.</li><li>하향 정보 흐름을 막기 위해 쓰기 작업을 제한하는 것.</li><li>낮은 인가 등급에게 기밀 정보가 노출되는 것을 막는 것.</li></ol>
 <details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> BLP 는 기밀성만 다루며 무결성을 전혀 다루지 않는다. 낮은 등급 주체가 높은 등급에 쓰는 write up 은 BLP 규칙상 허용되므로 데이터 오염이 가능하다. 이 문제를 다루는 것이 Biba 모델이다.</p><ul><li>B · Simple Security Property 가 이를 수행한다.</li><li>C · 스타 속성(*-property)이 이를 수행한다.</li><li>D · BLP 의 핵심 목적이다.</li></ul><div class="src">원문 위치 · D3.2-Q05</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
@@ -534,7 +543,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>요소</th><th>의미</th></tr>
 <tr><td><b>CDI</b> Constrained Data Item</td><td>무결성을 보호해야 할 데이터</td></tr>
 <tr><td><b>UDI</b> Unconstrained Data Item</td><td>보호 대상이 아닌 데이터(예: 아직 검증되지 않은 입력)</td></tr>
-<tr><td><b>TP</b> Transformation Procedure</td><td>CDI를 바꿀 수 있는 <b>인가된 프로그램</b></td></tr>
+<tr><td><b>TP</b> Transformation <a class="gt" href="../glossary.html#t-procedure" title="전체 용어집 — Procedure · 절차">Procedure</a></td><td>CDI를 바꿀 수 있는 <b>인가된 프로그램</b></td></tr>
 <tr><td><b>IVP</b> Integrity Verification Procedure</td><td>CDI의 무결성 상태를 검증하는 절차</td></tr>
 </table></div>
 <h3 id="s6-how">접근 3요소</h3>
@@ -659,7 +668,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>Clark-Wilson 의 주체-프로그램-객체 구조. 주체가 객체에 직접 접근하지 못하게 한다.</p>
 <h3 id="glossary-11"><span lang="en">Well-Formed Transaction</span> <span class="term-ko">· 잘 구성된 거래</span></h3>
 <p>데이터를 임의로 변경할 수 없고 정해진 방식으로만 변경하도록 하는 거래 구조.</p>
-<h3 id="glossary-12"><span lang="en">Chinese Wall / Brewer-Nash</span> <span class="term-ko">· 이해충돌 방지 접근 통제 모델</span></h3>
+<h3 id="glossary-12"><span lang="en">Chinese Wall / Brewer-Nash</span> <span class="term-ko">· 이해충돌 방지 접근 통제 모델</span> <a class="gt-more" href="../glossary.html#t-brewer-nash">용어집 ↗</a></h3>
 <p>접근 이력에 따라 접근 권한이 동적으로 변하는 이해충돌 방지 모델.</p>
 <h3 id="glossary-13"><span lang="en">Safety Problem</span> <span class="term-ko">· 안전성 문제</span></h3>
 <p>임의 시스템에서 권한 획득 가능성을 일반적으로 판정하는 문제. HRU 가 결정 불가능함을 증명했다.</p>

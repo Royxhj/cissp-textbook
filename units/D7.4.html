@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D7.4">
@@ -379,8 +388,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
 <tr><td><a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a></td><td>최소권한, 직무 분리를 설계 원칙으로 본 관점 (2절, 3절)</td></tr>
-<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td>MAC의 구획(알 필요성), 상호 배타적 역할과 동적 분리 (2절, 3절)</td></tr>
-<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a></td><td>JIT, PAM, sudo, 서비스 계정, 전보 처리 (2절, 4절, 5절)</td></tr>
+<tr><td><a class="xr" href="D5.4.html">D5.4 인가 메커니즘</a></td><td><a class="gt" href="../glossary.html#t-mac-model" title="전체 용어집 — MAC · 강제적 접근 통제">MAC</a>의 구획(알 필요성), 상호 배타적 역할과 동적 분리 (2절, 3절)</td></tr>
+<tr><td><a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a> · <a class="xr" href="D5.5.html">D5.5 프로비저닝 생애주기</a></td><td>JIT, <a class="gt" href="../glossary.html#t-pam" title="전체 용어집 — PAM · 특권 접근 관리">PAM</a>, sudo, 서비스 계정, 전보 처리 (2절, 4절, 5절)</td></tr>
 <tr><td><a class="xr" href="D1.8.html">D1.8 인적 보안</a></td><td>인사 보안의 강제 휴가와 전보 (5절)</td></tr>
 <tr><td><a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a> · <a class="xr" href="D6.5.html">D6.5 보안 감사</a></td><td>공급자 관리, 감사권 (6절)</td></tr>
 <tr><td><a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>키 관리의 이중 통제·지식 분할 (3절)</td></tr>
@@ -399,8 +408,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s2"><span class="n">2</span>알 필요성과 최소권한</h2>
 <div class="tw"><table>
 <tr><th>구분</th><th>대상</th><th>묻는 것</th></tr>
-<tr><td><b>알 필요성</b> Need-to-know</td><td>정보·데이터</td><td>업무상 그 정보를 알아야 하는가. 등급이 충분해도 필요가 없으면 접근하지 않음(MAC의 구획)</td></tr>
-<tr><td><b>최소권한</b> Least Privilege</td><td>권한·기능</td><td>직무 수행에 필요한 최소 권한인가. 범위·기간·수준을 모두 제한</td></tr>
+<tr><td><b>알 필요성</b> <a class="gt" href="../glossary.html#t-need-to-know" title="전체 용어집 — Need-to-know · 알 필요성">Need-to-know</a></td><td>정보·데이터</td><td>업무상 그 정보를 알아야 하는가. 등급이 충분해도 필요가 없으면 접근하지 않음(MAC의 구획)</td></tr>
+<tr><td><b>최소권한</b> <a class="gt" href="../glossary.html#t-least-privilege" title="전체 용어집 — Least Privilege · 최소권한">Least Privilege</a></td><td>권한·기능</td><td>직무 수행에 필요한 최소 권한인가. 범위·기간·수준을 모두 제한</td></tr>
 </table></div>
 <p>둘은 함께 작동합니다. “DB 읽기 권한이 필요하다”가 최소권한 판단이고, “그중 어떤 테이블·행을 볼 필요가 있는가”가 알 필요성 판단입니다.</p>
 <h3 id="s2-lp">최소권한의 실무 적용</h3>
@@ -432,7 +441,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s3-dual">이중 통제와 지식 분할</h3>
 <div class="tw"><table>
 <tr><th>개념</th><th>의미</th><th>예</th></tr>
-<tr><td><b>이중 통제</b> dual control</td><td>한 작업을 두 사람이 <b>동시에</b> 수행해야 함</td><td>두 개의 키가 동시에 필요</td></tr>
+<tr><td><b>이중 통제</b> <a class="gt" href="../glossary.html#t-dual-control" title="전체 용어집 — Dual Control · 2인 통제">dual control</a></td><td>한 작업을 두 사람이 <b>동시에</b> 수행해야 함</td><td>두 개의 키가 동시에 필요</td></tr>
 <tr><td><b>지식 분할</b> split knowledge</td><td>비밀을 나누어 <b>한 사람이 전체를 알지 못함</b></td><td>마스터 키 분할 보관</td></tr>
 <tr><td><b>M-of-N</b></td><td>N명 중 M명의 참여 필요</td><td>가용성과 통제의 균형</td></tr>
 </table></div>
@@ -452,7 +461,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td>자동 교체</td><td>사용 후 또는 주기적</td></tr>
 <tr><td><b>적시 상승</b></td><td>상시 특권 대신 승인 기반 한시 상승</td></tr>
 <tr><td><b>세션 중개·녹화</b></td><td>중개 지점을 통해서만 세션 수립</td></tr>
-<tr><td>강한 인증</td><td>피싱 저항성 MFA</td></tr>
+<tr><td>강한 인증</td><td>피싱 저항성 <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a></td></tr>
 <tr><td><b>전용 관리 단말</b></td><td>일상 업무 단말에서 관리하지 않음</td></tr>
 <tr><td>감시</td><td>특권 사용 자체를 경보·검토 대상으로</td></tr>
 </table></div>
@@ -547,13 +556,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D7.4.md §8 CISSP 시험 관점, §9 핵심 암기 요약. 원본의 출제 단정 표현은 판단 기준으로 바꿔 적었습니다.</div>
 <h2 id="glossary"><span class="n">10</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Need-to-know</span> <span class="term-ko">· 알 필요성</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Need-to-know</span> <span class="term-ko">· 알 필요성</span> <a class="gt-more" href="../glossary.html#t-need-to-know">용어집 ↗</a></h3>
 <p>업무상 필요한 정보에만 접근하는 원칙. 등급 충족과 별개다.</p>
-<h3 id="glossary-2"><span lang="en">Least Privilege</span> <span class="term-ko">· 최소권한</span></h3>
+<h3 id="glossary-2"><span lang="en">Least Privilege</span> <span class="term-ko">· 최소권한</span> <a class="gt-more" href="../glossary.html#t-least-privilege">용어집 ↗</a></h3>
 <p>직무 수행에 필요한 최소한의 권한만 부여하는 원칙.</p>
-<h3 id="glossary-3"><span lang="en">Separation of Duties</span> <span class="term-ko">· 직무 분리</span></h3>
+<h3 id="glossary-3"><span lang="en">Separation of Duties</span> <span class="term-ko">· 직무 분리</span> <a class="gt-more" href="../glossary.html#t-separation-of-duties">용어집 ↗</a></h3>
 <p>중요한 작업을 한 사람이 전 과정 수행할 수 없게 나누는 통제.</p>
-<h3 id="glossary-4"><span lang="en">Dual Control</span> <span class="term-ko">· 이중 통제</span></h3>
+<h3 id="glossary-4"><span lang="en">Dual Control</span> <span class="term-ko">· 이중 통제</span> <a class="gt-more" href="../glossary.html#t-dual-control">용어집 ↗</a></h3>
 <p>한 작업에 두 사람의 동시 수행을 요구하는 통제.</p>
 <h3 id="glossary-5"><span lang="en">Split Knowledge</span> <span class="term-ko">· 지식 분할</span></h3>
 <p>비밀을 나누어 한 사람이 전체를 알지 못하게 하는 방식.</p>
@@ -563,17 +572,17 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>두 권한 보유는 허용하되 같은 거래에서 동시 행사를 막는 방식.</p>
 <h3 id="glossary-8"><span lang="en">Privileged Access Management (PAM)</span> <span class="term-ko">· 특권 접근 관리</span></h3>
 <p>특권 계정의 자격증명 보관, 자동 교체, 적시 상승, 세션 중개·녹화 체계.</p>
-<h3 id="glossary-9"><span lang="en">Tier Model</span> <span class="term-ko">· 티어 모델</span></h3>
+<h3 id="glossary-9"><span lang="en">Tier Model</span> <span class="term-ko">· 티어 모델</span> <a class="gt-more" href="../glossary.html#t-tier-model">용어집 ↗</a></h3>
 <p>관리 권한을 계층으로 나누어 상위 자격증명이 하위 시스템에 노출되지 않게 하는 구조.</p>
-<h3 id="glossary-10"><span lang="en">Job Rotation</span> <span class="term-ko">· 직무 순환</span></h3>
+<h3 id="glossary-10"><span lang="en">Job Rotation</span> <span class="term-ko">· 직무 순환</span> <a class="gt-more" href="../glossary.html#t-job-rotation">용어집 ↗</a></h3>
 <p>같은 직무를 한 사람이 영구히 담당하지 않게 하는 통제.</p>
-<h3 id="glossary-11"><span lang="en">Mandatory Vacation</span> <span class="term-ko">· 강제 휴가</span></h3>
+<h3 id="glossary-11"><span lang="en">Mandatory Vacation</span> <span class="term-ko">· 강제 휴가</span> <a class="gt-more" href="../glossary.html#t-mandatory-vacation">용어집 ↗</a></h3>
 <p>일정 기간 업무와 계정 접근에서 분리시켜 진행 중 부정을 드러내는 통제.</p>
-<h3 id="glossary-12"><span lang="en">SLA (Service-Level Agreement)</span> <span class="term-ko">· 서비스 수준 협약</span></h3>
+<h3 id="glossary-12"><span lang="en">SLA (Service-Level Agreement)</span> <span class="term-ko">· 서비스 수준 협약</span> <a class="gt-more" href="../glossary.html#t-sla-ola-slr">용어집 ↗</a></h3>
 <p>서비스 수준을 정량적으로 약속한 합의.</p>
-<h3 id="glossary-13"><span lang="en">OLA (Operational-Level Agreement)</span> <span class="term-ko">· 운영 수준 협약</span></h3>
+<h3 id="glossary-13"><span lang="en">OLA (Operational-Level Agreement)</span> <span class="term-ko">· 운영 수준 협약</span> <a class="gt-more" href="../glossary.html#t-sla-ola-slr">용어집 ↗</a></h3>
 <p>조직 내부 부서 간 운영 수준 합의.</p>
-<h3 id="glossary-14"><span lang="en">SLR (Service-Level Requirement)</span> <span class="term-ko">· 서비스 수준 요구사항</span></h3>
+<h3 id="glossary-14"><span lang="en">SLR (Service-Level Requirement)</span> <span class="term-ko">· 서비스 수준 요구사항</span> <a class="gt-more" href="../glossary.html#t-sla-ola-slr">용어집 ↗</a></h3>
 <p>고객이 요구하는 서비스 수준 요구사항.</p>
 <h3 id="glossary-15"><span lang="en">Exit Plan</span> <span class="term-ko">· 종료 계획</span></h3>
 <p>공급자 중단이나 계약 종료 시의 전환 계획.</p>

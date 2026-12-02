@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D8.2">
@@ -378,9 +387,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
-<tr><td><a class="xr" href="D8.1.html">D8.1 SDLC 보안</a></td><td>SDLC와 DevSecOps. 이 단원은 그 생태계의 통제 (6절, 8절)</td></tr>
+<tr><td><a class="xr" href="D8.1.html">D8.1 SDLC 보안</a></td><td>SDLC와 <a class="gt" href="../glossary.html#t-devsecops" title="전체 용어집 — DevSecOps · 데브섹옵스">DevSecOps</a>. 이 단원은 그 생태계의 통제 (6절, 8절)</td></tr>
 <tr><td><a class="xr" href="D7.3.html">D7.3 구성 관리</a> · <a class="xr" href="D7.9.html">D7.9 변경 관리</a></td><td>파이프라인을 티어 0으로, 파이프라인 변경 통제, 비밀 주입 (6절, 7절)</td></tr>
-<tr><td><a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a></td><td>SCA, SBOM, 영향 범위 산정 (3절, 9절)</td></tr>
+<tr><td><a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a></td><td><a class="gt" href="../glossary.html#t-sca" title="전체 용어집 — SCA · 소프트웨어 구성 분석">SCA</a>, SBOM, 영향 범위 산정 (3절, 9절)</td></tr>
 <tr><td><a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a></td><td>코드 검토와 테스트 기법의 한계 (8절)</td></tr>
 <tr><td><a class="xr" href="D8.4.html">D8.4 도입 소프트웨어 평가</a></td><td>외부 소프트웨어 획득의 보안 영향 (3절, 9절)</td></tr>
 <tr><td><a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a> · <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a></td><td>메모리 보호 등 런타임 취약점 완화, 서명 (2절, 5절, 9절)</td></tr>
@@ -490,7 +499,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="s7"><span class="n">7</span>코드 저장소와 소프트웨어 구성 관리</h2>
 <h3 id="s7-repo">코드 저장소 통제</h3>
 <ul>
-<li>저장소별 최소권한, <b>MFA 필수</b>(피싱 저항성 선호).</li>
+<li>저장소별 최소권한, <b><a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 필수</b>(피싱 저항성 선호).</li>
 <li><b>브랜치 보호</b>: 주 브랜치 직접 푸시 금지, PR 필수, 승인자 수, 상태 검사 통과.</li>
 <li>서명 커밋: 작성자 위조 방지.</li>
 <li><b>비밀 스캐닝과 이력</b>: 이미 커밋된 비밀은 삭제해도 이력에 남으므로 <b>노출된 자격증명은 반드시 교체</b>.</li>
@@ -568,11 +577,11 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">13</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Memory Safety</span> <span class="term-ko">· 메모리 안전성</span></h3>
 <p>버퍼 오버플로와 해제 후 사용 같은 메모리 결함이 구조적으로 방지되는 성질.</p>
-<h3 id="glossary-2"><span lang="en">Transitive Dependency</span> <span class="term-ko">· 전이 의존성</span></h3>
+<h3 id="glossary-2"><span lang="en">Transitive Dependency</span> <span class="term-ko">· 전이 의존성</span> <a class="gt-more" href="../glossary.html#t-transitive-dependency">용어집 ↗</a></h3>
 <p>직접 선택하지 않았으나 의존성의 의존성으로 포함되는 구성요소.</p>
 <h3 id="glossary-3"><span lang="en">Typosquatting</span> <span class="term-ko">· 타이포스쿼팅</span></h3>
 <p>유명 패키지와 유사한 이름으로 오타 설치를 유도하는 공격.</p>
-<h3 id="glossary-4"><span lang="en">Dependency Confusion</span> <span class="term-ko">· 의존성 혼동</span></h3>
+<h3 id="glossary-4"><span lang="en">Dependency Confusion</span> <span class="term-ko">· 의존성 혼동</span> <a class="gt-more" href="../glossary.html#t-dependency-confusion">용어집 ↗</a></h3>
 <p>내부 전용 패키지 이름을 공개 저장소에 올려 빌드가 공개 패키지를 가져오게 만드는 공격.</p>
 <h3 id="glossary-5"><span lang="en">Pinning / Lockfile</span> <span class="term-ko">· 버전 고정 / 잠금 파일</span></h3>
 <p>의존성 버전을 고정해 빌드 재현성을 확보하는 수단.</p>
@@ -582,9 +591,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>소프트웨어 구성요소 목록. 영향 범위 산정 속도를 결정한다.</p>
 <h3 id="glossary-8"><span lang="en">RASP (Runtime Application Self-Protection)</span> <span class="term-ko">· 실행 중 애플리케이션 자체 보호</span></h3>
 <p>애플리케이션 내부에서 공격을 탐지·차단하는 런타임 보호.</p>
-<h3 id="glossary-9"><span lang="en">Provenance</span> <span class="term-ko">· 출처 증명</span></h3>
+<h3 id="glossary-9"><span lang="en">Provenance</span> <span class="term-ko">· 출처 증명</span> <a class="gt-more" href="../glossary.html#t-provenance">용어집 ↗</a></h3>
 <p>아티팩트가 어떤 소스와 빌드 과정으로 만들어졌는지 입증하는 증거.</p>
-<h3 id="glossary-10"><span lang="en">Reproducible Build</span> <span class="term-ko">· 재현 가능한 빌드</span></h3>
+<h3 id="glossary-10"><span lang="en">Reproducible Build</span> <span class="term-ko">· 재현 가능한 빌드</span> <a class="gt-more" href="../glossary.html#t-provenance">용어집 ↗</a></h3>
 <p>같은 소스에서 항상 같은 결과물이 나오는 빌드.</p>
 <h3 id="glossary-11"><span lang="en">Promotion</span> <span class="term-ko">· 환경 승격</span></h3>
 <p>개발에서 검증, 운영으로 같은 아티팩트를 이동시키는 방식.</p>
@@ -592,7 +601,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>주 브랜치 직접 푸시 금지와 PR·승인 요구 설정.</p>
 <h3 id="glossary-13"><span lang="en">Signed Commit</span> <span class="term-ko">· 서명 커밋</span></h3>
 <p>작성자 위조를 방지하는 커밋 서명.</p>
-<h3 id="glossary-14"><span lang="en">SAST / DAST / IAST / SCA — Static / Dynamic / Interactive Application Security Testing / Software Composition Analysis</span> <span class="term-ko">· 정적 / 동적 / 상호작용형 보안 시험 / 소프트웨어 구성 분석</span></h3>
+<h3 id="glossary-14"><span lang="en">SAST / DAST / IAST / SCA — Static / Dynamic / Interactive Application Security Testing / Software Composition Analysis</span> <span class="term-ko">· 정적 / 동적 / 상호작용형 보안 시험 / 소프트웨어 구성 분석</span> <a class="gt-more" href="../glossary.html#t-sast-dast-iast">용어집 ↗ SAST / DAST / IAST</a> <a class="gt-more" href="../glossary.html#t-sca">용어집 ↗ SCA</a></h3>
 <p>정적 분석, 동적 분석, 계측 기반 분석, 구성요소 분석.</p>
 <h3 id="glossary-15"><span lang="en">SLSA — Supply-chain Levels for Software Artifacts</span> <span class="term-ko">· 소프트웨어 산출물 공급망 보증 수준</span></h3>
 <p>소프트웨어 아티팩트의 공급망 보증 수준을 정의한 프레임워크 개념.</p>

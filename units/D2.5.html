@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D2.5">
@@ -390,8 +399,8 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>제조사가 제품을 정리하는 과정에는 여러 날짜가 있습니다. 원본은 셋을 구분합니다.</p>
 <div class="tw"><table>
 <tr><th>용어</th><th>끝나는 것</th><th>보안 영향</th></tr>
-<tr><td><b>EOL</b> End of Life 수명 종료</td><td>제조사의 <b>판매·생산</b>. 지원은 계속될 수 있다</td><td>조달 문제</td></tr>
-<tr><td><b>EOS</b> End of Support 지원 종료</td><td>제조사의 <b>패치·기술지원</b></td><td><b>영구적 취약</b></td></tr>
+<tr><td><b>EOL</b> <a class="gt" href="../glossary.html#t-eol" title="전체 용어집 — End of Life · 수명 종료">End of Life</a> 수명 종료</td><td>제조사의 <b>판매·생산</b>. 지원은 계속될 수 있다</td><td>조달 문제</td></tr>
+<tr><td><b>EOS</b> <a class="gt" href="../glossary.html#t-eos" title="전체 용어집 — End of Support · 지원 종료">End of Support</a> 지원 종료</td><td>제조사의 <b>패치·기술지원</b></td><td><b>영구적 취약</b></td></tr>
 <tr><td><b>EOSL</b> End of Service Life 서비스 수명 종료</td><td>모든 형태의 지원이 완전히 종료</td><td>—</td></tr>
 </table></div>
 <p><b>보안 관점에서 치명적인 것은 EOS입니다.</b> 판매가 끝나는 것은 “새로 살 수 없다”는 조달 문제지만, 패치가 끊기는 것은 <b>알려진 취약점이 영원히 고쳐지지 않는다</b>는 뜻입니다. 원본은 공격자 관점에서 EOS 자산을 <b>만료되지 않는 취약점</b>이라고 표현합니다.</p>
@@ -406,12 +415,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ol>
 <li><b>새 취약점에 대한 패치가 없다</b> — 공개된 취약점이 그대로 남는다.</li>
 <li><b>공격 도구가 먼저 나온다</b> — 취약점이 공개되면 익스플로잇은 빠르게 퍼지지만 수정은 영영 오지 않는다.</li>
-<li><b>컴플라이언스 위반</b> — 여러 규제가 지원되는 소프트웨어 사용을 요구한다(원본은 PCI DSS를 예로 든다).</li>
+<li><b>컴플라이언스 위반</b> — 여러 규제가 지원되는 소프트웨어 사용을 요구한다(원본은 <a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a>를 예로 든다).</li>
 <li><b>연쇄 영향</b> — 지원 종료 운영체제 위에서는 최신 보안 도구와 암호 라이브러리도 동작하지 않는다.</li>
 <li><b>침해 시 책임</b> — “지원 종료 제품인 줄 알면서 썼다”는 사실은 과실 판단에 불리하게 작용한다.</li>
 </ol>
-<div class="box add"><p><span class="tag">보충</span>네 번째 이유가 자주 간과됩니다. 운영체제 지원이 끝나면 그 위에 올리던 백신, EDR 에이전트, 최신 TLS 라이브러리의 새 버전도 하나씩 그 운영체제 지원을 끊습니다. 결국 운영체제 하나의 문제가 그 장비에 적용할 수 있는 거의 모든 보안 통제의 문제로 번집니다. 다섯 번째 이유는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 Due Care와 연결됩니다. 알려진 위험을 알고도 합리적인 조치를 하지 않았다면 주의 의무를 다하지 않은 것으로 볼 여지가 생깁니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>패치가 나오는 동안의 취약점 관리와 우선순위는 <a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a>에서 다룹니다. 이 단원은 그 흐름이 끊긴 뒤의 이야기입니다. Due Care·Due Diligence는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>, PCI DSS의 성격은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 봤습니다.</p></div>
+<div class="box add"><p><span class="tag">보충</span>네 번째 이유가 자주 간과됩니다. 운영체제 지원이 끝나면 그 위에 올리던 백신, EDR 에이전트, 최신 <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 라이브러리의 새 버전도 하나씩 그 운영체제 지원을 끊습니다. 결국 운영체제 하나의 문제가 그 장비에 적용할 수 있는 거의 모든 보안 통제의 문제로 번집니다. 다섯 번째 이유는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>의 <a class="gt" href="../glossary.html#t-due-care" title="전체 용어집 — Due Care · 상당한 주의">Due Care</a>와 연결됩니다. 알려진 위험을 알고도 합리적인 조치를 하지 않았다면 주의 의무를 다하지 않은 것으로 볼 여지가 생깁니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>패치가 나오는 동안의 취약점 관리와 우선순위는 <a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a>에서 다룹니다. 이 단원은 그 흐름이 끊긴 뒤의 이야기입니다. Due Care·<a class="gt" href="../glossary.html#t-due-diligence" title="전체 용어집 — Due Diligence · 상당한 실사">Due Diligence</a>는 <a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>, PCI DSS의 성격은 <a class="xr" href="D1.4.html">D1.4 법률·규제·컴플라이언스</a>에서 봤습니다.</p></div>
 <div class="src">원문 위치: D2.5.md §3 EOS 자산이 위험한 이유, §6 PCI DSS · 기존 문제 주제(EOS 위험)</div>
 <h2 id="s3"><span class="n">3</span>무엇을 추적하고, 언제 교체하는가</h2>
 <h3 id="s3-what">추적 대상</h3>
@@ -434,7 +443,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>예산을 수립 단계에서 반영한다</li>
 </ul>
 <p>계획이 없으면 EOS가 닥친 뒤에 급히 대응하게 되고, 그때 선택지는 “위험 감수” 아니면 “긴급 교체”뿐입니다.</p>
-<div class="box add"><p><span class="tag">보충</span>“역산”을 구체적으로 풀면 이렇습니다. EOS가 2년 뒤라면, 그 전에 대체 제품 선정, 호환성 시험, 예산 승인, 조달, 이관, 구 장비 폐기가 끝나야 합니다. 예산 주기가 1년이면 지금 다음 해 예산에 넣어야 제때 맞출 수 있습니다. 교체를 보안팀이 아니라 예산 주기가 결정한다는 점이 계획이 필요한 이유입니다. 원본은 이렇게 미뤄 둔 교체가 쌓인 상태를 <b>기술 부채(Technical Debt)</b>의 대표 사례로 듭니다.</p></div>
+<div class="box add"><p><span class="tag">보충</span>“역산”을 구체적으로 풀면 이렇습니다. EOS가 2년 뒤라면, 그 전에 대체 제품 선정, 호환성 시험, 예산 승인, 조달, 이관, 구 장비 폐기가 끝나야 합니다. 예산 주기가 1년이면 지금 다음 해 예산에 넣어야 제때 맞출 수 있습니다. 교체를 보안팀이 아니라 예산 주기가 결정한다는 점이 계획이 필요한 이유입니다. 원본은 이렇게 미뤄 둔 교체가 쌓인 상태를 <b>기술 부채(<a class="gt" href="../glossary.html#t-technical-debt" title="전체 용어집 — Technical Debt · 기술 부채">Technical Debt</a>)</b>의 대표 사례로 듭니다.</p></div>
 <div class="box ex"><p><span class="tag">가상 예시</span>현장에 설치된 장비가 Windows 기반이라면 인벤토리에 “장비 모델”만 적어서는 부족합니다. 장비 안의 운영체제 버전과 그 버전의 지원 종료일, 장비에 들어간 데이터베이스 엔진, 주요 오픈소스 라이브러리, 원격 관리 모듈의 펌웨어를 적어야 합니다. 장비 자체의 지원 기간은 10년인데 그 안의 운영체제 지원이 3년 뒤 끝난다면, 장비가 멀쩡해도 3년 뒤부터 “만료되지 않는 취약점”을 안게 됩니다. 이 차이가 보이면 운영체제 업그레이드 경로를 제품 계획에 넣을 수 있습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>인벤토리의 항목 구성은 <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a>, 라이브러리 수준의 구성요소 목록인 SBOM은 <a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a>, 더 이상 안전하지 않은 암호 알고리즘은 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, 인증서와 키의 수명은 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>의 키 수명주기 관리에서 다룹니다. 원본이 관련 표준으로 드는 NIST SP 800-53 SA 통제군에는 지원되지 않는 구성요소 관리가 포함됩니다.</p></div>
 <div class="src">원문 위치: D2.5.md §3 추적해야 할 대상, 계획적 교체 주기, §4 Technology Refresh·Technical Debt, §6 NIST SP 800-53 SA · 기존 문제 주제(추적 대상, 기술 갱신)</div>
@@ -446,7 +455,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><th>통제</th><th>목적</th></tr>
 <tr><td><b>네트워크 격리</b></td><td>접근할 수 있는 범위를 최소화</td></tr>
 <tr><td>마이크로세그멘테이션</td><td>횡적 이동 차단</td></tr>
-<tr><td><b>가상 패치</b> Virtual Patching</td><td>시스템을 고치지 않고 앞단(IPS/WAF)에서 공격 패턴 차단</td></tr>
+<tr><td><b>가상 패치</b> <a class="gt" href="../glossary.html#t-virtual-patching" title="전체 용어집 — Virtual Patching · 가상 패치">Virtual Patching</a></td><td>시스템을 고치지 않고 앞단(IPS/<a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a>)에서 공격 패턴 차단</td></tr>
 <tr><td>애플리케이션 허용 목록</td><td>승인되지 않은 실행 차단</td></tr>
 <tr><td>강화된 모니터링</td><td>이상 징후 조기 탐지</td></tr>
 <tr><td>접근 통제 강화</td><td>특권 접근 경로 제한</td></tr>
@@ -527,7 +536,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ol>
 <p>원본은 <b>인벤토리에서 제거하지 않으면</b> 실체 없는 항목이 쌓여 인벤토리 신뢰도가 떨어진다고 경고합니다.</p>
 <div class="box add"><p><span class="tag">보충</span>순서에 이유가 있습니다. 데이터를 옮기거나 파기를 결정하기 전에 매체를 정화하면 필요한 기록을 잃을 수 있고, 정화하기 전에 인벤토리에서 지우면 그 장비가 정화되었는지 확인할 근거가 사라집니다. 서버를 목록에서 내리는 것은 “더 이상 운영하지 않는다”는 기록일 뿐이므로, 그 전에 남은 자료가 이전되었는지, 사본이 파기 범위에 들어 있는지, 매체에 맞는 정화가 검증되었는지 확인하고, 폐기 증빙이 필요하면 장비 식별번호와 처리 기록을 연결해 둡니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>정화 방법(Clear / Purge / Destroy)과 파기 증명서는 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>, 수명주기 전체(등록부터 폐기까지)는 <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a>, 정보시스템 생애주기의 폐기·처분 단계는 <a class="xr" href="D3.10.html">D3.10 정보시스템 생애주기</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>정화 방법(<a class="gt" href="../glossary.html#t-clear-purge-destroy" title="전체 용어집 — Clear / Purge / Destroy · 정화 3단계">Clear / Purge / Destroy</a>)과 파기 증명서는 <a class="xr" href="D2.4.html">D2.4 데이터 생애주기</a>, 수명주기 전체(등록부터 폐기까지)는 <a class="xr" href="D2.3.html">D2.3 안전한 프로비저닝</a>, 정보시스템 생애주기의 폐기·처분 단계는 <a class="xr" href="D3.10.html">D3.10 정보시스템 생애주기</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D2.5.md §3 보존 종료 시점의 처리</div>
 <h2 id="s8"><span class="n">8</span>종합 이해 확인</h2>
 <div class="quiz" id="question-5">
@@ -570,9 +579,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </div>
 <div class="src">원문 위치: D2.5.md §8 CISSP 시험 관점, §9 핵심 암기 요약(12항목). 원본의 “시험은 ~을 요구한다” 같은 출제 단정 표현은 판단 기준으로 바꿔 적었습니다. 원본 §6의 ISO/IEC 19770(IT 자산 관리)과 ISO/IEC 27002:2022(자산 반환, 매체 폐기, 기술 취약점 관리)는 여기에 적어 둡니다. 공식 개요 2.5에는 세부 항목 목록이 없고 제목에 EOL·EOS가 예로 들어 있습니다.</div>
 <h2 id="glossary"><span class="n">11</span>주요 용어 (Glossary)</h2>
-<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">EOL — End of Life</span> <span class="term-ko">· 수명 종료</span></h3>
+<details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">EOL — End of Life</span> <span class="term-ko">· 수명 종료</span> <a class="gt-more" href="../glossary.html#t-eol">용어집 ↗</a></h3>
 <p>제조사가 제품의 판매와 생산을 중단하는 시점. 지원은 일정 기간 계속될 수 있다.</p>
-<h3 id="glossary-2"><span lang="en">EOS — End of Support</span> <span class="term-ko">· 지원 종료</span></h3>
+<h3 id="glossary-2"><span lang="en">EOS — End of Support</span> <span class="term-ko">· 지원 종료</span> <a class="gt-more" href="../glossary.html#t-eos">용어집 ↗</a></h3>
 <p>제조사가 패치와 기술지원을 중단하는 시점. 보안 관점에서 가장 중요한 날짜다.</p>
 <h3 id="glossary-3"><span lang="en">EOSL — End of Service Life</span> <span class="term-ko">· 서비스 수명 종료</span></h3>
 <p>모든 형태의 지원이 완전히 종료되는 시점.</p>
@@ -582,7 +591,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>지원이 종료되었거나 현대적 통제를 적용하기 어려운 구형 시스템.</p>
 <h3 id="glossary-6"><span lang="en">Compensating Control</span> <span class="term-ko">· 보완 통제</span></h3>
 <p>요구된 통제를 적용할 수 없을 때 동등한 보호를 제공하는 대체 통제.</p>
-<h3 id="glossary-7"><span lang="en">Virtual Patching</span> <span class="term-ko">· 가상 패치</span></h3>
+<h3 id="glossary-7"><span lang="en">Virtual Patching</span> <span class="term-ko">· 가상 패치</span> <a class="gt-more" href="../glossary.html#t-virtual-patching">용어집 ↗</a></h3>
 <p>시스템 자체를 수정하지 않고 IPS/WAF 등 앞단에서 공격 패턴을 차단하는 방식.</p>
 <h3 id="glossary-8"><span lang="en">Network Isolation / Segmentation</span> <span class="term-ko">· 네트워크 격리·분할</span></h3>
 <p>접근 가능 범위를 제한해 취약한 자산에 도달하지 못하게 하는 통제.</p>
@@ -592,7 +601,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>매체는 멀쩡해도 읽을 장비나 소프트웨어가 없어 데이터에 접근할 수 없게 되는 현상.</p>
 <h3 id="glossary-11"><span lang="en">Bit Rot</span> <span class="term-ko">· 비트 부패</span></h3>
 <p>장기 보관 중 저장 매체의 비트가 손상되는 현상.</p>
-<h3 id="glossary-12"><span lang="en">Technical Debt</span> <span class="term-ko">· 기술 부채</span></h3>
+<h3 id="glossary-12"><span lang="en">Technical Debt</span> <span class="term-ko">· 기술 부채</span> <a class="gt-more" href="../glossary.html#t-technical-debt">용어집 ↗</a></h3>
 <p>단기 선택으로 미뤄 둔 개선 과제가 누적된 상태. EOS 자산이 대표적이다.</p>
 <div class="src">원문 위치 · D2.5.md §4 주요 용어 정리</div>
 </div></details>

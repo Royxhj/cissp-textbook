@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D3.5">
@@ -425,12 +434,12 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>위협</th><th>설명</th></tr>
 <tr><td><b>SQL 삽입</b></td><td>입력이 질의문으로 해석된다</td></tr>
-<tr><td><b>집계</b> Aggregation</td><td>개별 권한만으로 전체를 모아 민감 정보를 얻는다</td></tr>
+<tr><td><b>집계</b> <a class="gt" href="../glossary.html#t-aggregation" title="전체 용어집 — Aggregation · 집계">Aggregation</a></td><td>개별 권한만으로 전체를 모아 민감 정보를 얻는다</td></tr>
 <tr><td><b>추론</b> Inference</td><td>허용된 질의 결과로 허용되지 않은 정보를 유추한다</td></tr>
 <tr><td>동시성 문제</td><td>여러 거래가 동시에 같은 데이터를 바꾸며 무결성이 손상된다</td></tr>
 </table></div>
 <h3 id="s4-poly">다중 인스턴스화</h3>
-<p><b>다중 인스턴스화(Polyinstantiation)</b>는 <b>같은 키에 대해 등급별로 서로 다른 레코드가 존재하게 하는 기법</b>입니다. 원본의 예로, “화물 302편 목적지”에 대해 Secret 사용자는 실제 목적지를, Unclassified 사용자는 다른 값을 봅니다. 저등급 사용자는 기밀 데이터가 있다는 사실 자체를 알 수 없습니다.</p>
+<p><b>다중 인스턴스화(<a class="gt" href="../glossary.html#t-polyinstantiation" title="전체 용어집 — Polyinstantiation · 다중 인스턴스화">Polyinstantiation</a>)</b>는 <b>같은 키에 대해 등급별로 서로 다른 레코드가 존재하게 하는 기법</b>입니다. 원본의 예로, “화물 302편 목적지”에 대해 Secret 사용자는 실제 목적지를, Unclassified 사용자는 다른 값을 봅니다. 저등급 사용자는 기밀 데이터가 있다는 사실 자체를 알 수 없습니다.</p>
 <p><b>원문 사례 — 추론을 막은 다중 인스턴스화.</b> 저등급 사용자가 특정 화물 번호로 레코드를 입력하려 하자 “이미 존재함” 오류가 떴고, 그 오류만으로 고등급 레코드의 존재가 드러났습니다. 다중 인스턴스화를 적용해 등급별로 별도 레코드를 유지하자, 저등급 사용자는 자기 레코드만 보게 되었습니다.</p>
 <h3 id="s4-other">그 밖의 대응</h3>
 <div class="tw"><table>
@@ -478,7 +487,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h3 id="s6-how">완화 — 격리가 핵심</h3>
 <ul>
 <li><b>네트워크 분할</b> — Purdue 모델 기반 계층 분리</li>
-<li><b>단방향 게이트웨이(data diode)</b> — OT → IT 방향만 허용</li>
+<li><b>단방향 게이트웨이(<a class="gt" href="../glossary.html#t-data-diode" title="전체 용어집 — Data Diode · 단방향 게이트웨이">data diode</a>)</b> — OT → IT 방향만 허용</li>
 <li><b>가상 패치</b></li>
 <li>전용 원격 접근 경로와 강한 인증</li>
 <li>OT 전용 모니터링 — 산업 프로토콜을 이해하는 탐지</li>
@@ -497,7 +506,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li><b>잘못된 구성(misconfiguration)</b> — 원본은 클라우드 침해의 최대 원인으로 꼽는다. 공개 스토리지, 과다 권한</li>
 <li><b>과도한 IAM 권한</b> — 와일드카드 정책</li>
 <li><b>멀티테넌시</b> — 논리적 격리 실패, 부채널</li>
-<li><b>메타데이터 서비스 악용</b> — SSRF로 임시 자격증명 탈취</li>
+<li><b>메타데이터 서비스 악용</b> — <a class="gt" href="../glossary.html#t-ssrf" title="전체 용어집 — SSRF · 서버 측 요청 위조">SSRF</a>로 임시 자격증명 탈취</li>
 <li>데이터 소재지와 국경 간 이전</li>
 <li>섀도 IT와 미관리 리소스</li>
 </ul>
@@ -516,9 +525,9 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <li>일관성과 가용성의 트레이드오프</li>
 <li>서비스 간 인증 부재 — 내부망 신뢰 가정</li>
 </ul>
-<p>완화: 상호 인증(mTLS), 메시지 무결성, 중앙 시간 동기화, 서비스 메시.</p>
+<p>완화: 상호 인증(<a class="gt" href="../glossary.html#t-mtls" title="전체 용어집 — mTLS · 상호 TLS">mTLS</a>), 메시지 무결성, 중앙 시간 동기화, 서비스 메시.</p>
 <div class="box add"><p><span class="tag">보충</span>시간 동기화가 보안 목록에 있는 이유는 두 가지입니다. 사고 조사에서 여러 서버의 로그를 시간순으로 맞춰야 공격 흐름이 보이는데, 시계가 몇 분씩 다르면 순서가 뒤집힙니다. 또 인증서와 토큰은 유효 시간을 가지므로 시계가 틀린 시스템은 만료된 인증서를 받아들이거나 유효한 것을 거부합니다.</p></div>
-<div class="box link"><p><span class="tag">연결</span>서비스 간에도 위치를 믿지 않는 것은 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 제로 트러스트, TLS와 인증서 기반 통신은 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>·<a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>, 로그 상관분석은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>에서 다룹니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>서비스 간에도 위치를 믿지 않는 것은 <a class="xr" href="D3.1.html">D3.1 안전한 설계 원칙</a>의 제로 트러스트, <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a>와 인증서 기반 통신은 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>·<a class="xr" href="D4.3.html">D4.3 안전한 통신 채널</a>, 로그 상관분석은 <a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D3.5.md §3 분산 시스템 · 공식 개요 3.5 “Distributed systems”</div>
 <h2 id="s9"><span class="n">9</span>사물인터넷 (IoT)</h2>
 <p>원본은 IoT를 <b>구조적으로 취약하다</b>고 표현합니다.</p>
@@ -538,7 +547,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <ul>
 <li><b>인증·인가 미흡</b> — 서비스 간 호출에 검증이 없다</li>
 <li><b>과다 데이터 노출</b> — API가 필요 이상을 반환하고 클라이언트가 걸러낸다</li>
-<li><b>객체 수준 인가 부재(IDOR)</b> — 식별자만 바꾸면 남의 데이터가 조회된다</li>
+<li><b>객체 수준 인가 부재(<a class="gt" href="../glossary.html#t-idor" title="전체 용어집 — IDOR · 안전하지 않은 직접 객체 참조">IDOR</a>)</b> — 식별자만 바꾸면 남의 데이터가 조회된다</li>
 <li>속도 제한 부재</li>
 <li>버전 난립과 방치된 엔드포인트(shadow API)</li>
 </ul>
@@ -644,13 +653,13 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <h2 id="glossary"><span class="n">19</span>주요 용어 (Glossary)</h2>
 <details class="more" open=""><summary>영어 원어와 한국어 뜻 · English–Korean</summary><div><h3 id="glossary-1"><span lang="en">Client-Side Validation</span> <span class="term-ko">· 클라이언트 측 검증</span></h3>
 <p>클라이언트에서 수행하는 입력 검증. 공격자가 우회할 수 있어 서버 측 검증을 대체할 수 없다.</p>
-<h3 id="glossary-2"><span lang="en">Polyinstantiation</span> <span class="term-ko">· 다중 인스턴스화</span></h3>
+<h3 id="glossary-2"><span lang="en">Polyinstantiation</span> <span class="term-ko">· 다중 인스턴스화</span> <a class="gt-more" href="../glossary.html#t-polyinstantiation">용어집 ↗</a></h3>
 <p>같은 키에 대해 등급별로 다른 레코드를 존재하게 해 추론을 방지하는 데이터베이스 기법.</p>
 <h3 id="glossary-3"><span lang="en">ICS / SCADA / OT — Industrial Control Systems / Supervisory Control and Data Acquisition / Operational Technology</span> <span class="term-ko">· 산업제어시스템 / 감시 제어·데이터 수집 / 운영 기술</span></h3>
 <p>산업제어시스템과 운영기술 환경. 가용성과 안전이 기밀성보다 우선한다.</p>
 <h3 id="glossary-4"><span lang="en">Purdue Model</span> <span class="term-ko">· 퍼듀 모델</span></h3>
 <p>OT 환경을 계층으로 나누어 IT 와 OT 사이의 분리 구조를 정의하는 참조 모델.</p>
-<h3 id="glossary-5"><span lang="en">Data Diode</span> <span class="term-ko">· 단방향 게이트웨이</span></h3>
+<h3 id="glossary-5"><span lang="en">Data Diode</span> <span class="term-ko">· 단방향 게이트웨이</span> <a class="gt-more" href="../glossary.html#t-data-diode">용어집 ↗</a></h3>
 <p>물리적으로 한 방향 통신만 허용하는 장치. OT 에서 IT 로의 단방향 전송에 쓰인다.</p>
 <h3 id="glossary-6"><span lang="en">SIS — Safety Instrumented System</span> <span class="term-ko">· 안전 계장 시스템</span></h3>
 <p>위험 상황에서 공정을 안전 상태로 전환하는 시스템. 제어 네트워크와 분리해야 한다.</p>
@@ -658,7 +667,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>클라우드 침해의 최대 원인. 공개 스토리지, 과도한 권한이 대표적이다.</p>
 <h3 id="glossary-8"><span lang="en">Instance Metadata Service</span> <span class="term-ko">· 인스턴스 메타데이터 서비스</span></h3>
 <p>클라우드 인스턴스에 임시 자격증명을 제공하는 내부 서비스. SSRF 로 악용될 수 있다.</p>
-<h3 id="glossary-9"><span lang="en">IDOR — Insecure Direct Object Reference</span> <span class="term-ko">· 안전하지 않은 직접 객체 참조</span></h3>
+<h3 id="glossary-9"><span lang="en">IDOR — Insecure Direct Object Reference</span> <span class="term-ko">· 안전하지 않은 직접 객체 참조</span> <a class="gt-more" href="../glossary.html#t-idor">용어집 ↗</a></h3>
 <p>식별자를 변경해 권한 없는 객체에 접근하는 취약점. 객체 수준 인가 검증으로 막는다.</p>
 <h3 id="glossary-10"><span lang="en">Shadow API</span> <span class="term-ko">· 관리 범위에 등록되지 않은 API</span></h3>
 <p>문서화되지 않거나 방치된 API 엔드포인트. 인벤토리 공백이 된다.</p>

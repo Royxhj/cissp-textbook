@@ -342,6 +342,15 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 .gl-units a{margin-right:.4rem}
 .gl-item mark{background:var(--hit);color:inherit}
 @media (max-width:600px){ .cd-boxes{grid-template-columns:repeat(5,1fr);gap:.25rem} .cd-box span{font-size:.6rem} }
+
+/* ── 본문 안 용어 → 전체 용어집 ───────────────────────────────── */
+a.gt{color:inherit;text-decoration:none;border-bottom:1px dashed var(--accent);
+  text-underline-offset:.15em;padding-bottom:.05em}
+a.gt:hover,a.gt:focus-visible{color:var(--accent);border-bottom-style:solid;background:var(--accent-soft)}
+a.gt-more{margin-left:.4rem;font-size:.72rem;font-weight:400;color:var(--accent);
+  text-decoration:none;border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;
+  white-space:nowrap;vertical-align:.12em}
+a.gt-more:hover{border-color:var(--accent)}
 </style>
 </head>
 <body data-base="" data-unit="D6.4">
@@ -417,7 +426,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p><b>원문 사례 — 212건이 사실은 1건.</b> “패치 누락” 212건은 같은 패치가 212대에서 빠진 것이었고, 원인은 배포 도구가 특정 사업장 서버 그룹에 닿지 못한 설정 오류였습니다. 근본 원인 1건으로 집계해 배포 경로를 고치자 재발이 사라졌습니다.</p>
 <div class="box add"><p><span class="tag">보충</span>묶는 데도 주의가 필요합니다. 경고가 비슷해 보인다는 이유만으로 같은 원인으로 묶으면 다른 취약 상태를 놓칩니다. 보고서에는 ① 관측된 결과 ② 공통 원인이라고 판단한 근거 ③ 고친 뒤 다시 본 증거를 각각 적습니다. 심사에서 부적합을 “같은 근본 원인의 여러 사례”로 묶을 때와 같은 원칙입니다.</p></div>
 <h3 id="s1-risk">④ 위험 평가와 ⑤ 우선순위</h3>
-<p>기술적 심각도를 <b>조직 맥락으로 변환</b>합니다. 고려 요소: <b>악용 가능성</b>(공개 악용 코드, 인증 필요 여부), <b>노출 경로</b>(인터넷 / 내부 / 격리), <b>자산 중요도</b>, <b>기존 보완 통제</b>(WAF, 분할, 탐지), <b>공격 연쇄 가능성</b>.</p>
+<p>기술적 심각도를 <b>조직 맥락으로 변환</b>합니다. 고려 요소: <b>악용 가능성</b>(공개 악용 코드, 인증 필요 여부), <b>노출 경로</b>(인터넷 / 내부 / 격리), <b>자산 중요도</b>, <b>기존 보완 통제</b>(<a class="gt" href="../glossary.html#t-waf" title="전체 용어집 — WAF · 웹 애플리케이션 방화벽">WAF</a>, 분할, 탐지), <b>공격 연쇄 가능성</b>.</p>
 <p>원본은 <b>낮은 심각도 결함들의 연쇄가 치명적 경로를 만드는 경우가 많다</b>고 강조합니다. 침투 테스트 보고서가 “공격 경로(attack path)”로 서술하는 이유입니다. 우선순위는 심각도 순서가 아니라 <b>위험 감소 효율 순서</b>입니다. 한 조치로 여러 결함이 해소되는 항목(기준 이미지 수정, 패치 프로세스 복구)이 먼저입니다.</p>
 <p><b>원문 사례 — 낮은 심각도의 연쇄.</b> 중대 결함 없이 낮음·중간 등급뿐이었지만, 침투 테스트 팀이 정보 노출(낮음) → 유효 계정명 확보 → 약한 잠금 정책(중간) → 비밀번호 스프레이 성공 → 과도한 공유 권한(중간) → 도메인 관리자 자격증명 획득의 경로를 제시했습니다. 보고서에 공격 경로 서술을 의무화하고, <b>경로의 한 고리를 끊는 조치</b>를 최우선으로 올렸습니다.</p>
 <div class="box link"><p><span class="tag">연결</span>CVSS와 우선순위의 맥락은 <a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a>의 2절, 커버리지 분석은 <a class="xr" href="D6.2.html">D6.2 보안 통제 테스트</a>의 7절, 비밀번호 스프레이는 <a class="xr" href="D5.6.html">D5.6 인증 시스템</a>의 8절에서 다룹니다.</p></div>
@@ -459,7 +468,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>공식 개요가 명시한 항목입니다. 위험 처리 선택지는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>의 네 가지와 같습니다.</p>
 <div class="tw"><table>
 <tr><th>선택</th><th>내용</th></tr>
-<tr><td><b>완화</b> Mitigate</td><td>통제를 적용해 위험을 줄임</td></tr>
+<tr><td><b>완화</b> <a class="gt" href="../glossary.html#t-phrase-mitigate" title="전체 용어집 — mitigate · 완화하다">Mitigate</a></td><td>통제를 적용해 위험을 줄임</td></tr>
 <tr><td><b>회피</b> Avoid</td><td>해당 활동·기능·시스템을 중단</td></tr>
 <tr><td><b>이전</b> Transfer</td><td>보험·계약으로 재무 영향을 넘김</td></tr>
 <tr><td><b>수락</b> Accept</td><td>위험을 인지하고 받아들임</td></tr>
@@ -470,7 +479,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>기한</b></td><td>위험 수준에 따라 차등. 기한 없는 항목은 영구 미해결</td></tr>
 <tr><td>상태 추적</td><td>접수 → 분석 → 진행 → 완료 → 재검증 → 종결</td></tr>
 <tr><td>잔량과 경과 일수</td><td>미조치 잔량과 최장 경과 일수를 지표로</td></tr>
-<tr><td><b>POA&amp;M</b></td><td>Plan of Action and Milestones. 결함, 조치 계획, 책임자, 자원, 마일스톤, 완료 예정일. 미국 연방 체계에서 공식 요구, 민간에서도 유용</td></tr>
+<tr><td><b><a class="gt" href="../glossary.html#t-poam" title="전체 용어집 — POA&amp;M · 조치 계획 및 마일스톤">POA&amp;M</a></b></td><td>Plan of Action and Milestones. 결함, 조치 계획, 책임자, 자원, 마일스톤, 완료 예정일. 미국 연방 체계에서 공식 요구, 민간에서도 유용</td></tr>
 </table></div>
 <p>레거시 시스템, 공급자 의존, 운영 중단 불가처럼 <b>즉시 수정이 불가능한 경우</b>가 현실에 많습니다. 이때는 <b>보완 통제를 적용하고 예외로 관리</b>합니다. 원본은 <b>아무것도 하지 않고 “조치 중”으로 두는 것이 최악</b>이라고 말합니다.</p>
 <div class="box link"><p><span class="tag">연결</span>위험 처리 선택지와 보완 통제는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>, 미조치 잔량 지표는 <a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a>의 3절, 패치 운영은 <a class="xr" href="D7.8.html">D7.8 패치·취약점 관리</a>에서 다룹니다.</p></div>
@@ -487,10 +496,10 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <tr><td><b>만료일</b></td><td><b>기한 없는 예외는 예외가 아니라 정책 변경</b></td></tr>
 <tr><td>재검토 조건</td><td>만료 전 재평가, 환경 변화 시 재평가</td></tr>
 </table></div>
-<p>흔한 실패: <b>영구 예외</b>(원래 사유가 사라졌는데도 남음), <b>만료 후 자동 연장</b>(만료 예외 건수는 좋은 KRI), <b>권한 없는 승인</b>(조직 전체 위험을 팀장이 수락), <b>보완 통제 미이행</b>, <b>예외 목록 부재</b>(예외 등록부 exception register 필요).</p>
+<p>흔한 실패: <b>영구 예외</b>(원래 사유가 사라졌는데도 남음), <b>만료 후 자동 연장</b>(만료 예외 건수는 좋은 KRI), <b>권한 없는 승인</b>(조직 전체 위험을 팀장이 수락), <b>보완 통제 미이행</b>, <b>예외 목록 부재</b>(예외 등록부 <a class="gt" href="../glossary.html#t-exception-register" title="전체 용어집 — Exception Register · 예외 등록부">exception register</a> 필요).</p>
 <p>원본은 <b>예외의 누적이 실질적 보안 수준을 결정한다</b>고 말합니다. 정책이 엄격해도 예외가 많으면 실제 수준은 예외가 정합니다. 그래서 예외 건수와 추세를 경영 검토 안건으로 올립니다.</p>
-<p><b>원문 사례 — 만료일 없는 예외 47건.</b> 예외 등록부를 처음 만들자 47건이 나왔고 29건은 만료일이 없었습니다. 가장 오래된 것은 6년 전 승인된 “레거시 앱의 TLS 1.0 허용”이었는데, 그 앱은 3년 전에 폐기되어 있었습니다.</p>
-<p><b>원문 사례 — 보완 통제가 서류에만 있던 예외.</b> MFA 미적용 레거시 시스템의 예외 조건은 “특정 IP 범위로 제한, 모든 로그인 경보 등록”이었지만 1년 뒤 점검에서 둘 다 적용되지 않았습니다. 예외 승인에 보완 통제 이행 확인 단계를 따로 두고, 미이행 시 예외를 자동 무효화했습니다.</p>
+<p><b>원문 사례 — 만료일 없는 예외 47건.</b> 예외 등록부를 처음 만들자 47건이 나왔고 29건은 만료일이 없었습니다. 가장 오래된 것은 6년 전 승인된 “레거시 앱의 <a class="gt" href="../glossary.html#t-tls" title="전체 용어집 — TLS · 전송 계층 보안">TLS</a> 1.0 허용”이었는데, 그 앱은 3년 전에 폐기되어 있었습니다.</p>
+<p><b>원문 사례 — 보완 통제가 서류에만 있던 예외.</b> <a class="gt" href="../glossary.html#t-mfa" title="전체 용어집 — MFA · 다중 인증">MFA</a> 미적용 레거시 시스템의 예외 조건은 “특정 IP 범위로 제한, 모든 로그인 경보 등록”이었지만 1년 뒤 점검에서 둘 다 적용되지 않았습니다. 예외 승인에 보완 통제 이행 확인 단계를 따로 두고, 미이행 시 예외를 자동 무효화했습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>병원 영상 장비에 표준 패치를 적용하면 장비 인증 상태가 바뀔 수 있어 즉시 패치가 어렵고, 장비 담당자가 구두로 “다음 정비 때까지 연기하자”고 합니다. 구두 합의는 예외가 아닙니다. 대상 장비와 버전, 연기 사유, 노출 경로와 영향 평가를 기록하고, 네트워크 분리 같은 보완 통제와 그 적용 확인 결과를 붙이고, 그 위험을 수락할 권한이 있는 사람이 만료일과 함께 승인해야 예외가 됩니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>위험 수락의 권한과 거버넌스는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>·<a class="xr" href="D1.3.html">D1.3 보안 거버넌스</a>, 예외 승인 기록의 수집은 <a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a>의 2절, 의료기기 등 레거시 장비의 보호는 <a class="xr" href="D3.5.html">D3.5 아키텍처별 취약점</a>에서 다룹니다.</p></div>
 <div class="quiz" id="question-3"><div class="qh">원본 연습문제 · D6.4-Q23</div>
@@ -502,7 +511,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <div class="tw"><table>
 <tr><th>모델</th><th>내용</th></tr>
 <tr><td>비공개 Private</td><td>개발사에만 알리고 공개하지 않음</td></tr>
-<tr><td><b>조정 공개</b> Coordinated</td><td>개발사에 먼저 알리고 수정 후 함께 공개 — <b>현재 표준적 접근(CVD)</b></td></tr>
+<tr><td><b>조정 공개</b> Coordinated</td><td>개발사에 먼저 알리고 수정 후 함께 공개 — <b>현재 표준적 접근(<a class="gt" href="../glossary.html#t-cvd" title="전체 용어집 — CVD · 조정 취약점 공개">CVD</a>)</b></td></tr>
 <tr><td>완전 공개 Full</td><td>즉시 전면 공개</td></tr>
 </table></div>
 <ol class="steps">
@@ -524,7 +533,7 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 </ul>
 <h3 id="s5-org">조직 측 준비</h3>
 <ul>
-<li><b>보안 연락처 공개</b>: security.txt나 보안 페이지. 경로가 없으면 보고자가 공개 채널로 알리게 됩니다.</li>
+<li><b>보안 연락처 공개</b>: <a class="gt" href="../glossary.html#t-security-txt" title="전체 용어집 — security.txt · 보안 연락처 파일">security.txt</a>나 보안 페이지. 경로가 없으면 보고자가 공개 채널로 알리게 됩니다.</li>
 <li><b>접수 확인과 진행 공유</b>: 원본은 <b>무응답이 완전 공개를 유발하는 가장 흔한 원인</b>이라고 말합니다.</li>
 <li><b>내부 처리 절차</b>: ISO/IEC 30111(취약점 처리 프로세스), ISO/IEC 29147(공개 절차).</li>
 <li><b>보복 금지 정책</b>: 선의의 보고자에게 법적 위협을 가하면 이후 보고가 사라지고 외부 공개만 남습니다.</li>
@@ -579,23 +588,23 @@ td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
 <p>기술 용어 없이 위험과 필요한 결정을 제시하는 보고서 앞단.</p>
 <h3 id="glossary-5"><span lang="en">Compensating Control</span> <span class="term-ko">· 보완 통제</span></h3>
 <p>요구된 통제를 적용할 수 없을 때 위험을 줄이는 대체 수단.</p>
-<h3 id="glossary-6"><span lang="en">POA&amp;M (Plan of Action and Milestones)</span> <span class="term-ko">· 조치 계획과 주요 일정</span></h3>
+<h3 id="glossary-6"><span lang="en">POA&amp;M (Plan of Action and Milestones)</span> <span class="term-ko">· 조치 계획과 주요 일정</span> <a class="gt-more" href="../glossary.html#t-poam">용어집 ↗</a></h3>
 <p>결함, 조치 계획, 책임자, 자원, 마일스톤, 완료 예정일을 담은 문서.</p>
 <h3 id="glossary-7"><span lang="en">Retest</span> <span class="term-ko">· 재검증</span></h3>
 <p>조치 완료 주장을 실제로 확인하는 활동. 종결 전 필수다.</p>
 <h3 id="glossary-8"><span lang="en">Exception</span> <span class="term-ko">· 예외</span></h3>
 <p>요구사항을 충족할 수 없을 때 승인 하에 일시적으로 허용하는 상태.</p>
-<h3 id="glossary-9"><span lang="en">Exception Register</span> <span class="term-ko">· 예외 등록부</span></h3>
+<h3 id="glossary-9"><span lang="en">Exception Register</span> <span class="term-ko">· 예외 등록부</span> <a class="gt-more" href="../glossary.html#t-exception-register">용어집 ↗</a></h3>
 <p>조직의 모든 예외와 그 범위, 승인자, 만료일을 모아 관리하는 목록.</p>
-<h3 id="glossary-10"><span lang="en">Risk Acceptance</span> <span class="term-ko">· 위험 수용</span></h3>
+<h3 id="glossary-10"><span lang="en">Risk Acceptance</span> <span class="term-ko">· 위험 수용</span> <a class="gt-more" href="../glossary.html#t-risk-acceptance">용어집 ↗</a></h3>
 <p>위험을 인지하고 받아들이는 처리 방식. 권한 있는 승인자가 기록으로 남긴다.</p>
-<h3 id="glossary-11"><span lang="en">CVD (Coordinated Vulnerability Disclosure)</span> <span class="term-ko">· 조정 취약점 공개</span></h3>
+<h3 id="glossary-11"><span lang="en">CVD (Coordinated Vulnerability Disclosure)</span> <span class="term-ko">· 조정 취약점 공개</span> <a class="gt-more" href="../glossary.html#t-cvd">용어집 ↗</a></h3>
 <p>개발사에 먼저 비공개 보고하고 수정 후 공개하는 조정 공개 모델.</p>
 <h3 id="glossary-12"><span lang="en">Full Disclosure</span> <span class="term-ko">· 완전 공개</span></h3>
 <p>수정 여부와 무관하게 즉시 전면 공개하는 모델.</p>
 <h3 id="glossary-13"><span lang="en">Safe Harbor</span> <span class="term-ko">· 세이프 하버</span></h3>
 <p>정의된 규칙 안에서 수행한 연구에 법적 조치를 하지 않겠다는 명시.</p>
-<h3 id="glossary-14"><span lang="en">security.txt</span> <span class="term-ko">· 보안 신고 연락처를 게시하는 표준 파일</span></h3>
+<h3 id="glossary-14"><span lang="en">security.txt</span> <span class="term-ko">· 보안 신고 연락처를 게시하는 표준 파일</span> <a class="gt-more" href="../glossary.html#t-security-txt">용어집 ↗</a></h3>
 <p>보안 취약점 보고 연락처를 표준 위치에 공개하는 파일.</p>
 <div class="src">원문 위치 · D6.4.md §4 주요 용어 정리</div>
 </div></details>
