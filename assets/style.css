@@ -208,3 +208,73 @@ figure.dg figcaption{margin-top:.55rem;font-size:.82rem;color:var(--sub);line-he
 .pr-wrong{padding-left:1.1rem;font-size:.9rem}
 .pr-foot{display:flex;gap:.6rem;margin:1.2rem 0 .4rem;flex-wrap:wrap}
 .pr-note{color:var(--sub);font-size:.8rem}
+
+/* ── 접근성: 초점 표시와 본문 건너뛰기 ─────────────────────────── */
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:.3rem}
+article:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:.5rem;top:-3rem;z-index:60;background:var(--panel);color:var(--accent);
+  border:1px solid var(--accent);border-radius:.4rem;padding:.4rem .8rem;font-size:.85rem;font-weight:700;
+  text-decoration:none;transition:top .15s}
+.skip:focus{top:.5rem}
+
+/* ── 단원 입구 버튼 (모바일에서 ☰ 를 열지 않아도 보이게) ───────── */
+.unit-cta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 1.1rem}
+.unit-cta .ib{text-decoration:none;color:var(--accent);font-weight:600;padding:.45rem .8rem;min-height:2.6rem;
+  display:inline-flex;align-items:center}
+
+/* ── 잘린 표 알림 ──────────────────────────────────────────────── */
+.tw.sc{background-image:
+  linear-gradient(to right,var(--panel) 30%,transparent),
+  linear-gradient(to left,var(--panel) 30%,transparent),
+  radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.22),transparent),
+  radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.22),transparent);
+  background-position:0 0,100% 0,0 0,100% 0;background-repeat:no-repeat;
+  background-size:2.4rem 100%,2.4rem 100%,.9rem 100%,.9rem 100%;
+  background-attachment:local,local,scroll,scroll}
+.tw-hint{margin:-.6rem 0 1rem;font-size:.78rem;color:var(--sub);text-align:center}
+td.low,.pr-weak td.low{color:var(--warn);font-weight:700}
+
+/* ── 첫 화면: 내 진도 ─────────────────────────────────────────── */
+#dash{margin:1rem 0 1.6rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:.6rem;background:var(--panel)}
+#dash h2{margin:0 0 .6rem;border:0;padding:0;font-size:1.15rem}
+.dash-row{margin:.45rem 0;font-size:.92rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.dash-row .ib{text-decoration:none;min-height:2.6rem;display:inline-flex;align-items:center}
+.ul a.read{border-color:var(--ex)}
+.ul a.read small::after{content:" · 읽음";color:var(--ex);font-weight:700}
+.ul a[data-pct] small::after{content:" · " attr(data-pct) " 읽음";color:var(--sub)}
+#side .read{color:var(--ex)}
+
+/* ── 문제 풀기: 북마크·타이머·번호판 ──────────────────────────── */
+.pr-mark{font-size:.78rem}
+.pr-mark.on{color:var(--add);border-color:var(--add);font-weight:700}
+.pr-hist{font-size:.75rem;color:var(--sub)}
+.pr-clock{font-variant-numeric:tabular-nums;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border-radius:.4rem;padding:.1rem .5rem}
+.pr-clock.hot{background:var(--warn-bg);color:var(--warn)}
+.pr-ch.sel{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.pr-back{font-size:.85rem;margin:.6rem 0 .8rem}
+.pr-padbox{display:flex;flex-wrap:wrap;gap:.3rem;margin:1rem 0}
+.pr-pad{width:2.3rem;height:2.3rem;border:1px solid var(--line);border-radius:.4rem;background:var(--panel);
+  cursor:pointer;font-size:.8rem;line-height:1}
+.pr-pad.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.pr-pad.cur{outline:2px solid var(--accent);outline-offset:1px}
+.pr-pad.mk{border-color:var(--add);border-width:2px}
+.pr-weak{margin-top:2.2rem}
+.pr-weak h2{margin-top:1.4rem}
+.pr-weak h3{font-size:.98rem;margin:1.2rem 0 .3rem}
+.pr-wrong{list-style:none;padding:0}
+.pr-wrong>li{margin:.4rem 0}
+.pr-wrong details{border:1px solid var(--line);border-radius:.5rem;background:var(--panel)}
+.pr-wrong summary{cursor:pointer;padding:.55rem .8rem;font-size:.9rem}
+.pr-wrong details>div{padding:0 .9rem .7rem}
+
+/* ── 좁은 화면: 검색창 접기 ───────────────────────────────────── */
+#qBtn{display:none}
+@media (max-width:420px){
+  body.shrink #q{display:none}
+  body.shrink #qBtn{display:inline-block}
+  body.shrink #results{top:3.2rem}
+  .pr-padbox{gap:.25rem}
+}

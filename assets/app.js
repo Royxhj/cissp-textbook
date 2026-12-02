@@ -5,10 +5,31 @@
   var root=document.documentElement, body=document.body;
   var BASE=body.getAttribute('data-base')||'', ME=body.getAttribute('data-unit')||'';
   var UNITS=window.CISSP_UNITS||[], DOMS=window.CISSP_DOMAINS||{}, INDEX=window.CISSP_INDEX||[];
+  var SHORT={}; UNITS.forEach(function(u){SHORT[u.id]=u.s});
+
+  /* 학습 기록. 이 기기에만 남는다(localStorage 한 칸).
+     read: 단원별 읽은 비율·마지막 절, last: 마지막으로 읽던 자리,
+     q: 문항별 맞고 틀린 횟수(o=1 이면 마지막에 틀림), m: 북마크, runs: 최근 풀이 기록 */
+  var PROG=(function(){
+    var K='cissp.prog', d;
+    try{ d=JSON.parse(store.get(K)||'{}')||{} }catch(e){ d={} }
+    if(typeof d!=='object'||!d) d={};
+    d.read=d.read||{}; d.q=d.q||{}; d.m=d.m||[]; d.runs=d.runs||[];
+    var t=null;
+    function save(){ store.set(K,JSON.stringify(d)) }
+    function lazy(){ if(t) return; t=setTimeout(function(){t=null;save()},1500) }
+    function clear(){ d.read={}; d.q={}; d.m=[]; d.runs=[]; delete d.last; save() }
+    return {d:d,save:save,lazy:lazy,clear:clear,
+      wrongIds:function(){ return Object.keys(d.q).filter(function(i){return d.q[i].o===1}) }};
+  })();
+  window.CISSP_PROG=PROG;
+
+  function say(t){ var l=$('#live'); if(l) l.textContent=t }
+  window.CISSP_SAY=say;
 
   // 글자 크기·밝기
   var fs=parseInt(store.get('cissp.fs'),10)||17;
-  function applyFs(){fs=Math.max(14,Math.min(23,fs));root.style.setProperty('--fs',fs+'px');store.set('cissp.fs',fs)}
+  function applyFs(){fs=Math.max(14,Math.min(23,fs));root.style.setProperty('--fs',fs+'px');store.set('cissp.fs',fs);tableHints()}
   applyFs();
   $('#fsUp').onclick=function(){fs++;applyFs()}; $('#fsDn').onclick=function(){fs--;applyFs()};
   var th=store.get('cissp.th')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
@@ -34,6 +55,7 @@
 
   // 도메인별 목차
   var dt=$('#dtoc'), curDom=ME?ME.split('.')[0]:'';
+  function readPct(uid){ var r=PROG.d.read[uid]; return r&&r.p?Math.round(r.p*100):0 }
   function addUnitShortcut(row,u,anchor,label){
     var link=document.createElement('a');
     link.className='side-unit-shortcut'; link.href=BASE+u.id+'.html#'+anchor;
@@ -48,7 +70,10 @@
       var li=document.createElement('li'), el;
       if(u.done){ el=document.createElement('a'); el.href=BASE+u.id+'.html'; el.className='done'; if(u.id===ME) el.className='done here'; }
       else { el=document.createElement('span'); el.title='제작 예정'; }
-      el.textContent=u.id.slice(1)+' '+u.s+(u.id===ME?' ← 현재':''); li.appendChild(el);
+      var pct=readPct(u.id);
+      if(pct>=90) el.className+=' read';
+      el.textContent=u.id.slice(1)+' '+u.s+(u.id===ME?' ← 현재':(pct>=90?' ✓':(pct>=10?' '+pct+'%':'')));
+      li.appendChild(el);
       if(u.glossary||u.questions){
         var shortcuts=document.createElement('div'); shortcuts.className='side-unit-shortcuts';
         if(u.glossary) addUnitShortcut(shortcuts,u,'glossary','용어');
@@ -74,8 +99,55 @@
     window.addEventListener('hashchange',showLinkedGlossary);
   }
 
-  // 현재 위치 표시 + 진행 막대
+  /* 표가 잘렸으면 그림자와 안내를 붙인다. 비교표의 오른쪽 열을 못 본 채
+     지나가는 일이 가장 흔한 사고였다. */
+  function tableHints(){
+    $$('.tw').forEach(function(w){
+      var over=w.scrollWidth>w.clientWidth+4;
+      w.classList.toggle('sc',over);
+      if(over&&!w.getAttribute('data-hint')&&window.innerWidth<=620){
+        w.setAttribute('data-hint','1');
+        var h=document.createElement('p'); h.className='tw-hint'; h.textContent='← 표를 좌우로 밀어서 보세요 →';
+        if(w.parentNode) w.parentNode.insertBefore(h,w.nextSibling);
+        w.addEventListener('scroll',function(){ if(h.parentNode) h.parentNode.removeChild(h) },{once:true});
+      }
+    });
+  }
+  tableHints();
+  var rt=null;
+  window.addEventListener('resize',function(){ if(rt) clearTimeout(rt); rt=setTimeout(function(){rt=null;tableHints();headerAuto()},180) });
+
+  /* 좁은 화면에서 두 줄짜리 상단 바가 화면의 12% 를 늘 차지했다.
+     내려 읽을 때는 검색창을 접고, 올리거나 🔍 를 누르면 돌아온다. */
+  var lastY=window.scrollY, lock=0;
+  function headerAuto(){
+    if(window.innerWidth>420){ body.classList.remove('shrink'); return }
+    var y=window.scrollY, now=Date.now(), was=body.classList.contains('shrink'), want=was;
+    // 접고 펼 때 상단 바 높이가 바뀌어 스크롤 위치가 그만큼 튄다. 그 반동으로
+    // 다시 뒤집히면 무한히 깜빡이므로, 올려보는 폭을 반동보다 크게 잡고
+    // 한 번 바꾼 뒤에는 잠깐 쉬게 한다.
+    if(now<lock){ lastY=y; return }
+    if(y>140&&y>lastY+6) want=true;
+    else if(y<80||y<lastY-60) want=false;
+    lastY=y;
+    if(want!==was){ body.classList.toggle('shrink',want); lock=now+400 }
+  }
+  var qBtn=$('#qBtn');
+  if(qBtn) qBtn.onclick=function(){ body.classList.remove('shrink'); $('#q').focus() };
+
+  // 현재 위치 표시 + 진행 막대 + 읽은 자리 저장
   var cur=null;
+  function remember(){
+    if(!ME) return;
+    var d=root.scrollHeight-window.innerHeight;
+    var p=d>0?Math.min(1,(window.scrollY+window.innerHeight)/root.scrollHeight):1;
+    var r=PROG.d.read[ME]||{p:0};
+    r.p=Math.max(r.p||0,Math.round(p*100)/100); r.t=Date.now();
+    if(cur) r.h=cur.id;
+    PROG.d.read[ME]=r;
+    PROG.d.last={u:ME,h:cur?cur.id:'',p:r.p,t:r.t};
+    PROG.lazy();
+  }
   function onScroll(){
     if(heads.length){
       var y=window.scrollY+110, now=heads[0];
@@ -84,8 +156,66 @@
         var sb=$('#side'); if(a.offsetTop<sb.scrollTop+40||a.offsetTop>sb.scrollTop+sb.clientHeight-60) sb.scrollTop=a.offsetTop-sb.clientHeight/2; }
     }
     var d=root.scrollHeight-window.innerHeight; $('#prog').style.width=(d>0?window.scrollY/d*100:0)+'%';
+    headerAuto(); remember();
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  window.addEventListener('beforeunload',function(){ if(ME) PROG.save() });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') PROG.save() });
+
+  /* 첫 화면의 내 진도 상자. 기록이 없으면 아무것도 보이지 않는다. */
+  function dash(){
+    var el=$('#dash'); if(!el||ME) return;
+    var d=PROG.d, started=Object.keys(d.read), rows=[];
+    var fin=started.filter(function(u){return (d.read[u].p||0)>=0.9});
+    var ids=Object.keys(d.q), wrong=PROG.wrongIds();
+    if(!started.length&&!ids.length) return;
+    var last=d.last;
+    if(last&&last.u&&SHORT[last.u]){
+      rows.push('<p class="dash-row"><a class="ib pr-go" href="units/'+last.u+'.html'+(last.h?'#'+last.h:'')+'">'+
+        '이어서 읽기 — '+last.u+' '+esc(SHORT[last.u])+'</a> <span class="w">'+Math.round((last.p||0)*100)+'% 지점</span></p>');
+    }
+    if(started.length){
+      var total=UNITS.filter(function(u){return u.done}).length;
+      rows.push('<p class="dash-row">읽기 시작한 단원 <b>'+started.length+'</b> · 끝까지 읽은 단원 <b>'+fin.length+'</b> / '+total+'</p>');
+    }
+    if(ids.length){
+      var att=0,ok=0; ids.forEach(function(i){att+=d.q[i].w+d.q[i].r;ok+=d.q[i].r});
+      rows.push('<p class="dash-row">풀어 본 문항 <b>'+ids.length+'</b>개 · 누적 정답률 <b>'+(att?Math.round(ok/att*100):0)+'%</b></p>');
+      var btn=[];
+      if(wrong.length) btn.push('<a class="ib pr-go" href="practice.html?mode=wrong">틀린 문항 '+wrong.length+'개 다시 풀기</a>');
+      if(d.m.length) btn.push('<a class="ib" href="practice.html?mode=marks">북마크 '+d.m.length+'개 풀기</a>');
+      btn.push('<a class="ib" href="practice.html?mode=exam">시험 모드 (타이머)</a>');
+      rows.push('<p class="dash-row">'+btn.join(' ')+'</p>');
+      // 약점 도메인: 5문항 이상 풀어 본 도메인만 정답률 낮은 순으로
+      var dom={};
+      ids.forEach(function(i){
+        var u=d.q[i].u||'', k=u.split('.')[0]; if(!k) return;
+        dom[k]=dom[k]||[0,0]; dom[k][1]+=d.q[i].w+d.q[i].r; dom[k][0]+=d.q[i].r;
+      });
+      var weak=Object.keys(dom).filter(function(k){return dom[k][1]>=5})
+        .sort(function(a,b){return dom[a][0]/dom[a][1]-dom[b][0]/dom[b][1]}).slice(0,3);
+      if(weak.length) rows.push('<p class="dash-row w">약한 도메인 — '+weak.map(function(k){
+        return k+' '+esc(DOMS[k]||'')+' '+Math.round(dom[k][0]/dom[k][1]*100)+'%';
+      }).join(' · ')+'</p>');
+    }
+    if(d.runs.length){
+      var r=d.runs[d.runs.length-1];
+      rows.push('<p class="dash-row w">마지막 풀이 '+new Date(r.t).toLocaleDateString('ko-KR')+' · '+r.c+' / '+r.n+(r.m==='exam'?' (시험 모드)':'')+'</p>');
+    }
+    rows.push('<p class="dash-row"><button class="ib" id="dashClear">학습 기록 지우기</button></p>');
+    el.innerHTML='<h2 id="dash-h">내 진도 <span class="w">이 기기에만 저장됩니다</span></h2>'+rows.join('');
+    el.hidden=false;
+    $('#dashClear').onclick=function(){
+      if(confirm('읽은 진도와 오답 기록을 모두 지웁니다. 되돌릴 수 없습니다. 진행할까요?')){ PROG.clear(); location.reload() }
+    };
+    // 목차 카드에 읽음 표시
+    $$('.ul li>a[href$=".html"]').forEach(function(a){
+      var uid=(a.getAttribute('href').match(/units\/(.+)\.html/)||[])[1];
+      var p=readPct(uid);
+      if(p>=90) a.classList.add('read');
+      else if(p>=10) a.setAttribute('data-pct',p+'%');
+    });
+  }
 
   // 검색: 이 단원(화면의 요소) + 다른 단원(색인 파일)
   var local=[];
@@ -98,7 +228,7 @@
   });
   var remote=INDEX.filter(function(r){return r[0]!==ME}).map(function(r){return {u:r[0],hid:r[1],w:r[2],t:r[3],l:r[3].toLowerCase()}});
   var box=$('#results'), q=$('#q');
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function row(o,k,label,fn){
     var p=o.l.indexOf(k), s=Math.max(0,p-28), e=Math.min(o.t.length,p+k.length+50);
     var b=document.createElement('button'); b.className='r'; b.type='button';
@@ -109,11 +239,11 @@
     var raw=q.value.trim(), k=raw.toLowerCase(); box.innerHTML='';
     if(k.length<2){box.classList.remove('on');return}
     var a=local.filter(function(o){return o.l.indexOf(k)>=0}), b=remote.filter(function(o){return o.l.indexOf(k)>=0});
-    if(!a.length&&!b.length){box.innerHTML='<div class="none">“'+esc(raw)+'” 검색 결과가 없습니다.</div>';box.classList.add('on');return}
+    if(!a.length&&!b.length){box.innerHTML='<div class="none">“'+esc(raw)+'” 검색 결과가 없습니다.</div>';box.classList.add('on');say('검색 결과 없음');return}
     var cap=document.createElement('div'); cap.className='none'; cap.textContent=(ME?'이 단원 '+a.length+'건 · ':'')+'다른 단원 '+b.length+'건'+(a.length+b.length>80?' (앞 80건만 표시)':''); box.appendChild(cap);
     a.slice(0,40).forEach(function(o){ row(o,k,(ME?ME+' · ':'')+o.w+(o.fold?' · 접힌 해설 안':''),function(){go(o.el)}) });
     b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ row(o,k,o.u+' · '+o.w+' ↗',function(){ location.href=BASE+o.u+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
-    box.classList.add('on');
+    box.classList.add('on'); say('검색 결과 '+(a.length+b.length)+'건');
   }
   function go(el){
     box.classList.remove('on'); closeMenu();
@@ -121,7 +251,7 @@
     el.scrollIntoView({block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
   }
   q.addEventListener('input',search); q.addEventListener('focus',search);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){box.classList.remove('on');q.blur()} if(e.key==='/'&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()} });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){box.classList.remove('on');q.blur()} if(e.key==='/'&&document.activeElement!==q&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();body.classList.remove('shrink');q.focus()} });
   document.addEventListener('click',function(e){ if(!box.contains(e.target)&&e.target!==q) box.classList.remove('on') });
 
   // 다른 단원의 검색 결과에서 넘어온 경우: #제목id?q=검색어
@@ -134,4 +264,5 @@
     if(hit) setTimeout(function(){go(hit.el)},60);
   }
   fromHash(); window.addEventListener('hashchange',fromHash);
+  dash();
 })();
