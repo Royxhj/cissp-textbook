@@ -162,13 +162,54 @@
   window.addEventListener('beforeunload',function(){ if(ME) PROG.save() });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') PROG.save() });
 
-  /* 첫 화면의 내 진도 상자. 기록이 없으면 아무것도 보이지 않는다. */
+  /* 다른 기기에서 내보낸 기록을 합친다. 같은 항목이 양쪽에 있으면 나중에
+     손댄 쪽이 이긴다(합치지 않는다). 같은 파일을 두 번 넣어도 숫자가
+     부풀지 않게 하려는 것이다. */
+  function mergeProg(inc){
+    var d=PROG.d, n={read:0,q:0,c:0};
+    function pickNewer(mine,theirs){ return (!mine||(theirs&&(theirs.t||0)>(mine.t||0)))?theirs:mine }
+    Object.keys(inc.read||{}).forEach(function(k){
+      var a=d.read[k], b=inc.read[k], p=Math.max((a&&a.p)||0,(b&&b.p)||0);
+      var win=pickNewer(a,b);
+      if(win!==a){ n.read++ }
+      d.read[k]=win; d.read[k].p=p;
+    });
+    Object.keys(inc.q||{}).forEach(function(k){
+      var win=pickNewer(d.q[k],inc.q[k]);
+      if(win!==d.q[k]){ d.q[k]=win; n.q++ }
+    });
+    Object.keys(inc.c||{}).forEach(function(k){
+      var win=pickNewer(d.c[k],inc.c[k]);
+      if(win!==d.c[k]){ d.c[k]=win; n.c++ }
+    });
+    ['m','cm'].forEach(function(key){
+      (inc[key]||[]).forEach(function(id){ if(d[key].indexOf(id)<0) d[key].push(id) });
+    });
+    (inc.runs||[]).forEach(function(r){
+      if(!d.runs.some(function(x){return x.t===r.t})) d.runs.push(r);
+    });
+    d.runs.sort(function(a,b){return a.t-b.t});
+    if(d.runs.length>30) d.runs=d.runs.slice(-30);
+    if(inc.calc){
+      d.calc=d.calc||{};
+      Object.keys(inc.calc).forEach(function(k){
+        var a=d.calc[k]||{n:0,r:0}, b=inc.calc[k]||{n:0,r:0};
+        d.calc[k]={n:Math.max(a.n||0,b.n||0), r:Math.max(a.r||0,b.r||0)};
+      });
+    }
+    if(inc.last&&(!d.last||(inc.last.t||0)>(d.last.t||0))) d.last=inc.last;
+    if(inc.en!==undefined&&d.en===undefined) d.en=inc.en;
+    PROG.save();
+    return n;
+  }
+
+  /* 첫 화면의 내 진도 상자. 기록이 없어도 가져오기 줄만은 보인다. */
   function dash(){
     var el=$('#dash'); if(!el||ME) return;
     var d=PROG.d, started=Object.keys(d.read), rows=[];
     var fin=started.filter(function(u){return (d.read[u].p||0)>=0.9});
     var ids=Object.keys(d.q), wrong=PROG.wrongIds();
-    if(!started.length&&!ids.length) return;
+    var fresh=!started.length&&!ids.length&&!Object.keys(d.c||{}).length;
     var last=d.last;
     if(last&&last.u&&SHORT[last.u]){
       rows.push('<p class="dash-row"><a class="ib pr-go" href="units/'+last.u+'.html'+(last.h?'#'+last.h:'')+'">'+
@@ -210,11 +251,41 @@
       var r=d.runs[d.runs.length-1];
       rows.push('<p class="dash-row w">마지막 풀이 '+new Date(r.t).toLocaleDateString('ko-KR')+' · '+r.c+' / '+r.n+(r.m==='exam'?' (시험 모드)':'')+'</p>');
     }
-    rows.push('<p class="dash-row"><button class="ib" id="dashClear">학습 기록 지우기</button></p>');
+    if(fresh) rows.push('<p class="dash-row w">아직 기록이 없습니다. 다른 기기에서 내보낸 파일이 있으면 여기로 가져올 수 있습니다.</p>');
+    rows.push('<p class="dash-row">'+
+      (fresh?'':'<button class="ib" id="dashOut">기록 내보내기</button>')+
+      '<button class="ib" id="dashIn">다른 기기 기록 가져오기</button>'+
+      (fresh?'':'<button class="ib" id="dashClear">학습 기록 지우기</button>')+
+      '<input type="file" id="dashFile" accept="application/json,.json" hidden></p>');
     el.innerHTML='<h2 id="dash-h">내 진도 <span class="w">이 기기에만 저장됩니다</span></h2>'+rows.join('');
     el.hidden=false;
-    $('#dashClear').onclick=function(){
+    if(!fresh) $('#dashClear').onclick=function(){
       if(confirm('읽은 진도와 오답 기록을 모두 지웁니다. 되돌릴 수 없습니다. 진행할까요?')){ PROG.clear(); location.reload() }
+    };
+    // 기록은 이 브라우저에만 남는다. PC 에서 푼 오답을 폰에서 이어 보려면 파일로 옮긴다.
+    if(!fresh) $('#dashOut').onclick=function(){
+      var blob=new Blob([JSON.stringify(PROG.d)],{type:'application/json'});
+      var url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download='cissp-기록-'+new Date().toISOString().slice(0,10)+'.json';
+      document.body.appendChild(a); a.click(); a.parentNode.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url)},2000);
+      say('학습 기록을 파일로 내려받았습니다');
+    };
+    $('#dashIn').onclick=function(){ $('#dashFile').click() };
+    $('#dashFile').onchange=function(){
+      var f=this.files&&this.files[0]; if(!f) return;
+      var fr=new FileReader();
+      fr.onload=function(){
+        var inc=null;
+        try{ inc=JSON.parse(String(fr.result)) }catch(e){ inc=null }
+        if(!inc||typeof inc!=='object'||(!inc.q&&!inc.read&&!inc.c)){
+          alert('이 앱의 기록 파일이 아닙니다.'); return;
+        }
+        var n=mergeProg(inc);
+        alert('가져왔습니다 — 단원 '+n.read+'개, 문항 '+n.q+'개, 카드 '+n.c+'개.');
+        location.reload();
+      };
+      fr.readAsText(f);
     };
     // 목차 카드에 읽음 표시
     $$('.ul li>a[href$=".html"]').forEach(function(a){
