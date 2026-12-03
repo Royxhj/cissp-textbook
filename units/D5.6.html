@@ -548,6 +548,17 @@ a.gt-more:hover{border-color:var(--accent)}
 <tr><td><b>전송 보호</b></td><td>모든 인증 트래픽은 TLS 또는 동등한 보호. 레거시 프로토콜은 터널로 감쌈</td></tr>
 </table></div>
 <div class="box add"><p><span class="tag">보충</span>“비밀번호를 암호화해서 저장했다”는 말이 안전하게 들리지만, 서버는 비밀번호를 되살릴 필요가 없습니다. 입력된 값을 같은 방식으로 해시해 비교하면 충분하므로, 되살릴 수 있는 형태(암호화)로 둘 이유가 없습니다. 해시를 일부러 느리게 만드는 이유는 정상 로그인 한 번에는 차이가 없지만, 유출된 해시로 수십억 번 대입해 보는 공격자에게는 비용이 크게 늘기 때문입니다.</p></div>
+<div class="box add"><p><span class="tag">원문 확인</span>원본은 비밀번호 규칙 자체를 다루지 않지만, <b>여기가 가장 많이 바뀐 자리</b>라 현행 원문을 그대로 옮깁니다. <b>SP 800-63B-4</b> 3.1.1.2절(규범 조항)은 검증기와 CSP 에게 이렇게 요구합니다.</p>
+<div class="tw"><table>
+<tr><th>항목</th><th>원문의 요구</th></tr>
+<tr><td><b>주기적 변경</b></td><td><b>금지(SHALL NOT)</b> — “가입자에게 비밀번호를 주기적으로 변경하도록 요구해서는 안 된다.” 다만 <b>침해 증거가 있으면 변경을 강제해야 한다(SHALL)</b></td></tr>
+<tr><td><b>구성 규칙</b></td><td><b>금지(SHALL NOT)</b> — “문자 종류를 섞도록 요구하는 것 같은 구성 규칙을 부과해서는 안 된다”</td></tr>
+<tr><td><b>최소 길이</b></td><td>단일 인증 수단으로 쓰면 <b>최소 15자(SHALL)</b>. 다중 인증의 일부로만 쓰면 <b>최소 8자</b>까지 허용할 수 있다(MAY)</td></tr>
+<tr><td><b>최대 길이</b></td><td><b>최소 64자까지는 허용해야 한다(SHOULD)</b></td></tr>
+</table></div>
+<p><b>방향이 뒤집혔다는 점이 핵심입니다.</b> 예전 지침의 “90일마다 변경, 대소문자·숫자·특수문자 혼합”은 지금 기준으로는 <b>하지 말라고 명시된 것</b>입니다. 주기적 변경은 사용자가 예측 가능한 변형(Password1 → Password2)을 만들게 하고, 구성 규칙은 길이를 희생시키기 때문입니다. 대신 <b>길이</b>와 <b>유출 목록 대조</b>, <b>속도 제한</b>으로 막습니다.</p>
+<p>다만 <b>조직의 정책이나 지문이 다른 기준을 쓰면 그 안에서 판단하세요.</b> <a class="gt" href="../glossary.html#t-pci-dss" title="전체 용어집 — PCI DSS · 카드 결제 산업 보안 표준">PCI DSS</a> 처럼 자체 주기를 요구하는 계약 기준은 여전히 그 기준을 따릅니다. <a class="xr" href="D1.6.html">D1.6</a>의 “16자 이상, 90일마다 변경”은 <b>정책과 표준의 구체성 차이를 보여 주는 예시</b>이지 권장 설정이 아닙니다.</p>
+<p class="src" style="border:0;margin:.3rem 0 0">대조한 원문 — <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">SP 800-63B-4 3.1.1 비밀번호</a></p></div>
 <div class="box link"><p><span class="tag">연결</span>해시와 솔트의 원리는 <a class="xr" href="D3.6.html">D3.6 암호 솔루션</a>, 해시 크래킹 공격은 <a class="xr" href="D3.7.html">D3.7 암호 분석 공격</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D5.6.md §3 구현 공통 보안 요건 — 자격증명 저장, 전송 보호</div>
 <h2 id="s8"><span class="n">8</span>실패 처리, 로깅, 가용성, 레거시 정리</h2>
