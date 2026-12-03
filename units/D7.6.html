@@ -397,7 +397,9 @@ a.gt-more:hover{border-color:var(--accent)}
 <p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D7.6">문제 풀기 15문항 채점</a><a class="ib" href="../cards.html?topic=D7.6">플래시카드 24장</a></p>
 <p class="src" style="border:0;margin:.2rem 0 1rem">표시 없는 본문은 원본 정리 파일의 내용 ·
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
-<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">사고 관리는 탐지에서 교훈까지 이어지는 하나의 흐름입니다. 공식 개요 7.6은 <b>탐지 → 대응 → 완화 → 보고 → 복구 → 교정 → 교훈</b>의 일곱 단계를 듭니다. 원본은 여기에 명시되지 않은 단계 하나를 가장 중요하다고 봅니다. <b>준비</b>입니다. 사고가 난 뒤에 계획을 만들 수는 없습니다. 이 단원은 단계마다 현장에서 가장 자주 틀리는 판단이 무엇인지를 함께 봅니다.</p>
+<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 ·
+<b style="color:var(--add)">원문 확인</b>은 공개 원문을 직접 대조해 확정한 부분 ·
+<b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">사고 관리는 탐지에서 교훈까지 이어지는 하나의 흐름입니다. 공식 개요 7.6은 <b>탐지 → 대응 → 완화 → 보고 → 복구 → 교정 → 교훈</b>의 일곱 단계를 듭니다. 원본은 여기에 명시되지 않은 단계 하나를 가장 중요하다고 봅니다. <b>준비</b>입니다. 사고가 난 뒤에 계획을 만들 수는 없습니다. 이 단원은 단계마다 현장에서 가장 자주 틀리는 판단이 무엇인지를 함께 봅니다.</p>
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
@@ -458,7 +460,20 @@ a.gt-more:hover{border-color:var(--accent)}
 <div class="nd"><b>교훈</b></div>
 </div>
 <p>NIST SP 800-61은 <b>준비 → 탐지와 분석 → 격리·제거·복구 → 사후 활동</b>의 4단계 생애주기로 표현하며, 새로운 침해 범위가 발견되면 중간 단계가 <b>반복</b>될 수 있다는 점을 강조합니다.</p>
-<div class="box warn"><p><span class="tag">확인 필요</span>원본이 따른 4단계 생애주기는 SP 800-61 <b>Rev. 2</b>(2012)의 것입니다. NIST는 2025년 4월 3일 <b>Rev. 3</b>(Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile)를 최종 발행해 Rev. 2를 대체했습니다(NIST CSRC). Rev. 3는 사고 대응을 CSF 2.0의 여섯 기능에 맞춰 재구성했습니다. 이 교재는 개념 이해를 위해 원본의 4단계 설명을 유지하며, Rev. 3 본문의 새 생애주기 모델은 직접 읽지 않았습니다. 시험 개요(2024판) 7.6의 일곱 단계는 그대로 유효합니다.</p></div>
+<div class="box add"><p><span class="tag">원문 확인</span>원본이 따른 4단계 생애주기는 SP 800-61 <b>Rev. 2</b>(2012)의 것입니다. NIST는 2025년 4월 <b>Rev. 3</b> 《Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile》을 발행해 Rev. 2를 대체했습니다. 아래는 <b>Rev. 3 원문</b>으로 직접 대조한 것입니다.</p>
+<ul>
+<li><b>생애주기를 CSF 2.0의 여섯 기능으로 다시 짰습니다.</b> 준비에 해당하는 <b>Govern · Identify · Protect</b>는 사고 대응 자체가 아니라 그보다 넓은 위험 관리 활동이라 아래 층에 두고, 사고 대응은 <b>Detect · Respond · Recover</b>를 위층에 둡니다. 가운데에 Identify의 개선(ID.IM) 범주를 놓아, 교훈을 복구가 끝난 뒤가 아니라 <b>활동 중에 계속</b> 되먹임하게 했습니다.</li>
+<li><b>왜 바뀌었는지도 원문이 밝힙니다.</b> Rev. 2 때는 사고가 드물고 범위가 좁아 하루이틀에 끝났으므로, 별도 팀이 수행하는 원형 생애주기로 그릴 수 있었습니다. 지금은 사고가 자주 일어나고 복구에 몇 주~몇 달이 걸려, 사고 대응이 조직 전체의 위험 관리에 걸쳐 있어야 한다는 것입니다. 또 수행 방법은 기술·환경·조직마다 너무 다르고 자주 바뀌어 <b>하나의 정적인 문서로 유지할 수 없다</b>고 적습니다.</li>
+</ul>
+<p>원문 표 1의 <b>옛 4단계 ↔ CSF 기능 대응</b>:</p>
+<div class="tw"><table>
+<tr><th>Rev. 2의 단계</th><th>CSF 2.0 기능</th></tr>
+<tr><td>준비 (Preparation)</td><td>Govern · Identify(전 범주) · Protect</td></tr>
+<tr><td>탐지와 분석 (Detection &amp; Analysis)</td><td>Detect · Identify(개선)</td></tr>
+<tr><td>억제·근절·복구 (<a class="gt" href="../glossary.html#t-containment" title="전체 용어집 — Containment · 격리">Containment</a>, <a class="gt" href="../glossary.html#t-eradication" title="전체 용어집 — Eradication · 제거">Eradication</a> &amp; Recovery)</td><td>Respond · Recover · Identify(개선)</td></tr>
+<tr><td>사고 후 활동 (Post-Incident Activity)</td><td>Identify(개선)</td></tr>
+</table></div>
+<p>중요한 것은 원문이 <b>“조직에 맞는 생애주기 모델을 쓰라”</b>고 명시한다는 점입니다. 4단계 모델이 틀린 것이 아닙니다. 이 교재는 개념 이해를 위해 원본의 4단계 설명을 유지하고, 시험 개요(2024판) 7.6의 일곱 단계도 그대로 유효합니다. <a href="https://doi.org/10.6028/NIST.SP.800-61r3">SP 800-61 Rev. 3 원문</a></p></div>
 <div class="src">원문 위치: D7.6.md §2 · 공식 개요 7.6 “Conduct incident management” · 외부 확인: NIST CSRC SP 800-61 Rev. 3 발행 정보(2025-04-03)</div>
 <h2 id="s2"><span class="n">2</span>준비 — 전제 단계</h2>
 <div class="tw"><table>

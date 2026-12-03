@@ -397,7 +397,9 @@ a.gt-more:hover{border-color:var(--accent)}
 <p class="unit-cta"><a class="ib" href="#glossary">주요 용어</a><a class="ib" href="#questions">연습문제 5개</a><a class="ib pr-go" href="../practice.html?topic=D3.6">문제 풀기 14문항 채점</a><a class="ib" href="../cards.html?topic=D3.6">플래시카드 16장</a></p>
 <p class="src" style="border:0;margin:.2rem 0 1rem">표시 없는 본문은 원본 정리 파일의 내용 ·
 <b style="color:var(--add)">보충</b>은 원본에 없어 더한 설명 · <b style="color:var(--ex)">가상 예시</b>는 지어낸 상황 ·
-<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 · <b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">암호는 보안의 많은 부분을 떠받치지만, 실제 사고는 알고리즘이 깨져서가 아니라 키를 잘못 다루거나 모드를 잘못 고르거나 인증서를 확인하지 않아서 일어납니다. 이 단원은 암호를 “고르고 쓰고 바꾸는” 판단을 다룹니다. 어떤 문제에 대칭을, 어떤 문제에 비대칭을 쓰는지, 왜 둘을 섞는지, 양자 컴퓨터가 무엇을 바꾸는지, 그리고 공개키를 믿게 해 주는 PKI입니다.</p>
+<b style="color:var(--link)">연결</b>은 다른 단원과의 관계 ·
+<b style="color:var(--add)">원문 확인</b>은 공개 원문을 직접 대조해 확정한 부분 ·
+<b style="color:var(--warn)">확인 필요</b>는 그대로 확정하지 않은 부분</p><p class="lead">암호는 보안의 많은 부분을 떠받치지만, 실제 사고는 알고리즘이 깨져서가 아니라 키를 잘못 다루거나 모드를 잘못 고르거나 인증서를 확인하지 않아서 일어납니다. 이 단원은 암호를 “고르고 쓰고 바꾸는” 판단을 다룹니다. 어떤 문제에 대칭을, 어떤 문제에 비대칭을 쓰는지, 왜 둘을 섞는지, 양자 컴퓨터가 무엇을 바꾸는지, 그리고 공개키를 믿게 해 주는 PKI입니다.</p>
 <h2 id="map">이 단원의 위치</h2>
 <div class="tw"><table>
 <tr><th>단원</th><th>어떻게 이어지는가</th></tr>
@@ -505,7 +507,22 @@ a.gt-more:hover{border-color:var(--accent)}
 <tr><td>192비트 수준</td><td>7680비트</td><td>384비트</td></tr>
 </table></div>
 <p>키·서명 크기가 작고 연산이 빠르며 전력 소비가 적어 <b>모바일, IoT, 임베디드 환경에 특히 적합</b>합니다.</p>
-<div class="box warn"><p><span class="tag">확인 필요</span>위 표에서 보듯 <b>키 길이의 숫자만으로 알고리즘 사이의 강도를 비교할 수 없습니다.</b> RSA 3072비트와 ECC 256비트가 비슷한 강도입니다. 알고리즘을 고를 때는 용도(서명인지 키 합의인지)를 먼저 구분하고, 조직이 승인한 강도·구현·호환성과 키 수명을 함께 봅니다. 표의 대응값은 원본의 수치이며 NIST SP 800-57의 비교표와 같은 계열의 값입니다.</p></div>
+<div class="box add"><p><span class="tag">원문 확인</span>위 표에서 보듯 <b>키 길이의 숫자만으로 알고리즘 사이의 강도를 비교할 수 없습니다.</b> 원본의 대응값은 <b>NIST SP 800-57 Part 1 Rev. 5 표 2</b>와 같은 계열의 값입니다. 원문 표 전체는 다음과 같습니다.</p>
+<div class="tw"><table>
+<tr><th>보안 강도</th><th>대칭키</th><th>FFC (DSA·DH·MQV)</th><th>IFC (RSA)</th><th>ECC (ECDSA·EdDSA·DH·MQV)</th></tr>
+<tr><td>≤ 80</td><td>2TDEA</td><td>L=1024, N=160</td><td>k=1024</td><td>f=160–223</td></tr>
+<tr><td>112</td><td>3TDEA</td><td>L=2048, N=224</td><td>k=2048</td><td>f=224–255</td></tr>
+<tr><td><b>128</b></td><td><b>AES-128</b></td><td>L=3072, N=256</td><td><b>k=3072</b></td><td><b>f=256–383</b></td></tr>
+<tr><td>192</td><td>AES-192</td><td>L=7680, N=384</td><td>k=7680</td><td>f=384–511</td></tr>
+<tr><td>256</td><td>AES-256</td><td>L=15360, N=512</td><td>k=15360</td><td>f=512+</td></tr>
+</table></div>
+<p>즉 <b>AES-128 ↔ RSA 3072 ↔ ECC 256</b>이 모두 128비트 강도로 한 줄에 있습니다. 원문이 함께 적은 것들:</p>
+<ul>
+<li>최대 보안 강도가 112비트 미만인 조합(표의 ≤ 80)은 <b>연방 정보에 암호 보호를 적용하는 용도로는 더 이상 승인되지 않습니다.</b> 이미 보호된 정보를 처리하는 것(복호화, 서명 검증)만 위험을 감수하고 허용됩니다.</li>
+<li>3TDEA는 112비트로 적혀 있지만 <b>2023년 이후 암호 보호 적용에는 금지</b>입니다.</li>
+<li>RSA(IFC)와 ECC의 강도 추정치는 <b>양자 컴퓨팅이 현실적 고려 대상이 되면 크게 달라진다</b>는 각주가 붙습니다(<a class="xr" href="D3.6.html#s8">8절 PQC</a>).</li>
+</ul>
+<p>알고리즘을 고를 때는 용도(서명인지 키 합의인지)를 먼저 구분하고, 조직이 승인한 강도·구현·호환성과 키 수명을 함께 봅니다. <a href="https://doi.org/10.6028/NIST.SP.800-57pt1r5">SP 800-57 Part 1 Rev. 5 원문</a></p></div>
 <div class="src">원문 위치: D3.6.md §3 비대칭키 암호, 타원곡선 암호, §5 둘째 표 · 공식 개요 3.6 “asymmetric, elliptic curves”</div>
 <h2 id="s6"><span class="n">6</span>하이브리드 구조와 순방향 비밀성</h2>
 <figure class="dg">
@@ -594,7 +611,16 @@ a.gt-more:hover{border-color:var(--accent)}
 </table></div>
 <p>원본은 <b>QKD는 암호화 알고리즘이 아니라 키 분배 방식</b>이며 PQC와도 다르다고 주의시킵니다. 공식 개요는 QKD를 PKI 항목의 예로 듭니다.</p>
 <p><b>원문 사례 — 양자 대비 전환 계획.</b> 보호 기간이 20년인 의료 기록을 다루는 조직이 대칭은 AES-128 → AES-256, 비대칭은 RSA-2048 → NIST 표준 PQC 알고리즘으로 전환하는 로드맵을 세우고, 알고리즘을 설정으로 분리하고 인증서 인벤토리를 만들어 암호 민첩성을 확보했습니다. 원본은 “지금 수집하고 나중에 복호화” 위협 때문에 <b>보호 기간이 긴 데이터일수록 전환이 시급하다</b>고 정리합니다.</p>
-<div class="box warn"><p><span class="tag">확인 필요</span>원본은 “NIST가 2024년 PQC 표준을 발표했다(격자 기반 등)”까지만 적습니다. 2024년 표준은 FIPS 203(ML-KEM, 키 확립), FIPS 204(ML-DSA, 서명), FIPS 205(SLH-DSA, 서명)입니다(일반 지식에 근거). 그 뒤 <b>NIST는 2026년 10월 27일 IR 8547(양자 내성 암호 표준으로의 전환) 최종판을 발행</b>했습니다(NIST CSRC 문서 이력: 2024-11-12 초안, 2026-10-27 최종). 2차 자료가 전하는 최종판 표에 따르면 RSA·ECDSA·ECDH 같은 양자 취약 공개키 알고리즘은 <b>키 크기와 관계없이 2030년 이후 사용 중단 권고(deprecated), 2035년 이후 허용 안 함(disallowed)</b>이며, 2024년 초안에서 2035년까지 허용되던 RSA-3072·P-256 등도 2030년 이후 중단 권고로 바뀌었습니다(Cloud Security Alliance 연구 노트, postquantum.com 보도). 최종 발행 사실은 NIST CSRC에서 확인했고, 알고리즘별 일정표는 NIST 원문 PDF가 아니라 위 2차 자료로 확인한 것입니다. 시험 개요(2024판) 기준 수험서는 이 일정을 다루지 않을 수 있습니다.</p></div>
+<div class="box add"><p><span class="tag">원문 확인</span>원본은 “NIST가 2024년 PQC 표준을 발표했다(격자 기반 등)”까지만 적습니다. 그 표준은 <b>FIPS 203(ML-KEM, 키 확립) · FIPS 204(ML-DSA, 서명) · FIPS 205(SLH-DSA, 서명)</b>입니다. 그 뒤 NIST는 <b>IR 8547 《Transition to Post-Quantum Cryptography Standards》 최종판</b>을 2026년 10월 발행했습니다. 아래는 그 <b>원문 표 2·3·4·5</b>로 직접 대조한 것입니다.</p>
+<ul>
+<li><b>전환 일정.</b> 양자 취약 서명(ECDSA · EdDSA · RSA)과 키 확립(유한체 DH/MQV · 타원곡선 DH/MQV)은 고전 강도 112비트 이상이면 <b>키 크기와 관계없이 2030년 이후 사용 중단 권고(deprecated), 2035년 이후 허용 안 함(disallowed)</b>입니다. 원래 SP 800-57 Part 1은 112비트 공개키 방식을 2031년 1월 1일에 금지할 예정이었는데, PQC 전환 때문에 이 일정으로 바뀌었습니다.</li>
+<li><b>SP 800-131A의 네 상태.</b> acceptable(승인) · deprecated(위험을 알고도 쓸 수 있음, 판단은 데이터 소유자가) · disallowed(그 용도로 금지) · <b>legacy use</b>(이미 보호된 정보를 처리하는 데만, 예: 복호화와 서명 검증).</li>
+<li><b>강도 표기가 달라집니다.</b> 양자 이후 알고리즘은 비트 수 대신 <b>보안 범주 1~5</b>로 나타냅니다. 미래 양자 컴퓨터의 성능을 정확히 예측할 수 없어서입니다. 범주 1 = AES-128 키 탐색, 3 = AES-192, 5 = AES-256 수준.</li>
+<li><b>매개변수 집합.</b> ML-KEM-512/768/1024 = 범주 1/3/5, ML-DSA-44/65/87 = 범주 2(약한 RBG를 쓰면 1)/3/5. NIST는 <b>ML-KEM-768을 기본값으로 권고</b>합니다. ML-KEM 대신 쓸 대안으로 HQC가 선정되었습니다.</li>
+<li>NIST는 <b>양자 내성이 아닌 서명 알고리즘을 더 표준화할 계획이 없다</b>고 적습니다.</li>
+<li>연방 기준으로는 OMB M-26-15가 고가치 자산·고영향 시스템의 <b>양자 내성 키 확립 전환을 2030년 12월 31일까지</b>, 서명은 2031년 12월 31일까지로 더 앞당깁니다. “지금 긁어 두고 나중에 복호화”(harvest now, decrypt later) 위험 때문입니다.</li>
+</ul>
+<p>시험 개요(2024판) 기준 수험서는 이 일정을 다루지 않을 수 있습니다. 외울 것은 <b>FIPS 203·204·205의 짝</b>과 <b>2030 중단 권고 / 2035 금지</b>입니다. <a href="https://doi.org/10.6028/NIST.IR.8547">IR 8547 원문</a></p></div>
 <div class="box ex"><p><span class="tag">가상 예시</span>장비가 수집해 회사로 보내는 데이터 중 오래 비밀이어야 하는 것(설계 정보, 환자 관련 정보)이 있고 장비 수명이 15년이라면, 이 장비들은 2035년 이후에도 현장에 있습니다. 지금 RSA 키 교환으로 보낸 트래픽은 누군가 모아 두었다가 나중에 풀 수 있습니다. 그래서 새로 설계하는 장비는 ① 통신 키 합의부터 양자 내성 방식(또는 기존 방식과 섞은 하이브리드)으로 바꿀 수 있게 하고 ② 대칭 암호는 AES-256을 쓰며 ③ 펌웨어 서명 알고리즘을 나중에 바꿀 수 있게 설계합니다. 이것이 2절의 암호 민첩성이 실제로 필요한 장면입니다.</p></div>
 <div class="box exam"><p><span class="tag">CISSP 관점</span>양자 대비를 묻는 상황에서는 ① 대상이 대칭인지 비대칭인지 먼저 가리고 ② 대칭이면 키 길이 확대(AES-256), 비대칭이면 PQC로 전환을 고르며 ③ PQC(수학 기반 알고리즘)와 QKD(물리 기반 키 분배)를 섞은 선택지를 경계합니다. “보호 기간이 긴 데이터”가 나오면 지금 수집해 나중에 복호화하는 위협을 떠올립니다.</p></div>
 <div class="src">원문 위치: D3.6.md §3 양자 컴퓨팅의 영향, §5 셋째·넷째 표, §6 NIST PQC 표준(2024), §7 사례 4 · 공식 개요 3.6 “quantum”, “Public key infrastructure (PKI) (e.g., quantum key distribution)” · 외부 확인: CSA 연구 노트·postquantum.com(IR 8547 최종판, 2차 자료)</div>
