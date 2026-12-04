@@ -1,6 +1,6 @@
 // 계산 연습기. 문제은행의 계산 문항은 27개뿐이라 두어 번 풀면 답을 외워 버린다.
 // 여기서는 공식은 그대로 두고 숫자만 바꿔 얼마든지 낸다. 지어낸 지식이 아니라
-// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성·MTD = RTO + WRT·CIDR)을 그대로 쓴다.
+// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성·MTD = RTO + WRT·CIDR·키 개수)을 그대로 쓴다.
 (function () {
   var root = document.getElementById('calc');
   if (!root) return;
@@ -268,35 +268,122 @@
              '대를 담는다.<br>' +
              '잘게 자를수록 세그멘테이션은 촘촘해지지만 서브넷마다 주소 2개씩을 더 버린다.'
       };
+    },
+    symkeys: function () {
+      var n = ri(8, 400);
+      return {
+        k: '대칭키 개수', u: '개', unit: 'D3.6',
+        q: '조직 구성원 ' + n + '명이 서로 둘씩 안전하게 통신하려 한다. 대칭키만 쓴다면 몇 개의 키가 필요한가?',
+        a: n * (n - 1) / 2, tol: 0.01,
+        how: '대칭키 수 = n(n−1)/2 = ' + n + ' × ' + (n - 1) + ' ÷ 2 = <b>' +
+             (n * (n - 1) / 2).toLocaleString('ko-KR') + '개</b><br>' +
+             '같은 인원을 비대칭으로 하면 각자 키 쌍 하나씩, 2n = ' + (2 * n) + '개면 된다. ' +
+             '대칭키의 확장성 문제가 이 두 숫자의 차이다.'
+      };
+    },
+    asymgap: function () {
+      var n = ri(12, 300);
+      var sym = n * (n - 1) / 2;
+      return {
+        k: '대칭 대 비대칭', u: '개', unit: 'D3.6',
+        q: n + '명 환경에서 대칭키 방식이 요구하는 키 개수는 비대칭키 방식보다 몇 개 더 많은가?',
+        a: sym - 2 * n, tol: 0.01,
+        how: '대칭 n(n−1)/2 = ' + sym.toLocaleString('ko-KR') + '개 · 비대칭 2n = ' + (2 * n) + '개<br>' +
+             '차이 = <b>' + (sym - 2 * n).toLocaleString('ko-KR') + '개</b><br>' +
+             '대칭키는 인원의 제곱에 비례해 늘고 비대칭키는 인원에 비례해 늘어난다. ' +
+             'PKI 가 해결한 것이 바로 이 키 분배와 확장성 문제다.'
+      };
+    },
+    addkey: function () {
+      var n = ri(20, 300);
+      return {
+        k: '키 증가분', u: '개', unit: 'D3.6',
+        q: '지사 ' + n + '곳이 대칭키로 서로 통신하고 있다. 지사 한 곳을 더 열면 관리할 키는 몇 개 늘어나는가?',
+        a: n, tol: 0.01,
+        how: '(' + (n + 1) + ' × ' + n + ' ÷ 2) − (' + n + ' × ' + (n - 1) + ' ÷ 2) = ' +
+             ((n + 1) * n / 2).toLocaleString('ko-KR') + ' − ' + (n * (n - 1) / 2).toLocaleString('ko-KR') +
+             ' = <b>' + n + '개</b><br>' +
+             '새로 들어온 쪽이 기존 ' + n + '곳 각각과 키를 나눠야 하므로 증가분은 언제나 기존 인원 수와 같다. ' +
+             '한 곳 늘릴 때마다 이만큼씩 늘어나는 것이 대칭키 분배의 한계다.'
+      };
+    },
+    birthday: function () {
+      var bits = pick([128, 160, 224, 256, 384, 512]);
+      return {
+        k: '충돌 저항성', u: '비트', unit: 'D3.6',
+        q: bits + '비트 해시 함수가 있다. 생일 공격을 고려할 때 이 해시의 충돌 저항성은 몇 비트 수준인가?',
+        a: bits / 2, tol: 0.01,
+        how: '생일 역설 때문에 n비트 해시의 충돌 저항성은 n/2 비트다. ' + bits + ' ÷ 2 = <b>' +
+             (bits / 2) + '비트</b><br>' +
+             '원상 저항성(preimage)은 ' + bits + '비트 그대로다. 줄어드는 것은 충돌 저항성뿐이다.<br>' +
+             '그래서 서명용 해시는 원하는 보안 강도의 두 배 길이를 고른다.'
+      };
+    },
+    grover: function () {
+      var want = pick([64, 96, 112, 128, 192, 256]);
+      return {
+        k: '양자 대비 키 길이', u: '비트', unit: 'D3.6',
+        q: 'Grover 알고리즘을 전제할 때 대칭키의 유효 강도 ' + want +
+           '비트를 확보하려면 키 길이를 몇 비트로 잡아야 하는가?',
+        a: want * 2, tol: 0.01,
+        how: 'Grover 는 탐색을 제곱근으로 줄이므로 대칭키의 유효 강도가 절반이 된다. ' +
+             '따라서 필요한 키 길이는 ' + want + ' × 2 = <b>' + (want * 2) + '비트</b>다.<br>' +
+             'AES-128 이 양자 이후 유효 64비트가 되므로 AES-256 으로 올려 128비트를 확보한다는 것이 같은 계산이다.<br>' +
+             '비대칭은 사정이 다르다. Shor 는 RSA·DH·ECC 를 키 길이로 막을 수 없게 만들기 때문에 알고리즘 자체를 바꿔야 한다.'
+      };
+    },
+    keyspace: function () {
+      var from = pick([56, 64, 80, 112, 128, 192]);
+      var add = pick([1, 2, 4, 8, 16]);
+      return {
+        k: '키 공간 배수', u: '배', unit: 'D3.7',
+        q: '키 길이를 ' + from + '비트에서 ' + (from + add) +
+           '비트로 늘렸다. 무차별 대입이 뒤져야 할 키 공간은 몇 배가 되는가?',
+        a: Math.pow(2, add), tol: 0.01,
+        how: '키 공간은 2^(키 길이)이므로 늘어난 비트 수만큼 거듭제곱이 커진다. ' +
+             '2^' + (from + add) + ' ÷ 2^' + from + ' = 2^' + add + ' = <b>' +
+             Math.pow(2, add).toLocaleString('ko-KR') + '배</b><br>' +
+             '1비트만 늘려도 두 배가 된다. 이것이 짧은 키를 조금 늘리는 것만으로 효과가 큰 이유다.<br>' +
+             '다만 늘어나는 것은 무차별 대입 비용뿐이다. 구현 결함이나 부채널, 약한 비밀번호는 키 길이로 막지 못한다.'
+      };
     }
   };
+  // 세 번째 값은 설정 화면에서 묶어 보여 줄 계열 이름이다.
   var KINDS = [
-    ['sle', 'SLE — 단일 손실 예상액'],
-    ['aro', 'ARO — 연간 발생률'],
-    ['ale', 'ALE — 연간 손실 예상액'],
-    ['value', '통제 가치 — 도입 타당성'],
-    ['roi', '통제 ROI'],
-    ['avail', '가용성 — MTBF·MTTR'],
-    ['downtime', '허용 다운타임 — SLA'],
-    ['rto', 'RTO 상한 — MTD = RTO + WRT'],
-    ['mtd', 'MTD — RTO 와 WRT 의 합'],
-    ['gap', 'MTD 초과분 — 복구 역량 격차'],
-    ['rpo', 'RPO 초과분 — 복제 주기'],
-    ['rpocyc', 'RPO — 하루 복제 횟수'],
-    ['hosts', '호스트 수 — CIDR 프리픽스'],
-    ['prefix', '프리픽스 선택 — 필요한 대수'],
-    ['block', '브로드캐스트 주소 — 블록 경계'],
-    ['widen', '과다 허용 — 프리픽스 한 칸'],
-    ['split', '분할 개수 — 서브네팅']
+    ['sle', 'SLE — 단일 손실 예상액', '위험 정량화'],
+    ['aro', 'ARO — 연간 발생률', '위험 정량화'],
+    ['ale', 'ALE — 연간 손실 예상액', '위험 정량화'],
+    ['value', '통제 가치 — 도입 타당성', '위험 정량화'],
+    ['roi', '통제 ROI', '위험 정량화'],
+    ['avail', '가용성 — MTBF·MTTR', '가용성'],
+    ['downtime', '허용 다운타임 — SLA', '가용성'],
+    ['rto', 'RTO 상한 — MTD = RTO + WRT', 'BIA 시간 지표'],
+    ['mtd', 'MTD — RTO 와 WRT 의 합', 'BIA 시간 지표'],
+    ['gap', 'MTD 초과분 — 복구 역량 격차', 'BIA 시간 지표'],
+    ['rpo', 'RPO 초과분 — 복제 주기', 'BIA 시간 지표'],
+    ['rpocyc', 'RPO — 하루 복제 횟수', 'BIA 시간 지표'],
+    ['hosts', '호스트 수 — CIDR 프리픽스', '네트워크 서브넷'],
+    ['prefix', '프리픽스 선택 — 필요한 대수', '네트워크 서브넷'],
+    ['block', '브로드캐스트 주소 — 블록 경계', '네트워크 서브넷'],
+    ['widen', '과다 허용 — 프리픽스 한 칸', '네트워크 서브넷'],
+    ['split', '분할 개수 — 서브네팅', '네트워크 서브넷'],
+    ['symkeys', '대칭키 개수 — n(n−1)/2', '암호'],
+    ['asymgap', '대칭 대 비대칭 — 키 개수 차이', '암호'],
+    ['addkey', '키 증가분 — 한 곳 늘릴 때', '암호'],
+    ['birthday', '충돌 저항성 — 생일 공격', '암호'],
+    ['grover', '양자 대비 키 길이 — Grover', '암호'],
+    ['keyspace', '키 공간 배수 — 무차별 대입', '암호']
   ];
 
   var state = { kinds: KINDS.map(function (k) { return k[0]; }), cur: null, n: 0, ok: 0, streak: 0 };
 
   function renderSetup() {
     var s = PROG.d.calc;
+    var group = null;
     var rows = KINDS.map(function (k) {
-      var e = s[k[0]];
-      return '<tr><td><label><input type="checkbox" class="cKind" value="' + k[0] + '" checked> ' +
+      var e = s[k[0]], head = '';
+      if (k[2] !== group) { group = k[2]; head = '<tr><th colspan="2">' + esc(group) + '</th></tr>'; }
+      return head + '<tr><td><label><input type="checkbox" class="cKind" value="' + k[0] + '" checked> ' +
         esc(k[1]) + '</label></td><td>' + (e ? e.r + ' / ' + e.n : '—') + '</td></tr>';
     }).join('');
     root.innerHTML =
@@ -346,7 +433,7 @@
 
   function parse(v) {
     // 단위까지 적어도 받아 준다. '5시간', '24회/일', '150분' 모두 숫자로 읽는다.
-    v = String(v).replace(/[,\s원%\/시간분회년일]/g, '');
+    v = String(v).replace(/[,\s원%\/시간분회년일개배비트]/g, '');
     if (!v) return null;
     var n = Number(v);
     return isFinite(n) ? n : null;
@@ -378,7 +465,7 @@
   function fmt(c) {
     if (c.u === '원') return won(Math.round(c.a));
     if (c.u === '%') return (Math.round(c.a * 100) / 100) + '%';
-    return num(c.a) + c.u;
+    return num(c.a).toLocaleString('ko-KR') + c.u;
   }
 
   document.addEventListener('keydown', function (e) {
