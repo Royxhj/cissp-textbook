@@ -427,7 +427,10 @@
     var box = document.getElementById('cxA');
     box.focus();
     box.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); grade(); }
+      // stopPropagation 이 없으면 같은 엔터가 아래의 document 핸들러까지 올라간다.
+      // grade() 가 방금 만든 '다음 문제' 버튼을 그 핸들러가 눌러 버려서,
+      // 채점은 되는데 풀이는 한 번도 보이지 않고 다음 문제로 넘어갔다.
+      if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); grade(); }
     });
   }
 
