@@ -1,6 +1,6 @@
 // 계산 연습기. 문제은행의 계산 문항은 27개뿐이라 두어 번 풀면 답을 외워 버린다.
 // 여기서는 공식은 그대로 두고 숫자만 바꿔 얼마든지 낸다. 지어낸 지식이 아니라
-// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성)을 그대로 쓴다.
+// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성·MTD = RTO + WRT)을 그대로 쓴다.
 (function () {
   var root = document.getElementById('calc');
   if (!root) return;
@@ -109,6 +109,77 @@
              'ROI = (줄인 손실 − 비용) ÷ 비용 × 100 = (' + won(saved) + ' − ' + won(cost) + ') ÷ ' +
              won(cost) + ' × 100 = <b>' + roi.toFixed(1) + '%</b>'
       };
+    },
+    rto: function () {
+      var mtd = pick([4, 6, 8, 12, 24, 36, 48, 72]);
+      var wrt = pick([1, 2, 3, 4, 6, 8]);
+      if (wrt >= mtd) wrt = 1;
+      return {
+        k: 'RTO 상한', u: '시간', unit: 'D1.7',
+        q: 'BIA 결과 어떤 업무의 최대 허용 중단 시간(MTD)이 ' + mtd + '시간으로 나왔다. ' +
+           '복구된 시스템에서 밀린 입력과 검증을 거쳐 정상 업무로 돌아가는 데(WRT) ' + wrt + '시간이 걸린다. ' +
+           '복구 목표 시간(RTO)은 최대 몇 시간이어야 하는가?',
+        a: mtd - wrt, tol: 0.01,
+        how: 'MTD = RTO + WRT 이므로 RTO = MTD − WRT = ' + mtd + ' − ' + wrt +
+             ' = <b>' + (mtd - wrt) + '시간</b><br>' +
+             'RTO 를 MTD 와 같은 ' + mtd + '시간으로 잡는 것이 전형적인 오답이다. ' +
+             'WRT ' + wrt + '시간을 더하면 ' + (mtd + wrt) + '시간이 되어 MTD 를 넘는다.'
+      };
+    },
+    mtd: function () {
+      var rto = pick([2, 3, 4, 6, 8, 12, 24]);
+      var wrt = pick([1, 2, 3, 4, 6]);
+      return {
+        k: 'MTD', u: '시간', unit: 'D1.7',
+        q: '복구 계획이 시스템을 ' + rto + '시간 안에 되살리고(RTO), 되살린 뒤 업무 정상화에 ' +
+           wrt + '시간을 더 쓴다(WRT). 이 계획으로 감당할 수 있는 최대 허용 중단 시간(MTD)은 몇 시간인가?',
+        a: rto + wrt, tol: 0.01,
+        how: 'MTD = RTO + WRT = ' + rto + ' + ' + wrt + ' = <b>' + (rto + wrt) + '시간</b><br>' +
+             'MTD 가 이보다 짧은 업무에는 이 계획을 쓸 수 없다. RTO 만 보고 ' + rto +
+             '시간이라고 답하면 업무가 실제로 멈춰 있는 시간을 과소평가한다.'
+      };
+    },
+    gap: function () {
+      var mtd = pick([4, 6, 8, 12, 24, 48]);
+      var wrt = pick([1, 2, 3, 4]);
+      var over = pick([1, 2, 3, 5, 6, 10]);
+      var rto = mtd - wrt + over;
+      return {
+        k: 'MTD 초과분', u: '시간', unit: 'D1.7',
+        q: 'MTD 가 ' + mtd + '시간으로 정해진 업무다. 복구 훈련에서 시스템 복구에 ' + rto +
+           '시간, 그 뒤 업무 정상화에 ' + wrt + '시간이 걸렸다. 실제 중단 시간은 MTD 를 몇 시간 초과하는가?',
+        a: over, tol: 0.01,
+        how: '실제 중단 = RTO + WRT = ' + rto + ' + ' + wrt + ' = ' + (rto + wrt) + '시간<br>' +
+             '초과 = ' + (rto + wrt) + ' − ' + mtd + ' = <b>' + over + '시간</b><br>' +
+             '이 격차는 RTO 를 줄이거나(이중화, 핫 사이트, 자동 전환) WRT 를 줄여서(밀린 입력 절차의 자동화) ' +
+             '메운다. MTD 를 늘려 맞추는 것은 BIA 결과를 뒤집는 일이므로 업무 책임자가 결정한다.'
+      };
+    },
+    rpo: function () {
+      var rpo = pick([5, 10, 15, 30, 60]);
+      var cyc = rpo * pick([2, 3, 4, 6]);
+      return {
+        k: 'RPO 초과분', u: '분', unit: 'D1.7',
+        q: '어떤 데이터베이스의 RPO 가 ' + rpo + '분으로 정해져 있다. 그런데 복제는 실제로 ' + cyc +
+           '분마다 한 번 돌아간다. 가장 나쁜 시점에 장애가 났다면 데이터 손실은 RPO 를 몇 분 초과하는가?',
+        a: cyc - rpo, tol: 0.01,
+        how: '가장 나쁜 경우는 다음 복제 직전에 장애가 나는 것이므로 손실은 복제 주기 전체인 ' + cyc + '분이다.<br>' +
+             '초과 = ' + cyc + ' − ' + rpo + ' = <b>' + (cyc - rpo) + '분</b><br>' +
+             'RPO 는 장애 이전의 시간 축을 보는 지표다. 핫 사이트나 서버 이중화로 RTO 를 줄여도 이 격차는 그대로이고, ' +
+             '복제 주기를 ' + rpo + '분 이하로 줄여야 메워진다.'
+      };
+    },
+    rpocyc: function () {
+      var rpo = pick([5, 10, 15, 20, 30, 45, 60, 90, 120, 240, 360, 720]);
+      return {
+        k: 'RPO 복제 횟수', u: '회/일', unit: 'D1.7',
+        q: 'RPO 가 ' + rpo + '분인 시스템이다. 이 RPO 를 지키려면 백업이나 복제를 하루에 최소 몇 번 ' +
+           '돌려야 하는가? (하루 1,440분 기준)',
+        a: 1440 / rpo, tol: 0.01,
+        how: '허용 손실 폭이 ' + rpo + '분이므로 복제 간격도 ' + rpo + '분 이하여야 한다.<br>' +
+             '1,440 ÷ ' + rpo + ' = <b>' + (1440 / rpo) + '회/일</b><br>' +
+             'RPO 를 절반으로 줄이면 횟수와 비용은 두 배가 된다. 짧은 RPO 를 요구할 때는 그 비용을 함께 봐야 한다.'
+      };
     }
   };
   var KINDS = [
@@ -118,7 +189,12 @@
     ['value', '통제 가치 — 도입 타당성'],
     ['roi', '통제 ROI'],
     ['avail', '가용성 — MTBF·MTTR'],
-    ['downtime', '허용 다운타임 — SLA']
+    ['downtime', '허용 다운타임 — SLA'],
+    ['rto', 'RTO 상한 — MTD = RTO + WRT'],
+    ['mtd', 'MTD — RTO 와 WRT 의 합'],
+    ['gap', 'MTD 초과분 — 복구 역량 격차'],
+    ['rpo', 'RPO 초과분 — 복제 주기'],
+    ['rpocyc', 'RPO — 하루 복제 횟수']
   ];
 
   var state = { kinds: KINDS.map(function (k) { return k[0]; }), cur: null, n: 0, ok: 0, streak: 0 };
@@ -176,7 +252,8 @@
   }
 
   function parse(v) {
-    v = String(v).replace(/[,\s원%]/g, '');
+    // 단위까지 적어도 받아 준다. '5시간', '24회/일', '150분' 모두 숫자로 읽는다.
+    v = String(v).replace(/[,\s원%\/시간분회년일]/g, '');
     if (!v) return null;
     var n = Number(v);
     return isFinite(n) ? n : null;
