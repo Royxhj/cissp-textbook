@@ -1,6 +1,6 @@
 // 계산 연습기. 문제은행의 계산 문항은 27개뿐이라 두어 번 풀면 답을 외워 버린다.
 // 여기서는 공식은 그대로 두고 숫자만 바꿔 얼마든지 낸다. 지어낸 지식이 아니라
-// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성·MTD = RTO + WRT)을 그대로 쓴다.
+// CISSP 가 쓰는 정해진 식(SLE·ALE·통제 가치·가용성·MTD = RTO + WRT·CIDR)을 그대로 쓴다.
 (function () {
   var root = document.getElementById('calc');
   if (!root) return;
@@ -180,6 +180,94 @@
              '1,440 ÷ ' + rpo + ' = <b>' + (1440 / rpo) + '회/일</b><br>' +
              'RPO 를 절반으로 줄이면 횟수와 비용은 두 배가 된다. 짧은 RPO 를 요구할 때는 그 비용을 함께 봐야 한다.'
       };
+    },
+    hosts: function () {
+      var p = pick([22, 23, 24, 25, 26, 27, 28, 29, 30]);
+      var base = pick(['10.' + ri(0, 255) + '.' + ri(0, 255), '192.168.' + ri(0, 255), '172.' + ri(16, 31) + '.' + ri(0, 255)]);
+      var total = Math.pow(2, 32 - p);
+      return {
+        k: '호스트 수', u: '개', unit: 'D4.1',
+        q: '방화벽 규칙에 ' + base + '.0/' + p + ' 대역이 적혀 있다. ' +
+           '이 대역에서 호스트에 실제로 배정할 수 있는 주소는 몇 개인가?',
+        a: total - 2, tol: 0.01,
+        how: '호스트 비트가 ' + (32 - p) + '개이므로 전체 주소는 2^' + (32 - p) + ' = ' +
+             total.toLocaleString('ko-KR') + '개다.<br>' +
+             '여기서 네트워크 주소(호스트 비트 전부 0)와 브로드캐스트 주소(전부 1)를 빼면 ' +
+             '<b>' + (total - 2).toLocaleString('ko-KR') + '개</b>다.<br>' +
+             '−2 를 잊고 전체 주소 수를 그대로 답하는 것이 전형적인 오답이다. ' +
+             '점대점 링크에 쓰는 /31 만 예외로 2개를 다 쓴다.'
+      };
+    },
+    prefix: function () {
+      var p = pick([22, 23, 24, 25, 26, 27, 28, 29]);
+      // 한 단계 더 자른 /p+1 로는 모자라고 /p 에는 들어가는 대수만 고른다.
+      var small = Math.pow(2, 31 - p) - 2, big = Math.pow(2, 32 - p) - 2;
+      var need = ri(small + 1, big);
+      return {
+        k: '프리픽스 선택', u: '', unit: 'D4.1',
+        q: '서버 ' + need + '대를 담을 서브넷을 하나 잘라야 한다. 주소를 낭비하지 않으면서 ' +
+           '충분한 가장 작은 서브넷의 프리픽스 길이는? (/ 뒤의 숫자만 적는다)',
+        a: p, tol: 0.01,
+        how: '/' + p + ' 의 호스트 비트는 ' + (32 - p) + '개이므로 2^' + (32 - p) + ' − 2 = ' +
+             (Math.pow(2, 32 - p) - 2) + '대를 담는다. ' + need + '대에 충분하다.<br>' +
+             '한 단계 더 자른 /' + (p + 1) + ' 의 수용량은 ' + small + '대라 모자란다. ' +
+             '따라서 답은 <b>/' + p + '</b>.<br>' +
+             '프리픽스 숫자가 1 커질 때마다 담을 수 있는 호스트는 절반이 된다.'
+      };
+    },
+    block: function () {
+      var p = pick([25, 26, 27, 28, 29, 30]);
+      var size = Math.pow(2, 32 - p);
+      var mask = 256 - size;
+      // 네트워크 주소나 브로드캐스트 주소 자체를 호스트라고 내지 않는다.
+      var net = ri(0, Math.floor(255 / size)) * size;
+      var bcast = net + size - 1;
+      var host = ri(net + 1, bcast - 1);
+      var base = pick(['10.1.' + ri(0, 255), '192.168.' + ri(0, 255), '172.' + ri(16, 31) + '.' + ri(0, 255)]);
+      return {
+        k: '브로드캐스트 주소', u: '', unit: 'D4.1',
+        q: '어떤 호스트의 주소가 ' + base + '.' + host + ' 이고 /' + p + ' 서브넷에 속한다. ' +
+           '이 서브넷의 브로드캐스트 주소에서 마지막 옥텟은 얼마인가? (숫자만 적는다)',
+        a: bcast, tol: 0.01,
+        how: '/' + p + ' 의 넷마스크 마지막 옥텟은 ' + mask + ' 이므로 블록 크기는 256 − ' + mask +
+             ' = ' + size + '이다.<br>' +
+             '경계가 ' + size + ' 단위로 서므로 이 호스트는 .' + net + ' 블록에 속한다.<br>' +
+             '네트워크 주소 ' + base + '.' + net + ' · 브로드캐스트 ' + base + '.<b>' + bcast + '</b> · ' +
+             '쓸 수 있는 범위 .' + (net + 1) + ' ~ .' + (bcast - 1) + '<br>' +
+             '블록 크기 = 256 − 넷마스크 마지막 옥텟. 이 한 줄로 암산한다.'
+      };
+    },
+    widen: function () {
+      var narrow = pick([24, 25, 26, 27, 28]);
+      var wide = narrow - pick([1, 2, 3, 4, 8]);
+      var a = (Math.pow(2, 32 - wide) - 2) - (Math.pow(2, 32 - narrow) - 2);
+      return {
+        k: '과다 허용 범위', u: '개', unit: 'D4.1',
+        q: '규칙에 /' + narrow + ' 대역으로 적어야 할 것을 실수로 /' + wide + ' 대역으로 적었다. ' +
+           '의도보다 몇 개의 주소가 더 열렸는가?',
+        a: a, tol: 0.01,
+        how: '/' + wide + ' → ' + (Math.pow(2, 32 - wide) - 2).toLocaleString('ko-KR') + '개 · /' + narrow +
+             ' → ' + (Math.pow(2, 32 - narrow) - 2).toLocaleString('ko-KR') + '개<br>' +
+             '차이 = <b>' + a.toLocaleString('ko-KR') + '개</b><br>' +
+             '프리픽스가 1 작아질 때마다 범위는 두 배가 된다. ' +
+             '방화벽·보안 그룹·네트워크 ACL 규칙 검토에서 가장 흔히 발견되는 과다 허용이 이 숫자 하나 차이다.'
+      };
+    },
+    split: function () {
+      var parent = pick([16, 20, 22, 24]);
+      var child = parent + pick([1, 2, 3, 4]);
+      var n = Math.pow(2, child - parent);
+      return {
+        k: '분할 개수', u: '개', unit: 'D4.1',
+        q: '/' + parent + ' 대역 하나를 /' + child + ' 서브넷으로 똑같이 잘라 쓰려고 한다. ' +
+           '서브넷 몇 개가 나오는가?',
+        a: n, tol: 0.01,
+        how: '빌려 오는 호스트 비트가 ' + child + ' − ' + parent + ' = ' + (child - parent) + '개이므로 ' +
+             '2^' + (child - parent) + ' = <b>' + n + '개</b>로 나뉜다.<br>' +
+             '각 서브넷은 2^' + (32 - child) + ' − 2 = ' + (Math.pow(2, 32 - child) - 2).toLocaleString('ko-KR') +
+             '대를 담는다.<br>' +
+             '잘게 자를수록 세그멘테이션은 촘촘해지지만 서브넷마다 주소 2개씩을 더 버린다.'
+      };
     }
   };
   var KINDS = [
@@ -194,7 +282,12 @@
     ['mtd', 'MTD — RTO 와 WRT 의 합'],
     ['gap', 'MTD 초과분 — 복구 역량 격차'],
     ['rpo', 'RPO 초과분 — 복제 주기'],
-    ['rpocyc', 'RPO — 하루 복제 횟수']
+    ['rpocyc', 'RPO — 하루 복제 횟수'],
+    ['hosts', '호스트 수 — CIDR 프리픽스'],
+    ['prefix', '프리픽스 선택 — 필요한 대수'],
+    ['block', '브로드캐스트 주소 — 블록 경계'],
+    ['widen', '과다 허용 — 프리픽스 한 칸'],
+    ['split', '분할 개수 — 서브네팅']
   ];
 
   var state = { kinds: KINDS.map(function (k) { return k[0]; }), cur: null, n: 0, ok: 0, streak: 0 };
