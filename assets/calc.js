@@ -472,6 +472,10 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    // 입력칸에서 오는 엔터는 받지 않는다. 이 가드가 없으면 맨 위 본문 검색칸에
+    // 검색어를 적고 엔터를 눌렀을 때 읽고 있던 풀이가 지워지고 다음 문제로 넘어간다.
+    // 문제 풀기와 카드 화면도 같은 가드를 둔다.
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === 'Enter' && document.getElementById('cxNext')) {
       document.getElementById('cxNext').click(); e.preventDefault();
     }
