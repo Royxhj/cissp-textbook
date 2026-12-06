@@ -536,6 +536,18 @@ a.gt-more:hover{border-color:var(--accent)}
 <p>고가용성은 <b>구성요소 장애</b>를, 백업은 <b>데이터 손실과 논리적 손상</b>을 다룹니다. 둘은 서로 다른 위협을 맡으므로 <b>함께 필요</b>합니다.</p>
 <p><b>원문 사례 — RAID를 백업으로 믿은 경우.</b> RAID만 구성하고 별도 백업을 운영하지 않았는데, 파일 시스템 논리 손상이 생기자 RAID는 모든 디스크에 같은 손상 데이터를 보관하고 있었습니다.</p>
 <div class="box link"><p><span class="tag">연결</span>전원·HVAC 등 시설 이중화와 공통 원인 장애는 <a class="xr" href="D3.9.html">D3.9 사이트·설비 보안 통제</a>에서 다룹니다.</p></div>
+<h3 id="s6-mtbf">MTBF 와 MTTR — 다른 질문에 답한다</h3>
+<div class="box add"><p><span class="tag">보충</span>두 지표의 성격 구분은 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>의 신뢰성 지표에 있습니다. 여기서는 <b>복구 전략을 고를 때</b> 두 지표가 어디에 걸리는지만 덧붙입니다.</p></div>
+<div class="tw"><table>
+<tr><th>지표</th><th>답하는 질문</th><th>움직이는 수단</th></tr>
+<tr><td><b>MTBF</b> 평균 고장 간격</td><td>얼마나 <b>드물게</b> 고장나는가</td><td>부품 품질, 여유 있는 운전 조건, 예방 정비</td></tr>
+<tr><td><b>MTTR</b> 평균 수리 시간</td><td>고장난 뒤 얼마나 <b>빨리 돌아오는가</b></td><td>현장 예비품, 교체 계약의 응답 시간, 이중화, 숙련된 절차</td></tr>
+</table></div>
+<p><b>복구 시간 목표(RTO)는 뒤쪽 질문에만 걸립니다.</b> 고장이 아무리 드물어도, 그 한 번의 고장에서 교체 부품이 2주 걸려 들어오면 복구 시간은 2주입니다. 그래서 <b>공표된 MTBF 가 크다는 것은 RTO 를 충족한다는 근거가 되지 못합니다.</b> 제조사가 내놓는 MTBF 는 설계·시험 조건에서 산출한 값이기도 합니다.</p>
+<p>MTBF 가 쓰이는 자리는 다릅니다. <b>그 복구 절차를 얼마나 자주 쓰게 되는가</b>를 말해 주므로 예비품 재고와 정비 주기를 정할 때 봅니다. 두 값을 함께 놓으면 가용성이 나옵니다 — <b>가용성 = MTBF ÷ (MTBF + MTTR)</b>. 같은 가용성 99.9%도 “드물게 고장나고 오래 걸린다”와 “자주 고장나고 금방 돌아온다”로 갈리고, 업무가 견딜 수 있는 쪽은 보통 뒤쪽입니다.</p>
+<div class="box ex"><p><span class="tag">가상 예시</span>스토리지 어레이의 공표 MTBF 가 120만 시간이라고 합시다. 137년에 한 번이라는 뜻처럼 들리지만, 예비 컨트롤러를 해외에서 2주 걸려 받는 구성이라면 그 한 번의 고장에서 측정 MTTR 은 2주입니다. RTO 가 24시간이라면 충족하지 못합니다. 고칠 곳은 장비가 아니라 <b>예비품을 현장에 두거나, 교체 응답 시간을 계약에 적거나, 컨트롤러를 이중화하는</b> 쪽입니다.</p></div>
+<div class="box link"><p><span class="tag">연결</span>MTD·RTO·WRT·RPO 와의 관계는 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>, 공급자 조달 기간을 복구 계획에 넣는 문제는 <a class="xr" href="D1.11.html">D1.11 공급망 위험 관리</a>에서 다룹니다.</p></div>
+<div class="src">원문 위치: 주요 용어 MTBF / MTTR · 공식 개요 7.10 “System resilience, high availability (HA), Quality of Service (QoS), and fault tolerance” · 문항 D7.10-Q01 주제</div>
 <div class="src">원문 위치: D7.10.md §3 시스템 복원력과 고가용성, 고가용성이 백업을 대체하지 않는다, §7 사례 8 · 공식 개요 7.10 “System resilience, high availability (HA), Quality of Service (QoS), and fault tolerance”</div>
 <h2 id="s7"><span class="n">7</span>복구 전략 선택</h2>
 <ul>

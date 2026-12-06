@@ -414,11 +414,25 @@ a.gt-more:hover{border-color:var(--accent)}
 <tr><td><a class="xr" href="D8.5.html">D8.5 안전한 코딩</a></td><td>API 인가와 코드 수준 취약점. 7절의 PDP/PEP를 참조 (7절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>인가의 질문과 여섯 모델</h2>
+<h3 id="s1-easy">쉬운 설명</h3>
+<p>여섯 모델은 <b>문을 누가 열어 주는가</b>로 갈립니다.</p>
+<ul>
+<li><b><a class="gt" href="../glossary.html#t-dac" title="전체 용어집 — DAC · 임의적 접근 통제">DAC</a></b> — 내 집 열쇠를 친구에게 빌려 준다. 주인이 정한다.</li>
+<li><b>MAC</b> — 공항 보안구역. 담당자가 호의를 보여도 등급이 없으면 못 들어간다. 시스템이 강제한다.</li>
+<li><b><a class="gt" href="../glossary.html#t-rbac" title="전체 용어집 — RBAC · 역할 기반 접근 통제">RBAC</a></b> — 직책에 따라 출입증 권한이 붙는다. 사람이 바뀌어도 자리가 권한을 정한다.</li>
+<li><b>규칙 기반</b> — 야간에는 모두 못 들어간다. 누구인지와 무관하게 조건이 같다.</li>
+<li><b>ABAC</b> — 직책·시간·기기·위치를 한꺼번에 본다.</li>
+<li><b>위험 기반</b> — 같은 사람이라도 평소와 다른 나라에서 접속하면 더 요구한다.</li>
+</ul>
+<p>그래서 모델 이름을 맞히려 하지 말고 <b>결과를 바꾸는 값이 무엇인지</b>를 찾으면 됩니다. 소유자의 마음이면 DAC, 라벨이면 MAC, 직무면 RBAC, 조건이면 규칙 기반, 속성 조합이면 ABAC, 요청 시점의 상황이면 위험 기반입니다.</p>
+<h3 id="s1-why">왜 필요한가</h3>
+<p>모델을 구분하는 실익은 시험 문항이 아니라 <b>권한이 어디서 새는지가 모델마다 다르다</b>는 데 있습니다. DAC 는 소유자의 공유로 새고, RBAC 는 역할이 불어나며 새고(역할 폭발), ABAC 는 속성의 출처를 믿을 수 없을 때 샙니다. 새는 자리가 다르니 대응도 다릅니다.</p>
+<p>그래서 “우리는 RBAC 를 씁니다”라는 문장만으로는 안전한지 알 수 없습니다. 역할이 몇 개이고 누가 역할을 정의하며, 그 <b>역할 설계</b>가 <b>조직도</b>와 어떻게 다른지를 함께 봐야 합니다. 역할 설계를 조직도에서 그대로 베끼면 같은 직책 안의 서로 다른 업무가 한 역할에 묶여 권한이 넓어집니다. 역할은 <b>하는 일</b>을 따라 그리는 것입니다.</p>
 <div class="tw"><table>
 <tr><th>모델</th><th>결정 근거</th><th>한 줄로</th></tr>
-<tr><td><b><a class="gt" href="../glossary.html#t-dac" title="전체 용어집 — DAC · 임의적 접근 통제">DAC</a></b> 임의적</td><td>객체 소유자의 재량</td><td>소유자가 정한다</td></tr>
+<tr><td><b>DAC</b> 임의적</td><td>객체 소유자의 재량</td><td>소유자가 정한다</td></tr>
 <tr><td><b>MAC</b> 강제적</td><td>시스템이 집행하는 라벨</td><td>시스템이 라벨로 강제한다</td></tr>
-<tr><td><b><a class="gt" href="../glossary.html#t-rbac" title="전체 용어집 — RBAC · 역할 기반 접근 통제">RBAC</a></b> 역할 기반</td><td>주체에 부여된 역할</td><td>직무로 정한다</td></tr>
+<tr><td><b>RBAC</b> 역할 기반</td><td>주체에 부여된 역할</td><td>직무로 정한다</td></tr>
 <tr><td><b>Rule based</b> 규칙 기반</td><td>관리자가 정한 규칙</td><td>조건으로 모두에게 똑같이</td></tr>
 <tr><td><b>ABAC</b> 속성 기반</td><td>주체·객체·환경 속성</td><td>속성 조합으로 정한다</td></tr>
 <tr><td><b>Risk based</b> 위험 기반</td><td>실시간 위험 점수</td><td>상황에 따라 변한다</td></tr>
@@ -490,6 +504,17 @@ a.gt-more:hover{border-color:var(--accent)}
 <div class="box warn"><p><span class="tag">주의</span>RBAC와 규칙 기반은 약어가 같아(RBAC) 혼동되기 쉽습니다. 보통 RBAC는 역할 기반을 뜻하고, 규칙 기반은 “Rule-based”로 풀어 씁니다.</p></div>
 <div class="box add"><p><span class="tag">보충</span>시간대나 출발 위치가 <b>모든 사용자에게 공통 조건</b>으로 작용하면 규칙 기반으로 읽습니다. 사용자의 직무, 대상 문서의 민감도, 로그인 상태를 <b>함께 계산</b>한다면 속성 기반 설명이 더 직접적입니다. 실제 정책은 둘이 섞여 있으므로 “무엇이 결과를 바꾸는가”부터 찾습니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>방화벽 규칙 운영은 <a class="xr" href="D7.7.html">D7.7 탐지·예방 수단</a>, 방화벽 유형은 <a class="xr" href="D4.2.html">D4.2 네트워크 구성요소</a>의 1절에서 다룹니다.</p></div>
+<h3 id="s5-vs">규칙 기반과 신원 기반 — 무엇이 결과를 바꾸는가</h3>
+<div class="box add"><p><span class="tag">보충</span>규칙 기반을 ABAC 나 RBAC 로 잘못 읽는 일이 잦아, 가르는 기준 하나를 적어 둡니다.</p></div>
+<div class="tw"><table>
+<tr><th>물음</th><th>규칙 기반 (Rule-based)</th><th>신원 기반 (DAC·RBAC·ABAC)</th></tr>
+<tr><td>요청자가 누구인지가 결과를 바꾸는가</td><td><b>아니다</b></td><td><b>그렇다</b></td></tr>
+<tr><td>무엇을 보고 정하는가</td><td>조건 — 출발 주소, 포트, 시각, 프로토콜</td><td>주체 — 소유 관계, 역할, 주체의 속성</td></tr>
+<tr><td>같은 조건의 다른 사람</td><td>같은 결과</td><td>다를 수 있다</td></tr>
+<tr><td>전형적인 구현</td><td>방화벽 ACL, 시간대 제한, 지역 차단</td><td>파일 ACL, 역할 부여, 속성 정책</td></tr>
+</table></div>
+<p>그래서 <b>“누가 요청했는지와 무관하게 같은 조건이 모두에게 적용되는가”</b>를 물으면 갈립니다. 방화벽이 특정 주소 범위의 443 만 허용하고 그 뒤에 누가 있는지 보지 않는다면 규칙 기반입니다. 포트가 속성이라는 이유로 ABAC 라고 읽지 않는 것이 요점입니다 — ABAC 는 <b>주체의</b> 속성까지 함께 보기 때문입니다.</p>
+<div class="box add"><p><span class="tag">보충</span>둘은 <b>겹쳐 쓸 수 있습니다.</b> 야간 접속을 전부 막는 규칙(규칙 기반) 위에, 낮에는 역할별로 허용 범위를 다르게 두는 정책(RBAC)을 얹는 구성이 흔합니다. 문항이 “어느 모델인가”를 물을 때는 <b>그 판단을 실제로 가른 값</b> 하나를 찾습니다.</p></div>
 <div class="src">원문 위치: D5.4.md §3 Rule-Based Access Control · 공식 개요 5.4 “Rule based access control”</div>
 <h2 id="s6"><span class="n">6</span>ABAC와 위험 기반 접근 통제</h2>
 <h3 id="s6-abac">ABAC — 속성 기반</h3>

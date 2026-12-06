@@ -505,7 +505,7 @@ a.gt-more:hover{border-color:var(--accent)}
 </table></div>
 <h3 id="s3-phys">매체의 물리 보안</h3>
 <ul>
-<li>배선실·관로 통제</li>
+<li>배선실·관로 통제 — <b>통신실</b>(telecommunications room)과 <b>패치 패널</b>(patch panel)은 여러 층의 회선이 한자리에 모이는 곳이다. 거기에 닿으면 탭을 끼우거나 회선을 다른 구역으로 다시 꽂을 수 있어, 스위치의 포트 보안과 802.1X 를 배선 쪽에서 우회한다. 잠금·출입 기록·카메라가 필요한 구역이다</li>
 <li>케이블 경로 보호 — 노출 구간 최소화</li>
 <li><b>TEMPEST</b> — 전자기 방출로 정보가 새는 것을 막는 기준. 차폐실(Faraday cage), 저방출 장비</li>
 <li>미사용 포트 비활성화</li>
@@ -550,7 +550,8 @@ a.gt-more:hover{border-color:var(--accent)}
 </table></div>
 <p><b>인증 전에는 포트가 차단</b>되고 인증 성공 후에만 통신이 허용됩니다. <a class="gt" href="../glossary.html#t-eap" title="전체 용어집 — EAP · 확장 인증 프로토콜">EAP</a>로 다양한 인증 방식을 받아들입니다.</p>
 <h3 id="s5-posture">상태 검사와 결과</h3>
-<p>NAC는 기기의 상태(Posture)도 검사합니다. 운영체제 패치 수준, 안티멀웨어 설치·갱신, 디스크 암호화, 승인된 기기인지(인증서, MAC). 결과는 <b>통과 → 정상 VLAN</b>, <b>미흡 → 격리 VLAN에서 치유</b>, <b>실패 → 차단 또는 게스트 VLAN</b>입니다.</p>
+<p>NAC는 기기의 상태(Posture)도 검사합니다. 운영체제 패치 수준, 안티멀웨어 설치·갱신, 디스크 암호화, 승인된 기기인지(인증서, MAC). 결과는 <b>통과 → 정상 VLAN</b>, <b>미흡 → 격리 VLAN(remediation·치유 구간)에서 치유</b>, <b>실패 → 차단 또는 게스트 VLAN</b>입니다.</p>
+<div class="box add"><p><span class="tag">보충</span>전부 막거나 전부 허용하는 것만이 선택은 아닙니다. 막아 버리면 사용자는 고칠 방법 없이 멈추고, 허용하면 검사를 기록으로만 남기는 셈이 됩니다. 그래서 치유 구간은 <b>패치 서버와 정책 서비스까지만</b> 닿게 열어 두고, 조건을 갖춘 뒤 다시 평가받게 합니다. 사용자에게 실패 이유를 알려 주어야 스스로 고칠 수 있다는 점도 같이 봅니다(일반 지식에 근거한 보충).</p></div>
 <div class="tw"><table>
 <tr><th>배포 방식</th><th>특징</th></tr>
 <tr><td>에이전트 기반</td><td>상세 검사 가능, 설치 필요</td></tr>

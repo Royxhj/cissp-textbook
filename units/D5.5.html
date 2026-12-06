@@ -509,6 +509,17 @@ a.gt-more:hover{border-color:var(--accent)}
 <p><b>원문 사례 — 고무도장 승인.</b> 분기 검토에서 관리자들에게 평균 400줄짜리 목록이 전달되었고, 90% 이상이 10분 안에 전체 승인되었습니다. 목록을 애플리케이션 단위로 쪼개고, <b>직전 검토 이후 변경된 항목과 특권 권한만 강조</b>해 먼저 판단하게 하고, 과도해 보이는 권한에는 업무 근거 기재를 의무화했습니다.</p>
 <p>원본은 <b>검토가 탐지 통제</b>라는 점을 짚습니다. 검토가 잡아낸 문제는 그 사이 기간 동안 존재했던 위험입니다. 그래서 검토만으로는 부족하고 <b>자동 회수(예방 통제)</b>와 함께 써야 합니다.</p>
 <div class="box link"><p><span class="tag">연결</span>탐지·예방 통제의 분류는 <a class="xr" href="D1.9.html">D1.9 위험 관리</a>, 접근 검토를 평가 대상으로 보는 관점은 <a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a>에서 다룹니다.</p></div>
+<h3 id="s6-states">검토에서 걸러야 하는 네 가지 상태</h3>
+<div class="box add"><p><span class="tag">보충</span>검토에서 나오는 지적은 이름이 비슷해도 <b>검출 신호와 조치가 다릅니다.</b> 섞어 쓰면 엉뚱한 조치가 나오므로 나눠 둡니다.</p></div>
+<div class="tw"><table>
+<tr><th>상태</th><th>무엇인가</th><th>무엇으로 찾는가</th><th>조치</th></tr>
+<tr><td><b>고아 계정</b><br/>orphaned</td><td>소유자가 없다 — 퇴사자의 계정이 남았거나 담당자를 특정할 수 없다</td><td>인사 재직자 명단과 계정 목록의 대조</td><td>비활성화 후 데이터 이관, 보존 기간 뒤 삭제</td></tr>
+<tr><td><b>미사용 계정</b><br/>dormant</td><td>소유자는 있는데 오래 쓰이지 않았다</td><td>최종 로그인·최종 사용 시각</td><td>소유자와 관리자에게 필요 여부 확인 후 비활성화</td></tr>
+<tr><td><b>과잉 권한</b><br/><a class="gt" href="../glossary.html#t-privilege-creep" title="전체 용어집 — Privilege Creep · 권한 누적">privilege creep</a></td><td>계정은 정당한데 권한이 직무를 넘는다. 전보가 누적시킨다</td><td>직무와 권한 대조, 직무 분리 위반 점검</td><td>지금 직무에 필요한 범위만 남기고 회수</td></tr>
+<tr><td><b>공유 계정</b><br/>shared</td><td>여러 사람이 같은 자격증명을 쓴다</td><td>동시 접속, 여러 위치에서의 사용</td><td>개인 계정으로 분리. 불가하면 금고 대출 기록과 시각 대조</td></tr>
+</table></div>
+<p>구분이 중요한 이유는 <b>조치의 방향이 반대</b>이기 때문입니다. 고아 계정은 <b>없애는</b> 것이 답이고, 과잉 권한은 계정을 없애는 것이 아니라 <b>권한만 깎는</b> 것이 답입니다. 미사용 계정을 고아 계정처럼 바로 지우면 휴직자나 계절 업무 담당자의 계정을 끊게 됩니다.</p>
+<div class="box link"><p><span class="tag">연결</span>전보가 권한을 누적시키는 구조는 <a class="xr" href="D1.8.html">D1.8 인적 보안</a>, 공유 계정이 책임추적성을 없애는 이유는 <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a>, 자격증명 금고의 한계는 <a class="xr" href="D5.2.html">D5.2 식별·인증 전략</a>에서 다룹니다.</p></div>
 <div class="src">원문 위치: D5.5.md §3 계정 접근 검토, §7 사례 3 · 공식 개요 5.5 “Account access review (e.g., user, system, service)”</div>
 <h2 id="s7"><span class="n">7</span>서비스 계정 관리</h2>
 <p>사람이 쓰지 않아 생애주기 관리에서 가장 자주 빠지는 계정입니다.</p>
