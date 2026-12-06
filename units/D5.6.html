@@ -412,10 +412,12 @@ a.gt-more:hover{border-color:var(--accent)}
 <tr><td><a class="xr" href="D7.2.html">D7.2 로깅·모니터링</a></td><td>로깅과 탐지. 비밀번호 스프레이 탐지 (8절)</td></tr>
 </table></div>
 <h2 id="s1"><span class="n">1</span>어디서 누구를 인증하는가</h2>
+<h3 id="s1-easy">쉬운 설명</h3>
+<div class="box add"><p><span class="tag">보충</span>이름이 비슷한 인증 시스템이 여섯 개쯤 나오면 외우기로 버티게 됩니다. 대신 <b>문</b>으로 나눠 보면 섞이지 않습니다. 사내 업무 시스템의 문은 Kerberos, 건물에 들어오는 랜선과 무선의 문은 802.1X 와 <a class="gt" href="../glossary.html#t-radius" title="전체 용어집 — RADIUS · 원격 인증 다이얼인 사용자 서비스">RADIUS</a>, 네트워크 장비의 관리자 콘솔 문은 TACACS+, 바깥 웹 서비스의 문은 SAML·OIDC 가 지킵니다. LDAP 은 문이 아니라 문지기가 들춰 보는 명부입니다.</p></div>
 <div class="tw"><table>
 <tr><th>시스템</th><th>주된 용도</th></tr>
 <tr><td><b>Kerberos</b></td><td>내부 도메인 SSO, 티켓 기반 상호 인증</td></tr>
-<tr><td><b><a class="gt" href="../glossary.html#t-radius" title="전체 용어집 — RADIUS · 원격 인증 다이얼인 사용자 서비스">RADIUS</a></b></td><td>네트워크 접근 인증(AAA), 무선·VPN</td></tr>
+<tr><td><b>RADIUS</b></td><td>네트워크 접근 인증(AAA), 무선·VPN</td></tr>
 <tr><td><b>TACACS+</b></td><td>네트워크 장비 관리자 인증과 명령 인가</td></tr>
 <tr><td><b>LDAP</b></td><td>디렉터리 조회와 바인드 인증</td></tr>
 <tr><td><b>802.1X / EAP</b></td><td>포트 기반 네트워크 접근 통제</td></tr>
