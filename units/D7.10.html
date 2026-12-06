@@ -434,9 +434,9 @@ a.gt-more:hover{border-color:var(--accent)}
 <p><b>원문 사례 — RTO는 맞췄으나 MTD를 넘긴 복구.</b> RTO 4시간 목표 시스템이 3시간 40분에 복구되었지만, 정합성 확인과 업무 재개에 7시간이 더 걸려 총 11시간이었고 MTD는 8시간이었습니다. WRT를 별도 측정 항목으로 넣고 전체 복구 시간 기준으로 재설계했습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>복구 시험에서 장애 시각을 09시로 잡았더니, 시스템은 12시에 이용 가능했고 업무는 14시에 정상화되었으며 복구된 데이터는 07시 30분까지였습니다. 표로 대조하면 실측 RTO 3시간, WRT 2시간, 총 중단 5시간, 실측 데이터 손실 1시간 30분입니다. 이를 각각 목표 RTO, MTD, RPO와 비교해야 “시험 통과”를 말할 수 있습니다. 시스템이 올라온 시각만 보면 절반만 본 것입니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>BIA와 복구 지표의 도출은 <a class="xr" href="D1.7.html">D1.7 업무연속성 요구사항</a>에서 다룹니다.</p></div>
-<div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D7.10-Q01</div>
+<div class="quiz" id="question-1"><div class="qh">원본 연습문제 · D7.10 원본 1번</div>
 <p>복구 목표 시간 4시간으로 설계된 시스템이 3시간 40분에 복원되었으나 데이터 정합성 확인과 업무 재개에 7시간이 더 걸렸다. 최대 허용 중단 시간은 8시간이었다. 계획상의 오류는?</p><ol type="A"><li>업무 복구 시간이 반영되지 않았다. RTO 와 WRT 의 합이 최대 허용 중단 시간 안에 들어와야 한다.</li><li>백업 일정에 비해 복구 목표 시점이 너무 공격적으로 설정되었다.</li><li>실제 결과에 맞추어 최대 허용 중단 시간을 늘려야 했다.</li><li>복구 목표 시간을 맞추기 위해 데이터 정합성 확인을 생략해야 한다.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 시스템 복구 시간만 보고 업무 정상화에 걸리는 시간을 빠뜨리는 것이 복구 계획의 전형적 오류다. RTO 와 WRT 의 합이 MTD 를 넘으면 업무 요구를 충족하지 못한다. WRT 를 별도 측정 항목으로 두고 전체 복구 시간 기준으로 전략을 설계해야 한다.</p><ul><li>B · 데이터 손실 범위가 아니라 복구 소요 시간이 문제였다.</li><li>C · MTD 는 업무 영향 분석이 정한 값이며 결과에 맞춰 늘릴 수 없다.</li><li>D · 정합성 확인 생략은 손상된 데이터로 업무를 재개하는 것이다.</li></ul><div class="src">원문 위치 · D7.10-Q01</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 시스템 복구 시간만 보고 업무 정상화에 걸리는 시간을 빠뜨리는 것이 복구 계획의 전형적 오류다. RTO 와 WRT 의 합이 MTD 를 넘으면 업무 요구를 충족하지 못한다. WRT 를 별도 측정 항목으로 두고 전체 복구 시간 기준으로 전략을 설계해야 한다.</p><ul><li>B · 데이터 손실 범위가 아니라 복구 소요 시간이 문제였다.</li><li>C · MTD 는 업무 영향 분석이 정한 값이며 결과에 맞춰 늘릴 수 없다.</li><li>D · 정합성 확인 생략은 손상된 데이터로 업무를 재개하는 것이다.</li></ul><div class="src">원문 위치 · D7.10 원본 1번</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D7.10.md §2, §7 사례 1 · 공식 개요 7.10 “Implement recovery strategies” · 기존 문제 Q01 주제</div>
 <h2 id="s2"><span class="n">2</span>백업 유형</h2>
 <div class="tw"><table>

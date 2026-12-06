@@ -523,9 +523,9 @@ a.gt-more:hover{border-color:var(--accent)}
 <p><b>원문 사례 — FDE가 막지 못한 유출.</b> 전사에 FDE를 적용했지만 한 직원이 로그인된 노트북을 카페에 두고 자리를 비운 사이 데이터가 복사되었습니다. 화면 자동 잠금 시간 단축과 이석 시 잠금 교육으로 대응했습니다.</p>
 <div class="box ex"><p><span class="tag">가상 예시</span>외부 보관소의 암호화 백업이 무결성 검사는 통과했는데, 원래 키 서비스가 종료되어 복구 환경에서 읽을 수 없다고 합시다. 암호화된 백업은 데이터·키 버전·키 서비스 접근 경로가 함께 있어야 복구됩니다. 복구 시험에는 “파일이 온전한가”뿐 아니라 “그 시점의 키로 복호화되는가”가 포함되어야 합니다.</p></div>
 <div class="box link"><p><span class="tag">연결</span>데이터 접근과 키 접근의 분리 사례는 <a class="xr" href="D5.1.html">D5.1 물리적·논리적 접근 통제</a>의 3절, 백업 검증 지표는 <a class="xr" href="D6.3.html">D6.3 보안 프로세스 데이터</a>의 4절, 데이터센터 물리 보안은 <a class="xr" href="D7.14.html">D7.14 물리적 보안</a>에서 다룹니다.</p></div>
-<div class="quiz" id="question-4"><div class="qh">원본 연습문제 · D7.5-Q04</div>
+<div class="quiz" id="question-4"><div class="qh">원본 연습문제 · D7.5 원본 4번</div>
 <p>데이터베이스 관리자가 데이터베이스를 운영할 수는 있어야 하지만 민감 열 값을 평문으로 읽을 수는 없어야 한다는 요구사항이 있다. 이를 충족하는 접근은?</p><ol type="A"><li>관리자가 접근할 수 없는 별도 키 관리 서비스에 키를 두는 애플리케이션 계층 암호화.</li><li>데이터베이스에 대한 모든 클라이언트 연결에 TLS 활성화.</li><li>데이터베이스 서버에 대한 전체 디스크 암호화.</li><li>데이터베이스 파일에 대한 투명 데이터 암호화.</li></ol>
-<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 투명 데이터 암호화와 전체 디스크 암호화는 데이터 파일 탈취를 막지만 데이터베이스에 접근 권한이 있는 관리자에게는 투명하게 복호화되어 보인다. 애플리케이션 계층에서 암호화하고 키를 별도 관리 서비스에 두어 관리자에게 키 접근 권한을 주지 않으면 평문을 볼 수 없다. 데이터 접근 권한과 키 접근 권한의 분리가 핵심이다.</p><ul><li>B · TLS 는 전송 보호이며 저장 데이터 열람과 무관하다.</li><li>C · FDE 는 디스크 탈취 대비이며 운영 중 접근을 막지 않는다.</li><li>D · TDE 는 DB 권한 있는 접근에 투명하다.</li></ul><div class="src">원문 위치 · D7.5-Q04</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
+<details class="ans"><summary>정답과 해설 보기</summary><div><p><b>정답 A.</b> 투명 데이터 암호화와 전체 디스크 암호화는 데이터 파일 탈취를 막지만 데이터베이스에 접근 권한이 있는 관리자에게는 투명하게 복호화되어 보인다. 애플리케이션 계층에서 암호화하고 키를 별도 관리 서비스에 두어 관리자에게 키 접근 권한을 주지 않으면 평문을 볼 수 없다. 데이터 접근 권한과 키 접근 권한의 분리가 핵심이다.</p><ul><li>B · TLS 는 전송 보호이며 저장 데이터 열람과 무관하다.</li><li>C · FDE 는 디스크 탈취 대비이며 운영 중 접근을 막지 않는다.</li><li>D · TDE 는 DB 권한 있는 접근에 투명하다.</li></ul><div class="src">원문 위치 · D7.5 원본 4번</div></div></details><a class="question-back" href="#questions">문제 목록으로 돌아가기</a></div>
 <div class="src">원문 위치: D7.5.md §3 저장 데이터 보호, §7 사례 6, 사례 7 · 기존 문제 Q04 주제</div>
 <h2 id="s6"><span class="n">6</span>전송 데이터 보호 (Data in Transit)</h2>
 <div class="tw"><table>
