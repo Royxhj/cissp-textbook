@@ -160,6 +160,106 @@ window.CISSP_2027 = {
       ce: { A: 'Static analysis of application source.', B: 'Software composition analysis of the dependency inventory.', C: 'Dynamic testing of the running interface.', D: 'Review of system-wide access configuration.' },
       a: 'B', r: 'SCA는 직접·전이 의존성과 버전을 확인해 알려진 취약점과 대조하는 데 맞습니다.',
       w: { A: '소스의 동작을 분석하는 검사와 의존성 버전을 대조하는 검사의 초점이 다릅니다.', C: '실행 테스트는 포함된 모든 라이브러리의 버전을 알려주지 않습니다.', D: '권한 구성은 라이브러리의 알려진 취약점 여부와 다른 검토입니다.' }
+    },
+    {
+      i: 'D1.4-2027-01', t: 'D1.4', s: 'governance', sh: 'HIPAA',
+      ty: '시나리오', d: '중',
+      qk: '미국 병원이 전자 보호 건강정보(ePHI)를 외부 클라우드 업체에 저장하려 합니다. HIPAA 관점에서 계약 전에 갖춰야 할 것은 무엇입니까?',
+      qe: 'A U.S. hospital plans to store electronic protected health information (ePHI) with a cloud provider. From a HIPAA perspective, what must be in place before the contract?',
+      ck: { A: '업체의 SOC 2 보고서를 받아 통제 수준을 확인해 둔다.', B: '저장 전 암호화로 업체를 HIPAA 적용 범위에서 아예 제외한다.', C: '업체가 ePHI 보호 의무를 지는 업무 협력자 계약을 맺는다.', D: '환자마다 클라우드 이전 동의서를 받아 따로 보관한다.' },
+      ce: { A: 'Obtain the provider’s SOC 2 report to confirm its controls.', B: 'Encrypt before storage so the provider falls outside HIPAA.', C: 'Sign a business associate agreement that obliges the provider to protect ePHI.', D: 'Collect and keep each patient’s consent for the cloud transfer.' },
+      a: 'C', r: 'ePHI를 생성·수신·보관·전송하는 외부 업체는 업무 협력자(business associate)입니다. 보호조치 의무를 업무 협력자 계약(BAA)으로 정해야 합니다.',
+      w: { A: 'SOC 2는 통제 확인에 쓸 수 있지만 HIPAA가 요구하는 협력자의 보호 의무를 계약으로 정하지는 않습니다.', B: '복호화 키가 없어도 암호화된 ePHI를 보관하는 클라우드 업체는 업무 협력자로 취급됩니다.', D: '치료·지불·의료 운영을 위한 위탁 처리에 환자별 동의가 요구되지는 않습니다.' }
+    },
+    {
+      i: 'D3.1-2027-01', t: 'D3.1', s: 'secure-design', sh: '2인 통제',
+      ty: '최선의선택', d: '중',
+      qk: '루트 CA 개인키로 서명하는 작업을 관리자 한 명이 단독으로 수행하지 못하게 하려 합니다. 가장 직접적인 통제는 무엇입니까?',
+      qe: 'An organization wants to prevent any single administrator from performing a signing operation with the root CA private key alone. Which control is most direct?',
+      ck: { A: '키 관리자를 분기마다 교대해 고정된 통제권을 줄인다.', B: '키 생성과 인증서 발급 업무를 서로 다른 두 팀에 나눈다.', C: '키 사용 기록을 보안팀이 다음 날 전부 검토하게 한다.', D: '서명할 때마다 권한자 두 명이 함께 참여해야 하게 한다.' },
+      ce: { A: 'Rotate key administrators every quarter to limit entrenched control.', B: 'Split key generation and certificate issuance between teams.', C: 'Have the security team review all key-use records the next day.', D: 'Require two authorized people to take part in every signing operation.' },
+      a: 'D', r: '2인 통제(Two-person Integrity)는 하나의 중요 행위 자체에 두 사람의 동시 참여를 요구하므로 단독 수행을 직접 막습니다.',
+      w: { A: '직무 순환은 장기간의 고정된 통제권과 은폐를 줄이지만, 그 순간의 단독 수행을 막지는 못합니다.', B: '직무 분리는 과정을 여러 역할로 나눕니다. 서명이라는 한 행위의 단독 수행은 그대로 남을 수 있습니다.', C: '사후 검토는 탐지 통제이며 단독 수행을 예방하지 않습니다.' }
+    },
+    {
+      i: 'D3.6-2027-02', t: 'D3.6', s: 'pqc', sh: '양자내성 암호',
+      ty: '개념', d: '중',
+      qk: 'TLS 연결의 키 설정 단계를 양자내성 방식으로 바꾸려 합니다. 이 용도에 맞는 NIST 표준은 무엇입니까?',
+      qe: 'A team wants to make the key establishment step of TLS quantum-resistant. Which NIST standard fits this purpose?',
+      ck: { A: 'ML-KEM (FIPS 203)', B: 'ML-DSA (FIPS 204)', C: 'SLH-DSA (FIPS 205)', D: 'QKD 장비 기반 키 분배' },
+      ce: { A: 'ML-KEM (FIPS 203)', B: 'ML-DSA (FIPS 204)', C: 'SLH-DSA (FIPS 205)', D: 'Key distribution with QKD hardware' },
+      a: 'A', r: 'ML-KEM은 키 캡슐화 메커니즘으로, 두 당사자가 공유 비밀을 설정하는 데 씁니다.',
+      w: { B: 'ML-DSA는 격자 기반 전자서명 표준입니다.', C: 'SLH-DSA는 해시 기반 전자서명 표준입니다.', D: 'QKD는 전용 양자 통신 장비가 필요한 별도 접근이며 NIST 양자내성 암호 표준이 아닙니다.' }
+    },
+    {
+      i: 'D5.4-2027-01', t: 'D5.4', s: 'authorization', sh: 'RAdAC',
+      ty: '시나리오', d: '중',
+      qk: '정상 로그인한 직원의 세션 도중 기기의 보안 상태가 나빠지고, 평소와 다른 위치에서 대량 다운로드가 시작됐습니다. 이런 변화를 반영해 접근 결정을 바꿀 수 있는 모델은 무엇입니까?',
+      qe: 'During a legitimately authenticated session, the employee’s device posture degrades and a bulk download starts from an unusual location. Which model can change the access decision based on these changes?',
+      ck: { A: '역할 기반 접근 통제(RBAC)', B: '규칙 기반 접근 통제(RuBAC)', C: '임의적 접근 통제(DAC)', D: '위험 적응 접근 통제(RAdAC)' },
+      ce: { A: 'Role-based access control (RBAC)', B: 'Rule-based access control (RuBAC)', C: 'Discretionary access control (DAC)', D: 'Risk-adaptable access control (RAdAC)' },
+      a: 'D', r: 'RAdAC는 기기 상태·위치·행동 같은 변하는 위험 정보를 종합해 추가 인증, 접근 축소, 차단을 결정할 수 있습니다.',
+      w: { A: 'RBAC는 역할에 부여된 권한을 따르므로 세션 중 위험 변화를 반영하지 않습니다.', B: 'RuBAC는 미리 정한 규칙을 적용합니다. 여러 위험 신호를 종합해 판단을 바꾸는 데 초점이 있지 않습니다.', C: 'DAC는 객체 소유자가 권한을 정하는 모델입니다.' }
+    },
+    {
+      i: 'D6.4-2027-02', t: 'D6.4', s: 'audit-output', sh: '책임 있는 공개',
+      ty: '최선의선택', d: '상',
+      qk: '승인된 침투 테스트 중 외부 상용 제품에서 알려지지 않은 취약점을 발견했습니다. 가장 적절한 처리는 무엇입니까?',
+      qe: 'During an authorized penetration test, the team finds an unknown vulnerability in a third-party commercial product. What is the most appropriate handling?',
+      ck: { A: '다른 고객도 대비하도록 보안 커뮤니티에 바로 공개한다.', B: '승인된 절차로 제조사에 최소 증거와 함께 비공개 통지한다.', C: '고객 보고서에서는 빼고 내부 완화 조치만 따로 적용한다.', D: '심각도를 입증할 공격 코드를 완성한 뒤 공개 여부를 정한다.' },
+      ce: { A: 'Publish it to the security community right away so others can prepare.', B: 'Notify the vendor privately with minimal evidence through the approved process.', C: 'Leave it out of the client report and apply internal mitigations only.', D: 'Build a working exploit to prove severity, then decide on disclosure.' },
+      a: 'B', r: '책임 있는 공개는 고객과 합의한 절차에 따라 제조사에 먼저 비공개로 알리고, 수정과 공개 시점을 조율하는 것입니다.',
+      w: { A: '패치 전에 공개하면 공격자에게 먼저 정보를 주게 됩니다.', C: '발견사항을 보고서에서 빼면 고객이 위험을 판단할 수 없습니다.', D: '테스트 범위를 넘는 공격 코드 제작은 승인 범위와 위험을 키웁니다.' }
+    },
+    {
+      i: 'D7.7-2027-01', t: 'D7.7', s: 'soar', sh: 'EDR·XDR',
+      ty: '개념', d: '하',
+      qk: '엔드포인트 경보, 이메일 보안 게이트웨이, 클라우드 신원 로그의 신호를 연결해 하나의 공격 흐름으로 탐지하고 대응하려 합니다. 가장 맞는 범주는 무엇입니까?',
+      qe: 'A team wants to correlate endpoint alerts, email gateway signals, and cloud identity logs into one attack story for detection and response. Which category fits best?',
+      ck: { A: 'EDR', B: 'XDR', C: 'WAF', D: 'DLP' },
+      ce: { A: 'EDR', B: 'XDR', C: 'WAF', D: 'DLP' },
+      a: 'B', r: 'XDR은 엔드포인트를 넘어 이메일·네트워크·클라우드·신원 등 여러 정보원의 신호를 묶어 탐지와 대응을 수행합니다.',
+      w: { A: 'EDR은 엔드포인트 하나의 영역에서 탐지와 대응을 수행합니다.', C: 'WAF는 웹 애플리케이션으로 향하는 요청을 걸러냅니다.', D: 'DLP는 민감정보의 이동과 반출을 식별·제한합니다.' }
+    },
+    {
+      i: 'D7.11-2027-01', t: 'D7.11', s: 'recovery-metrics', sh: 'MTTR·MTBF',
+      ty: '개념', d: '하',
+      qk: 'DR 지표 보고서에서 장애와 장애 사이의 평균 정상 가동 시간은 늘고, 장애를 해결하는 데 걸리는 평균 시간은 줄었습니다. 이 변화를 지표로 옳게 나타낸 것은 무엇입니까?',
+      qe: 'A DR metrics report shows a longer average time between failures and a shorter average time to resolve failures. Which statement correctly expresses this?',
+      ck: { A: 'MTBF는 증가하고 MTTR은 감소했다.', B: 'MTTR은 증가하고 MTBF는 감소했다.', C: 'RPO는 증가하고 RTO는 감소했다.', D: 'MTD는 증가하고 WRT는 감소했다.' },
+      ce: { A: 'MTBF increased and MTTR decreased.', B: 'MTTR increased and MTBF decreased.', C: 'RPO increased and RTO decreased.', D: 'MTD increased and WRT decreased.' },
+      a: 'A', r: 'MTBF(Mean Time Between Failures)는 장애 사이의 평균 시간, 2027 개요의 MTTR(Mean Time to Resolve)은 장애 해결까지의 평균 시간입니다.',
+      w: { B: '두 지표의 방향을 반대로 적었습니다.', C: 'RPO와 RTO는 실제 성과가 아니라 업무가 정한 복구 목표입니다.', D: 'MTD와 WRT는 BIA에서 정하는 허용 중단 시간과 업무 복구 시간입니다.' }
+    },
+    {
+      i: 'D8.1-2027-02', t: 'D8.1', s: 'ssdf', sh: 'Shift Left',
+      ty: '시나리오', d: '중',
+      qk: '출시 직전 침투 테스트에서 설계 결함이 반복해서 발견돼 출시가 늦어집니다. Shift Left 원칙에 따른 개선은 무엇입니까?',
+      qe: 'Pre-release penetration tests keep finding design flaws and delaying releases. Which improvement follows the shift-left principle?',
+      ck: { A: '출시 전 침투 테스트의 횟수와 범위를 늘려 운영한다.', B: '출시 뒤 버그 바운티 보상을 높여 외부 신고를 늘린다.', C: '요구사항·설계 단계부터 위협 모델링과 보안 검토를 한다.', D: '운영 환경의 WAF 규칙을 강화해 공격 요청을 걸러낸다.' },
+      ce: { A: 'Increase the number and scope of pre-release penetration tests.', B: 'Raise bug bounty rewards after release to increase reports.', C: 'Start threat modeling and security review in requirements and design.', D: 'Strengthen production WAF rules to filter attack requests.' },
+      a: 'C', r: 'Shift Left는 보안 활동을 개발 초기로 옮기는 접근입니다. 설계 결함은 설계 단계에서 찾을 때 고치는 비용이 가장 적습니다.',
+      w: { A: '늦은 단계의 테스트를 늘려도 결함이 늦게 발견되는 구조는 그대로입니다.', B: '출시 뒤 발견은 오히려 오른쪽(후반)으로 미루는 것입니다.', D: '운영 단계의 보완 통제이며 설계 결함 자체를 줄이지 않습니다.' }
+    },
+    {
+      i: 'D8.2-2027-01', t: 'D8.2', s: 'memory-safety', sh: '메모리 안전 언어',
+      ty: '최선의선택', d: '상',
+      qk: 'C로 작성한 파서에서 버퍼 오버플로가 반복됩니다. 새 모듈을 메모리 안전 언어로 작성하더라도 별도로 검증해야 하는 것은 무엇입니까?',
+      qe: 'A parser written in C has repeated buffer overflows. If a new module is written in a memory-safe language, what must still be verified separately?',
+      ck: { A: '배열 경계를 넘어서는 메모리 쓰기', B: '이미 해제된 메모리를 다시 사용하는 결함', C: '접근 인가 누락과 업무 논리의 결함', D: '같은 메모리 영역을 두 번 해제하는 결함' },
+      ce: { A: 'Writes beyond array bounds.', B: 'Use-after-free defects.', C: 'Missing authorization checks and business logic flaws.', D: 'Double-free defects.' },
+      a: 'C', r: '메모리 안전 언어는 경계·수명 관련 결함을 줄이지만, 인가 검사나 업무 논리의 결함은 언어가 막아 주지 않습니다.',
+      w: { A: '경계 검사는 메모리 안전 언어가 줄여 주는 대표적인 결함입니다.', B: '해제 후 사용은 메모리 수명 관리로 줄어드는 결함입니다.', D: '이중 해제도 메모리 안전 언어가 줄여 주는 결함입니다.' }
+    },
+    {
+      i: 'D8.4-2027-02', t: 'D8.4', s: 'memory-safety', sh: 'FaaS 책임 분담',
+      ty: '시나리오', d: '중',
+      qk: '결제 알림을 처리하는 함수를 FaaS로 운영합니다. 고객 조직이 책임져야 하는 것은 무엇입니까?',
+      qe: 'A payment notification handler runs on a FaaS platform. Which responsibility belongs to the customer organization?',
+      ck: { A: '함수가 실행되는 호스트 운영체제의 보안 패치', B: '함수 간 격리를 위한 가상화 계층의 관리', C: '플랫폼이 위치한 데이터센터의 물리 보안', D: '함수별 최소권한 역할과 이벤트 입력 검증' },
+      ce: { A: 'Patching the host operating system that runs the function.', B: 'Managing the virtualization layer that isolates functions.', C: 'Physical security of the platform’s data centers.', D: 'Least-privilege roles per function and validation of event input.' },
+      a: 'D', r: 'FaaS에서 고객은 함수 코드, 의존성, 실행 권한, 입력 처리와 로그를 책임집니다.',
+      w: { A: '호스트 운영체제는 FaaS 제공자가 관리합니다.', B: '실행 격리 계층은 제공자의 책임입니다.', C: '데이터센터 물리 보안은 제공자의 책임입니다.' }
     }
   ]
 };
