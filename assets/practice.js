@@ -6,27 +6,45 @@
 //  연습 — 한 문항씩, 고르면 바로 채점하고 해설을 보여준다.
 //  시험 — 문항당 72초(실제 시험 비율)로 타이머를 걸고, 채점은 제출 뒤에 한꺼번에.
 //
-// 뽑는 방법도 두 가지. 문제은행은 도메인별 문항 수가 시험 비중과 어긋나 있어
-// (D7 은 비중 13% 인데 은행의 18%, D1 은 16% 인데 13%) 그냥 무작위로 뽑으면
-// 실제 시험과 다른 비율로 연습하게 된다. '시험 비중대로' 가 그 차이를 메운다.
+// '시험 비중대로' 출제와 문제은행 비교표는 선택한 시험 개요의 비중을 사용한다.
 (function () {
   var root = document.getElementById('practice');
   if (!root) return;
-  var Q = window.CISSP_QUESTIONS || [];
+  var BASE = window.CISSP_QUESTIONS || [];
+  var UPDATE = window.CISSP_2027;
+  var SUPPLEMENT = UPDATE ? UPDATE.questions : [];
+  var Q = BASE.concat(SUPPLEMENT);
+  var supplementIds = new Set(SUPPLEMENT.map(function (q) { return q.i; }));
   var DOMAINS = window.CISSP_DOMAINS || {};
+  var D1_2027 = '보안 거버넌스 및 위험 관리'; // 2027 개요에서 D1 명칭 변경
+  function domainName(d) { return outline === '2027' && d === 'D1' ? D1_2027 : DOMAINS[d]; }
   var WEIGHT = window.CISSP_WEIGHT || {};
   var UNITS = window.CISSP_UNITS || [];
   var PROG = window.CISSP_PROG || { d: { q: {}, m: [], runs: [] }, save: function () {}, lazy: function () {} };
   var say = window.CISSP_SAY || function () {};
   var SEC = 72; // 문항당 배정 시간(초). CISSP 150문항 180분 기준.
-  var MOCK = 125; // 실전 모의고사 문항 수(실제 시험은 125~175문항)
+  var MOCK = 125; // 고정형 연습 문항 수. 실제 CAT은 100~150문항.
   var SHORT = {};
   UNITS.forEach(function (u) { SHORT[u.id] = u.s; });
   var BY = {};
   Q.forEach(function (q) { BY[q.i] = q; });
 
   var params = new URLSearchParams(location.search);
+  var outline = initialOutline();
   var state = { pool: [], i: 0, picked: [], showEn: !!PROG.d.en, exam: false, end: 0, started: 0, tick: null };
+
+  function initialOutline() {
+    if (!UPDATE || params.get('outline') === '2024') return '2024';
+    if (params.get('outline') === '2027' || params.get('scope') === 'supplement') return '2027';
+    if (Date.now() >= new Date(2027, 3, 15).getTime()) return '2027';
+    var review = params.get('mode') === 'wrong' && SUPPLEMENT.some(function (q) {
+      return PROG.d.q[q.i] && PROG.d.q[q.i].o === 1;
+    });
+    return review ? '2027' : '2024';
+  }
+
+  function outlineWeights() { return outline === '2027' ? UPDATE.weight : WEIGHT; }
+  function outlineBank() { return outline === '2027' ? Q : BASE; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -61,7 +79,7 @@
       ids: state.pool.map(function (q) { return q.i; }),
       p: state.picked.slice(), i: state.i, x: state.exam,
       left: state.exam ? Math.max(0, Math.round((state.end - Date.now()) / 1000)) : 0,
-      s: state.started, t: Date.now()
+      s: state.started, t: Date.now(), outline: outline
     };
     PROG.save();
   }
@@ -74,6 +92,7 @@
   }
   function resume() {
     var r = PROG.d.run;
+    if (r.outline === '2024' || (UPDATE && r.outline === '2027')) outline = r.outline;
     state.pool = r.ids.map(function (i) { return BY[i]; });
     state.picked = r.p || []; state.i = r.i || 0; state.exam = !!r.x;
     state.started = r.s || Date.now();
@@ -90,7 +109,8 @@
   }
 
   function filtered(f) {
-    return Q.filter(function (q) {
+    var pool = f.only === 'supplement' ? SUPPLEMENT : outlineBank();
+    return pool.filter(function (q) {
       if (f.topic && q.t !== f.topic) return false;
       if (f.domain && q.t.split('.')[0] !== f.domain) return false;
       if (f.type && q.ty !== f.type) return false;
@@ -114,7 +134,8 @@
   }
 
   function unitLink(q, label) {
-    var href = 'units/' + q.t + '.html' + (q.s ? '#' + q.s : '');
+    var page = supplementIds.has(q.i) ? 'outline-2027.html' : 'units/' + q.t + '.html';
+    var href = page + (q.s ? '#' + q.s : '');
     var where = q.t + ' ' + (SHORT[q.t] || '') + (q.sh ? ' › ' + q.sh : '');
     return '<a href="' + esc(href) + '">' + esc(label || where) + '</a>';
   }
@@ -125,8 +146,6 @@
     var topic = params.get('topic') || '';
     var mode = params.get('mode') || '';
     var doms = Object.keys(DOMAINS).map(function (d) { return option(d, d + ' ' + DOMAINS[d]); }).join('');
-    var wrongN = filtered({ only: 'wrong' }).length;
-    var markN = filtered({ only: 'marks' }).length;
     var r = resumable();
     root.innerHTML =
       (r ? '<div class="pr-resume"><p><b>진행 중인 ' + (r.x ? '시험' : '풀이') + '이 있습니다</b> — ' +
@@ -137,19 +156,20 @@
       '<div class="pr-setup">' +
       (topic ? '<p class="pr-scope">' + esc(topic) + ' ' + esc(SHORT[topic] || '') + ' 문항만 고릅니다. ' +
         '<a href="practice.html">전체에서 고르기</a></p>' : '') +
-      '<p class="pr-mock"><button class="ib pr-go" id="prMock">실전 모의고사 ' + MOCK + '문항 — 시험 비중대로 ' +
+      '<p class="pr-mock"><button class="ib pr-go" id="prMock">종합 모의고사 ' + MOCK + '문항 — 시험 비중대로 ' +
       Math.round(MOCK * SEC / 60) + '분</button></p>' +
+      '<p class="pr-note">고정 문항수의 시간 배분 연습입니다. 문항 이동과 이어 풀기를 지원합니다.</p>' +
       '<div class="calc">' +
+      (UPDATE ? '<label>시험 개요<select id="prOutline">' +
+        option('2024', '2024년 개요 · 2027년 4월 14일까지', outline === '2024') +
+        option('2027', '2027년 개요 · 2027년 4월 15일부터', outline === '2027') +
+        '</select></label>' : '') +
       '<label>도메인<select id="prDom">' + option('', '전체') + doms + '</select></label>' +
       '<label>유형<select id="prType">' + option('', '전체') +
       values('ty').map(function (v) { return option(v, v); }).join('') + '</select></label>' +
       '<label>난이도<select id="prDiff">' + option('', '전체') +
       values('d').map(function (v) { return option(v, v); }).join('') + '</select></label>' +
-      '<label>범위<select id="prOnly">' +
-      option('', '전체 문항') +
-      option('wrong', '틀린 문항만 (' + wrongN + ')', mode === 'wrong') +
-      option('marks', '북마크만 (' + markN + ')', mode === 'marks') +
-      '</select></label>' +
+      '<label>범위<select id="prOnly"></select></label>' +
       '<label>문항 수<select id="prN">' +
       [10, 20, 50, 100, MOCK].map(function (n) { return option(n, n + '문항', n === 10); }).join('') +
       option('0', '전체') + '</select></label>' +
@@ -164,26 +184,37 @@
       '<p class="pr-avail" id="prAvail"></p>' +
       '<button class="ib pr-go" id="prStart">시작</button>' +
       '</div>' +
-      weakness() + mix();
+      (UPDATE ? '<p class="pr-note"><a href="outline-2027.html">2027년 개요 보강 읽기</a></p>' : '') +
+      weakness() + '<div id="prMix"></div>';
+    function updateOutline(scope) {
+      document.getElementById('prOnly').innerHTML =
+        option('', '전체 문항') +
+        option('wrong', '틀린 문항만 (' + filtered({ only: 'wrong' }).length + ')', scope === 'wrong') +
+        option('marks', '북마크만 (' + filtered({ only: 'marks' }).length + ')', scope === 'marks') +
+        (outline === '2027' ? option('supplement', '2027 보강 문항만 (' + SUPPLEMENT.length + ')', scope === 'supplement') : '');
+      var d1 = document.querySelector('#prDom option[value="D1"]');
+      if (d1) d1.textContent = 'D1 ' + domainName('D1');
+      document.getElementById('prMix').innerHTML = mix();
+      avail();
+    }
+    var outlineInput = document.getElementById('prOutline');
+    if (outlineInput) outlineInput.addEventListener('change', function () {
+      var scope = val('prOnly');
+      outline = outlineInput.value;
+      updateOutline(scope);
+    });
     ['prDom', 'prType', 'prDiff', 'prOnly', 'prN', 'prMode', 'prPick'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', avail);
     });
     document.getElementById('prStart').addEventListener('click', function () { start(); });
-    document.getElementById('prMock').addEventListener('click', function () {
-      document.getElementById('prDom').value = '';
-      document.getElementById('prType').value = '';
-      document.getElementById('prDiff').value = '';
-      document.getElementById('prOnly').value = '';
-      document.getElementById('prN').value = String(MOCK);
-      document.getElementById('prPick').value = 'w';
-      document.getElementById('prMode').value = 'exam';
-      start();
-    });
+    document.getElementById('prMock').addEventListener('click', function () { start(true); });
     if (r) {
       document.getElementById('prResume').addEventListener('click', resume);
       document.getElementById('prDrop').addEventListener('click', function () { dropRun(); renderSetup(); });
     }
-    avail();
+    var scope = params.get('scope') === 'supplement' ? 'supplement' : mode;
+    if (outline === '2027' && scope === 'supplement') document.getElementById('prN').value = '0';
+    updateOutline(scope);
   }
 
   function avail() {
@@ -234,17 +265,19 @@
 
   // 문제은행이 시험 비중과 얼마나 어긋나는지 그대로 보여 준다.
   function mix() {
-    var n = {}, tot = Q.length;
-    Q.forEach(function (q) { var d = q.t.split('.')[0]; n[d] = (n[d] || 0) + 1; });
-    var rows = Object.keys(WEIGHT).sort().map(function (d) {
+    var weights = outlineWeights(), bank = outlineBank();
+    var n = {}, tot = bank.length;
+    bank.forEach(function (q) { var d = q.t.split('.')[0]; n[d] = (n[d] || 0) + 1; });
+    var rows = Object.keys(weights).sort().map(function (d) {
       var share = (n[d] || 0) / tot * 100;
-      var gap = share - WEIGHT[d];
-      return '<tr><td>' + d + ' ' + esc(DOMAINS[d] || '') + '</td><td>' + WEIGHT[d] + '%</td><td>' +
+      var gap = share - weights[d];
+      var name = domainName(d);
+      return '<tr><td>' + d + ' ' + esc(name || '') + '</td><td>' + weights[d] + '%</td><td>' +
         share.toFixed(1) + '%</td><td class="' + (Math.abs(gap) >= 2 ? 'low' : '') + '">' +
         (gap > 0 ? '+' : '') + gap.toFixed(1) + '</td></tr>';
     }).join('');
     if (!rows) return '';
-    return '<section class="pr-weak"><h2>문제은행과 시험 비중 <span class="w">‘시험 비중대로’ 가 이 차이를 메운다</span></h2>' +
+    return '<section class="pr-weak"><h2>문제은행과 시험 비중 <span class="w">' + outline + '년 개요</span></h2>' +
       '<div class="tw"><table><tr><th>도메인</th><th>시험 비중</th><th>은행 비중</th><th>차이</th></tr>' +
       rows + '</table></div></section>';
   }
@@ -269,10 +302,11 @@
     var doms = Object.keys(pool);
     if (doms.length < 2) return shuffle(list.slice()).slice(0, n);
     doms.forEach(function (d) { shuffle(pool[d]); });
-    var totW = doms.reduce(function (s, d) { return s + (WEIGHT[d] || 1); }, 0);
+    var weights = outlineWeights();
+    var totW = doms.reduce(function (s, d) { return s + (weights[d] || 1); }, 0);
     var want = {}, used = 0;
     doms.forEach(function (d) {
-      want[d] = Math.min(pool[d].length, Math.floor(n * (WEIGHT[d] || 1) / totW));
+      want[d] = Math.min(pool[d].length, Math.floor(n * (weights[d] || 1) / totW));
       used += want[d];
     });
     var guard = 0;
@@ -281,7 +315,7 @@
       var best = null, gap = -Infinity;
       doms.forEach(function (d) {
         if (want[d] >= pool[d].length) return;
-        var g = (WEIGHT[d] || 1) / totW - want[d] / n;
+        var g = (weights[d] || 1) / totW - want[d] / n;
         if (g > gap) { gap = g; best = d; }
       });
       if (!best) break;
@@ -292,14 +326,14 @@
     return shuffle(out);
   }
 
-  function start() {
-    var n = parseInt(val('prN'), 10);
-    var list = filtered(current());
-    state.pool = val('prPick') === 'w'
+  function start(mock) {
+    var n = mock ? MOCK : parseInt(val('prN'), 10);
+    var list = filtered(mock ? {} : current());
+    state.pool = mock || val('prPick') === 'w'
       ? pickWeighted(list, n)
       : (n ? shuffle(list.slice()).slice(0, n) : shuffle(list.slice()));
     state.i = 0; state.picked = [];
-    state.exam = val('prMode') === 'exam';
+    state.exam = !!mock || val('prMode') === 'exam';
     state.started = Date.now();
     state.end = state.exam ? state.started + state.pool.length * SEC * 1000 : 0;
     if (state.exam) startTick();
