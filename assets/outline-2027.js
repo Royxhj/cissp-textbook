@@ -260,6 +260,86 @@ window.CISSP_2027 = {
       ce: { A: 'Patching the host operating system that runs the function.', B: 'Managing the virtualization layer that isolates functions.', C: 'Physical security of the platform’s data centers.', D: 'Least-privilege roles per function and validation of event input.' },
       a: 'D', r: 'FaaS에서 고객은 함수 코드, 의존성, 실행 권한, 입력 처리와 로그를 책임집니다.',
       w: { A: '호스트 운영체제는 FaaS 제공자가 관리합니다.', B: '실행 격리 계층은 제공자의 책임입니다.', C: '데이터센터 물리 보안은 제공자의 책임입니다.' }
+    },
+    {
+      i: 'D1.8-2027-01', t: 'D1.8', s: 'sla', sh: '협력사 계약과 SLA',
+      ty: '시나리오', d: '중',
+      qk: '외부 IT 유지보수 업체와 계약을 갱신합니다. 업체 직원은 고객 시스템에 원격으로 접속합니다. 보안 관점에서 SLA에 우선 넣어야 할 조항은 무엇입니까?',
+      qe: 'An IT maintenance contract is being renewed, and the vendor’s staff access systems remotely. Which clause should the SLA prioritize from a security perspective?',
+      ck: { A: '사고 통지·계정 회수 기한과 감사 권한을 측정 가능하게 정한다.', B: '투입할 업체 직원의 수와 근무 시간대를 월별로 구체적으로 정한다.', C: '장애 발생 시 받을 보상 금액을 높여 운영 위험을 업체에 넘긴다.', D: '업체의 정보보호 정책 문서 사본을 받아 계약서 부록으로 첨부한다.' },
+      ce: { A: 'Define measurable incident notification deadlines, account revocation times, and audit rights.', B: 'Specify the number of vendor staff and their working hours each month.', C: 'Raise outage compensation to transfer operational risk to the vendor.', D: 'Attach a copy of the vendor’s security policy as a contract annex.' },
+      a: 'A', r: 'SLA는 측정 가능한 수준을 정하고 이행을 검토하는 계약 수단입니다. 원격 접속 업체에는 통지 기한, 접근 회수, 감사 권한이 핵심입니다.',
+      w: { B: '인력 운용 조건이며 보안 요구를 측정하지 않습니다.', C: '보상은 손실 일부를 메울 뿐 위험 책임 자체를 넘기지 못합니다.', D: '정책 문서는 실제 이행 수준과 기한을 정하지 않습니다.' }
+    },
+    {
+      i: 'D1.8-2027-02', t: 'D1.8', s: 'sla', sh: '협력사 계약과 SLA',
+      ty: '최선의선택', d: '상',
+      qk: 'SLA에는 사고 통지 기한을 24시간으로 정했지만, 처리 위탁 업체가 고객 정보 유출을 발생 5일 뒤에야 알렸습니다. 조직이 가장 먼저 인식해야 할 것은 무엇입니까?',
+      qe: 'The SLA sets a 24-hour incident notification deadline, but a processor reported a customer data breach five days after it occurred. What should the organization recognize first?',
+      ck: { A: '업체가 위약금을 내면 사고에 대한 책임도 업체로 넘어간다.', B: '업체가 통지를 늦췄으므로 대외 통지 의무도 업체가 진다.', C: '조직의 통지 의무를 이행하고 계약 위반은 따로 다룬다.', D: '계약 갱신 시점까지 업체에 대한 판단을 미뤄 둔다.' },
+      ce: { A: 'If the vendor pays the penalty, accountability for the breach moves to the vendor.', B: 'Because the vendor delayed, the vendor bears the external notification duty.', C: 'Meet the organization’s own notification duties and handle the breach of contract separately.', D: 'Defer judgment about the vendor until contract renewal.' },
+      a: 'C', r: 'SLA 위반은 계약 문제이고, 규제기관과 정보주체에 대한 책임은 데이터를 맡긴 조직에 남습니다.',
+      w: { A: '위약금은 계약상 구제 수단일 뿐 책임을 이전하지 않습니다.', B: '업체의 지연이 조직의 법적 통지 의무를 면제하지 않습니다.', D: '이미 확인된 위반은 즉시 대응과 재평가가 필요합니다.' }
+    },
+    {
+      i: 'D3.1-2027-02', t: 'D3.1', s: 'pets', sh: '프라이버시 강화 기술',
+      ty: '시나리오', d: '중',
+      qk: '여러 병원이 환자 원본 데이터를 한곳에 모으지 않고 공동 진단 모델을 학습하려 합니다. 가장 알맞은 기술은 무엇입니까?',
+      qe: 'Several hospitals want to train a shared diagnostic model without pooling raw patient data in one place. Which technology fits best?',
+      ck: { A: '환자 식별자를 토큰으로 바꾸는 토큰화', B: '원본은 병원에 두고 학습하는 연합 학습', C: '화면에 표시되는 값을 가리는 데이터 마스킹', D: '공개 통계에 잡음을 더하는 차분 프라이버시' },
+      ce: { A: 'Tokenization that replaces patient identifiers with tokens.', B: 'Federated learning that trains locally and shares only model updates.', C: 'Data masking that hides displayed values.', D: 'Differential privacy that adds noise to published statistics.' },
+      a: 'B', r: '연합 학습은 원본 데이터를 각 기관에 두고 모델 갱신값만 모아 공동 모델을 만듭니다.',
+      w: { A: '토큰화는 식별자를 감추지만 원본 데이터는 여전히 한곳으로 모아야 합니다.', C: '마스킹은 표시 단계의 노출을 줄일 뿐 데이터 집중은 그대로입니다.', D: '차분 프라이버시는 결과 공개 시 개인 추론을 막는 기술로, 원본 집중 문제와는 다릅니다.' }
+    },
+    {
+      i: 'D3.1-2027-03', t: 'D3.1', s: 'pets', sh: '프라이버시 강화 기술',
+      ty: '개념', d: '중',
+      qk: '클라우드 업체가 암호화된 급여 데이터를 복호화하지 않은 채로 부서별 합계를 계산하게 하려 합니다. 어떤 기술이 필요합니까?',
+      qe: 'An organization wants a cloud provider to compute department totals on encrypted payroll data without decrypting it. Which technology is required?',
+      ck: { A: '차분 프라이버시', B: '가명처리', C: '연합 학습', D: '동형 암호' },
+      ce: { A: 'Differential privacy', B: 'Pseudonymization', C: 'Federated learning', D: 'Homomorphic encryption' },
+      a: 'D', r: '동형 암호는 암호문 상태에서 연산하고, 결과를 복호화하면 평문으로 계산한 값과 같아집니다.',
+      w: { A: '차분 프라이버시는 결과에 잡음을 더할 뿐 암호문 연산을 제공하지 않습니다.', B: '가명처리는 식별자를 바꾸지만 급여 값은 평문으로 남습니다.', C: '연합 학습은 분산 학습 방식이며 암호문 연산 기술이 아닙니다.' }
+    },
+    {
+      i: 'D3.5-2027-01', t: 'D3.5', s: 'quantum', sh: '양자 컴퓨팅 위험',
+      ty: '시나리오', d: '상',
+      qk: '공격자가 지금 조직의 암호화된 통신을 대량으로 수집하고 있다는 정보가 있습니다. 양자내성 방식으로 가장 먼저 전환할 대상은 무엇입니까?',
+      qe: 'Intelligence indicates adversaries are collecting large volumes of the organization’s encrypted traffic now. What should move to quantum-resistant protection first?',
+      ck: { A: '몇 분마다 새로 발급되는 웹 세션 쿠키의 서명', B: '누구나 볼 수 있는 공개 웹사이트의 콘텐츠 전송', C: '수십 년간 기밀이어야 하는 설계 자료의 키 교환', D: '내일 아침 공시될 분기 실적 자료의 사내 전송' },
+      ce: { A: 'Signatures on web session cookies reissued every few minutes.', B: 'Delivery of content on the public website.', C: 'Key exchange protecting design data that must stay secret for decades.', D: 'Internal transfer of quarterly results to be published tomorrow morning.' },
+      a: 'C', r: '“지금 수집하고 나중에 해독” 위협에서는 기밀 유지 기간이 양자 컴퓨터 등장 시점보다 긴 데이터가 가장 위험합니다.',
+      w: { A: '수명이 몇 분인 값은 나중에 해독돼도 가치가 거의 없습니다.', B: '공개 콘텐츠는 기밀성이 요구되지 않습니다.', D: '곧 공개될 정보는 기밀 유지 기간이 매우 짧습니다.' }
+    },
+    {
+      i: 'D3.5-2027-02', t: 'D3.5', s: 'quantum', sh: '양자 컴퓨팅 위험',
+      ty: '개념', d: '중',
+      qk: '대규모 양자 컴퓨터가 등장했을 때 가장 직접적으로 위협받는 대상과 대응을 옳게 짝지은 것은 무엇입니까?',
+      qe: 'Which pairing correctly matches what a large-scale quantum computer most directly threatens with the appropriate response?',
+      ck: { A: 'AES-256이 완전히 깨지므로 RSA 암호화로 바꾼다.', B: 'RSA·ECC 키 교환과 서명을 양자내성으로 바꾼다.', C: 'SHA-256이 깨지므로 출력이 더 짧은 해시로 바꾼다.', D: '모든 TLS 연결을 끊고 전용선 통신만 허용한다.' },
+      ce: { A: 'AES-256 is fully broken, so switch to RSA encryption.', B: 'Replace RSA/ECC key exchange and signatures with quantum-resistant schemes.', C: 'SHA-256 is broken, so switch to a shorter hash.', D: 'Drop all TLS connections and allow only leased-line traffic.' },
+      a: 'B', r: '쇼어 알고리즘은 RSA·디피-헬먼·타원곡선의 수학적 기반을 깨므로 공개키 기반 키 교환과 서명을 바꿔야 합니다.',
+      w: { A: '그로버 알고리즘은 대칭키의 실효 강도를 낮출 뿐이며 AES-256은 충분한 여유가 있습니다. RSA는 오히려 취약합니다.', C: '해시는 출력을 길게 유지하는 쪽이 대응이며, 짧게 바꾸면 더 약해집니다.', D: '전용선도 도청될 수 있고 암호화 필요성은 그대로입니다.' }
+    },
+    {
+      i: 'D3.7-2027-02', t: 'D3.7', s: 'aitm', sh: 'Adversary-in-the-Middle',
+      ty: '시나리오', d: '상',
+      qk: '직원들이 OTP와 푸시 승인 MFA를 쓰는데도 피싱 링크로 로그인한 뒤 계정이 탈취됐습니다. 공격자는 로그인 직후 직원의 세션 쿠키로 접속했습니다. 가장 효과적인 통제는 무엇입니까?',
+      qe: 'Employees use OTP and push MFA, yet accounts were taken over after they signed in through phishing links. Attackers reused session cookies right after login. Which control is most effective?',
+      ck: { A: 'OTP의 자릿수를 늘리고 유효 시간을 줄인다.', B: '비밀번호 변경 주기를 30일로 줄여 엄격히 운영한다.', C: '푸시 승인 화면에 번호 일치 입력을 추가해 둔다.', D: '서비스 출처에 묶인 FIDO2 패스키를 도입한다.' },
+      ce: { A: 'Use longer OTPs with shorter validity.', B: 'Shorten the password change interval to 30 days.', C: 'Add number matching to push approvals.', D: 'Adopt FIDO2 passkeys bound to the service origin.' },
+      a: 'D', r: 'AitM 프록시는 OTP와 푸시 승인을 실시간으로 중계합니다. 출처(origin)에 묶인 패스키는 가짜 도메인에서 서명하지 않으므로 중계가 통하지 않습니다.',
+      w: { A: '공격자가 실시간으로 중계하므로 OTP가 길어도 그대로 사용됩니다.', B: '공격자는 로그인 과정에서 세션을 가로채므로 변경 주기와 무관합니다.', C: '번호 일치는 푸시 폭탄(MFA fatigue)에는 효과적이지만 사용자가 직접 승인하는 AitM 중계는 막지 못합니다.' }
+    },
+    {
+      i: 'D3.7-2027-03', t: 'D3.7', s: 'aitm', sh: 'Adversary-in-the-Middle',
+      ty: '개념', d: '하',
+      qk: '2027 개요가 Adversary-in-the-Middle(MITM)로 부르는 공격을 가장 잘 설명한 것은 무엇입니까?',
+      qe: 'Which best describes the attack the 2027 outline calls Adversary-in-the-Middle (MITM)?',
+      ck: { A: '두 당사자 사이에서 통신을 중계하며 엿보거나 바꾼다.', B: '이전에 가로챈 인증 메시지를 나중에 다시 전송한다.', C: '탈취한 비밀번호 해시를 그대로 인증에 사용한다.', D: '전력 소모나 처리 시간을 측정해 키 정보를 추론한다.' },
+      ce: { A: 'Relays communication between two parties to observe or alter it.', B: 'Resends a previously captured authentication message later.', C: 'Uses a stolen password hash directly for authentication.', D: 'Infers keys by measuring power use or processing time.' },
+      a: 'A', r: 'AitM은 공격자가 두 당사자 사이에 끼어 실시간으로 통신을 중계·관찰·변조하는 공격입니다. 2024 개요의 Man-in-the-Middle과 같은 공격입니다.',
+      w: { B: '재전송(replay) 공격입니다.', C: '해시 전달(pass the hash) 공격입니다.', D: '부채널(side-channel) 공격입니다.' }
     }
   ]
 };
