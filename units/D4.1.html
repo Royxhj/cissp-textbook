@@ -384,7 +384,7 @@ a.gt-more:hover{border-color:var(--accent)}
 <div id="shade"></div>
 <div id="wrap">
 <nav id="side" aria-label="목차">
-  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 6개</a></li><li><a href="../practice.html?topic=D4.1">문제 풀기 59문항</a></li><li><a href="../cards.html?topic=D4.1">플래시카드 21장</a></li><li><a href="../calc.html">계산 연습</a></li><li><a href="../glossary.html">전체 용어집 464개</a></li></ul>
+  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 6개</a></li><li><a href="../practice.html?topic=D4.1">문제 풀기 59문항</a></li><li><a href="../cards.html?topic=D4.1">플래시카드 21장</a></li><li><a href="../calc.html">계산 연습</a></li><li><a href="../glossary.html">전체 용어집 479개</a></li></ul>
   <h4 id="tocTitle">이 단원</h4>
   <ul id="toc"></ul>
   <h4>도메인별 목차</h4>
@@ -2668,7 +2668,7 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
     if(!a.length&&!b.length){box.innerHTML='<div class="none">“'+esc(raw)+'” 검색 결과가 없습니다.</div>';box.classList.add('on');say('검색 결과 없음');return}
     var cap=document.createElement('div'); cap.className='none'; cap.textContent=(ME?'이 단원 '+a.length+'건 · ':'')+'다른 단원 '+b.length+'건'+(a.length+b.length>80?' (앞 80건만 표시)':''); box.appendChild(cap);
     a.slice(0,40).forEach(function(o){ row(o,k,(ME?ME+' · ':'')+o.w+(o.fold?' · 접힌 해설 안':''),function(){go(o.el)}) });
-    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ row(o,k,o.u+' · '+o.w+' ↗',function(){ location.href=BASE+o.u+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
+    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ var ext=o.u==='2027'; row(o,k,(ext?'2027 개요 보강':o.u)+' · '+o.w+' ↗',function(){ location.href=(ext?(BASE==='units/'?'':'../')+'outline-2027':BASE+o.u)+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
     box.classList.add('on'); say('검색 결과 '+(a.length+b.length)+'건');
   }
   function go(el){

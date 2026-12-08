@@ -384,7 +384,7 @@ a.gt-more:hover{border-color:var(--accent)}
 <div id="shade"></div>
 <div id="wrap">
 <nav id="side" aria-label="목차">
-  <ul class="side-shortcuts"><li><a href="index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a href="practice.html">문제 풀기 1404문항</a></li><li><a href="cards.html">플래시카드 1578장</a></li><li><a href="calc.html">계산 연습</a></li><li><a href="glossary.html">전체 용어집 464개</a></li></ul>
+  <ul class="side-shortcuts"><li><a href="index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a href="practice.html">문제 풀기 1404문항</a></li><li><a href="cards.html">플래시카드 1593장</a></li><li><a href="calc.html">계산 연습</a></li><li><a href="glossary.html">전체 용어집 479개</a></li></ul>
   <h4 id="tocTitle">이 단원</h4>
   <ul id="toc"></ul>
   <h4>도메인별 목차</h4>
@@ -393,7 +393,7 @@ a.gt-more:hover{border-color:var(--accent)}
 <main><article id="top" tabindex="-1">
 <h1>CISSP 이해형 교재</h1>
 <div class="en">ISC2 CISSP Exam Outline (2024-04-15 발효) 기준 · 제작 완료 62 / 62 단원</div>
-<p class="pr-cta"><a class="ib" href="practice.html">문제 풀기 — 문제은행 1404문항 채점</a><a class="ib" href="cards.html">플래시카드 — 키노트 1114 + 용어 464장</a><a class="ib" href="calc.html">계산 연습 — 숫자를 바꿔 가며</a><a class="ib" href="glossary.html">전체 용어집 464개</a></p>
+<p class="pr-cta"><a class="ib" href="practice.html">문제 풀기 — 문제은행 1404문항 채점</a><a class="ib" href="cards.html">플래시카드 — 키노트 1114 + 용어 479장</a><a class="ib" href="calc.html">계산 연습 — 숫자를 바꿔 가며</a><a class="ib" href="glossary.html">전체 용어집 479개</a></p>
 <div id="dash" hidden></div>
 <p class="lead">개념이 왜 필요한지, 무슨 뜻인지, 어디에 쓰이는지, 다른 단원과 어떻게 이어지는지를 설명하는 교재입니다. 위 검색창은 만들어진 모든 단원을 한꺼번에 찾습니다.</p>
 <h2 id="study">공부 순서</h2>
@@ -826,7 +826,7 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
     if(!a.length&&!b.length){box.innerHTML='<div class="none">“'+esc(raw)+'” 검색 결과가 없습니다.</div>';box.classList.add('on');say('검색 결과 없음');return}
     var cap=document.createElement('div'); cap.className='none'; cap.textContent=(ME?'이 단원 '+a.length+'건 · ':'')+'다른 단원 '+b.length+'건'+(a.length+b.length>80?' (앞 80건만 표시)':''); box.appendChild(cap);
     a.slice(0,40).forEach(function(o){ row(o,k,(ME?ME+' · ':'')+o.w+(o.fold?' · 접힌 해설 안':''),function(){go(o.el)}) });
-    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ row(o,k,o.u+' · '+o.w+' ↗',function(){ location.href=BASE+o.u+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
+    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ var ext=o.u==='2027'; row(o,k,(ext?'2027 개요 보강':o.u)+' · '+o.w+' ↗',function(){ location.href=(ext?(BASE==='units/'?'':'../')+'outline-2027':BASE+o.u)+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
     box.classList.add('on'); say('검색 결과 '+(a.length+b.length)+'건');
   }
   function go(el){

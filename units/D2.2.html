@@ -384,7 +384,7 @@ a.gt-more:hover{border-color:var(--accent)}
 <div id="shade"></div>
 <div id="wrap">
 <nav id="side" aria-label="목차">
-  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 8개</a></li><li><a href="../practice.html?topic=D2.2">문제 풀기 24문항</a></li><li><a href="../cards.html?topic=D2.2">플래시카드 11장</a></li><li><a href="../calc.html">계산 연습</a></li><li><a href="../glossary.html">전체 용어집 464개</a></li></ul>
+  <ul class="side-shortcuts"><li><a href="../index.html">⌂ 첫 화면 (전체 목차)</a></li><li><a id="tocGlossary" href="#glossary">주요 용어 (Glossary)</a></li><li><a id="tocQuestions" href="#questions">연습문제 8개</a></li><li><a href="../practice.html?topic=D2.2">문제 풀기 24문항</a></li><li><a href="../cards.html?topic=D2.2">플래시카드 11장</a></li><li><a href="../calc.html">계산 연습</a></li><li><a href="../glossary.html">전체 용어집 479개</a></li></ul>
   <h4 id="tocTitle">이 단원</h4>
   <ul id="toc"></ul>
   <h4>도메인별 목차</h4>
@@ -455,7 +455,7 @@ a.gt-more:hover{border-color:var(--accent)}
 <tr><th>상태</th><th>뜻</th><th>주요 통제</th></tr>
 <tr><td><b>저장 중</b> Data at Rest</td><td>디스크, 데이터베이스, 백업, 매체에 저장된 상태</td><td>저장 암호화(디스크·파일·DB), 접근 통제</td></tr>
 <tr><td><b>전송 중</b> Data in Transit / in Motion</td><td>네트워크로 이동하는 상태</td><td>TLS, <a class="gt" href="../glossary.html#t-ipsec" title="전체 용어집 — IPsec · IP 보안">IPSec</a>, VPN</td></tr>
-<tr><td><b>사용 중</b> Data in Use</td><td>메모리에 올라와 처리되는 상태</td><td>메모리 보호, 기밀 컴퓨팅(<a class="gt" href="../glossary.html#t-confidential-computing" title="전체 용어집 — Confidential Computing · 기밀 컴퓨팅">Confidential Computing</a>), 동형 암호(Homomorphic Encryption)</td></tr>
+<tr><td><b>사용 중</b> Data in Use</td><td>메모리에 올라와 처리되는 상태</td><td>메모리 보호, 기밀 컴퓨팅(<a class="gt" href="../glossary.html#t-confidential-computing" title="전체 용어집 — Confidential Computing · 기밀 컴퓨팅">Confidential Computing</a>), 동형 암호(<a class="gt" href="../glossary.html#t-homomorphic-encryption" title="전체 용어집 — Homomorphic Encryption · 동형 암호">Homomorphic Encryption</a>)</td></tr>
 </table></div>
 <p><b>사용 중인 데이터가 가장 보호하기 어렵습니다.</b> 처리하려면 복호화되어 메모리에 올라와야 하기 때문입니다.</p>
 <h3 id="s3-chain">사슬은 가장 약한 고리에서 끊어진다</h3>
@@ -1010,7 +1010,7 @@ window.CISSP_UNITS=[{"id": "D1.1", "s": "전문가 윤리", "done": true, "gloss
     if(!a.length&&!b.length){box.innerHTML='<div class="none">“'+esc(raw)+'” 검색 결과가 없습니다.</div>';box.classList.add('on');say('검색 결과 없음');return}
     var cap=document.createElement('div'); cap.className='none'; cap.textContent=(ME?'이 단원 '+a.length+'건 · ':'')+'다른 단원 '+b.length+'건'+(a.length+b.length>80?' (앞 80건만 표시)':''); box.appendChild(cap);
     a.slice(0,40).forEach(function(o){ row(o,k,(ME?ME+' · ':'')+o.w+(o.fold?' · 접힌 해설 안':''),function(){go(o.el)}) });
-    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ row(o,k,o.u+' · '+o.w+' ↗',function(){ location.href=BASE+o.u+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
+    b.slice(0,80-Math.min(a.length,40)).forEach(function(o){ var ext=o.u==='2027'; row(o,k,(ext?'2027 개요 보강':o.u)+' · '+o.w+' ↗',function(){ location.href=(ext?(BASE==='units/'?'':'../')+'outline-2027':BASE+o.u)+'.html#'+o.hid+'?q='+encodeURIComponent(raw) }) });
     box.classList.add('on'); say('검색 결과 '+(a.length+b.length)+'건');
   }
   function go(el){
